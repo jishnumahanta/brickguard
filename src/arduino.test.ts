@@ -145,6 +145,7 @@ describe('buildCell', () => {
         return { stdout: '', stderr: '', code: 0 };
       };
       await buildCell(cell, runner, dir);
+      expect(args).toContain('--clean');
       expect(args).toContain('--library');
       expect(args).toContain('work/lib');
       expect(args).toContain('work/Demo');

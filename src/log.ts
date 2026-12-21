@@ -65,6 +65,9 @@ export class RunLogger {
   async stepFinished(stepId: string, fields: Record<string, unknown> = {}) {
     await this.line('step_finished', { stepId, ...fields });
   }
+  async workflowEvent(event: string, fields: Record<string, unknown> = {}) {
+    await this.line('workflow_event', { workflowEvent: event, ...fields });
+  }
   async writeFooter(counters: Record<string, number> = {}) {
     if (this.timer) clearInterval(this.timer);
     await this.line('footer', {

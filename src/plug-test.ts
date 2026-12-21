@@ -1,13 +1,34 @@
 import { spawn } from 'node:child_process';
-import { appendFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { loadTargets } from './targets.js';
+import { loadTargets, type Target } from './targets.js';
+
+export interface PlugTestChild {
+  exitCode: number | null;
+  kill(signal: 'SIGKILL'): unknown;
+  once(event: 'exit', listener: (code: number | null, signal: string | null) => void): unknown;
+}
+
+export interface PlugTestDependencies {
+  launch?: (args: string[], env: NodeJS.ProcessEnv) => PlugTestChild | Promise<PlugTestChild>;
+  loadTargets?: () => Promise<Target[]>;
+  runsDir?: string;
+  workDir?: string;
+  timeoutMs?: number;
+}
 
 interface LogRecord {
   event?: string;
   stepId?: string;
   exitCode?: number;
+  status?: string;
+  input?: { workflowNodeId?: string; nodeId?: string };
+  metadata?: { workflowNodeId?: string };
+}
+
+function journalNodeId(record: LogRecord): string | undefined {
+  return record.input?.workflowNodeId ?? record.input?.nodeId ?? record.metadata?.workflowNodeId;
 }
 
 async function records(file: string): Promise<LogRecord[]> {
@@ -21,25 +42,26 @@ async function records(file: string): Promise<LogRecord[]> {
   }
 }
 
-function launch(args: string[], env: NodeJS.ProcessEnv) {
+function launch(args: string[], env: NodeJS.ProcessEnv): PlugTestChild {
   return spawn(process.execPath, ['dist/cli.js', ...args], {
     cwd: process.cwd(),
     env,
     stdio: 'ignore',
-  });
+  }) as unknown as PlugTestChild;
 }
 
 /** Runs and verifies a kill/resume smoke test against the selected ESP32 core matrix. */
-export async function plugTest(): Promise<void> {
+export async function plugTest(dependencies: PlugTestDependencies = {}): Promise<void> {
   const cacheRoot = process.env.BRICKGUARD_CACHE;
   if (!cacheRoot)
     throw new Error('Set BRICKGUARD_CACHE to the Arduino core cache root before plug-test.');
   const runId = `plug-test-${Date.now()}`;
-  const runsDir = path.resolve('runs');
+  const runsDir = dependencies.runsDir ?? path.resolve('runs');
   const runDir = path.join(runsDir, runId);
-  const workDir = path.resolve('work');
+  const roundDir = path.join(runDir, 'round-1');
+  const workDir = dependencies.workDir ?? path.resolve('work');
   await mkdir(runDir, { recursive: true });
-  const configured = await loadTargets();
+  const configured = await (dependencies.loadTargets ?? loadTargets)();
   const tft = configured.find((target) => target.name === 'TFT_eSPI');
   if (!tft) throw new Error('config/targets.json has no TFT_eSPI target.');
   const testTarget = {
@@ -61,11 +83,18 @@ export async function plugTest(): Promise<void> {
     BRICKGUARD_WORK_DIR: workDir,
   };
   const logFile = path.join(runDir, 'night.log');
-  const first = launch(
+  const launchProcess = dependencies.launch ?? launch;
+  const first = await launchProcess(
     [
       'once',
       '--run-id',
       runId,
+      '--only',
+      'TFT_eSPI',
+      '--boards',
+      'esp32',
+      '--cores',
+      '3.3.13,4.0.0',
       '--cache-root',
       cacheRoot,
       '--runs-dir',
@@ -76,8 +105,9 @@ export async function plugTest(): Promise<void> {
     env,
   );
   const startedAt = Date.now();
+  const timeoutMs = dependencies.timeoutMs ?? 10 * 60_000;
   let selectedCell: string | undefined;
-  while (Date.now() - startedAt < 10 * 60_000) {
+  while (Date.now() - startedAt < timeoutMs) {
     const log = await records(logFile);
     const finished = new Set(
       log.filter((row) => row.event === 'step_finished').map((row) => row.stepId),
@@ -93,7 +123,13 @@ export async function plugTest(): Promise<void> {
             !finished.has(row.stepId),
         )?.stepId
       : undefined;
-    if (selectedCell) break;
+    if (selectedCell) {
+      const journalStarted = (await records(path.join(roundDir, 'tool-journal.jsonl'))).some(
+        (row) => row.status === 'started' && journalNodeId(row) === selectedCell,
+      );
+      if (journalStarted) break;
+      selectedCell = undefined;
+    }
     if (first.exitCode !== null)
       throw new Error(`Initial run exited before a build started (code ${first.exitCode}).`);
     await delay(100);
@@ -108,15 +144,9 @@ export async function plugTest(): Promise<void> {
     .map((row) => row.stepId!);
   first.kill('SIGKILL');
   await new Promise<void>((resolve) => first.once('exit', () => resolve()));
-  const inFlightCellId = selectedCell.split(':')[1]!;
-  await rm(path.join(cacheRoot, 'build', inFlightCellId.replaceAll('/', '_')), {
-    recursive: true,
-    force: true,
-  });
-
-  const resumed = launch(
+  const resumed = await launchProcess(
     [
-      'night',
+      'once',
       '--resume',
       runId,
       '--cache-root',
@@ -136,9 +166,12 @@ export async function plugTest(): Promise<void> {
     (stepId) =>
       finalLog.filter((row) => row.event === 'step_started' && row.stepId === stepId).length > 1,
   );
-  const journal = await records(path.join(runDir, 'tool-journal.jsonl'));
-  const journalStepIds = journal.filter((row) => row.stepId).map((row) => row.stepId);
-  const reports = (await readdir(runDir)).filter((name) => name === 'MORNING_REPORT.md');
+  const journal = await records(path.join(roundDir, 'tool-journal.jsonl'));
+  const journalNodeIds = journal
+    .map(journalNodeId)
+    .filter((stepId): stepId is string => Boolean(stepId));
+  const reports = (await readdir(roundDir)).filter((name) => name === 'MORNING_REPORT.md');
+  const report = await readFile(path.join(roundDir, 'MORNING_REPORT.md'), 'utf8').catch(() => '');
   const checks: Array<[string, boolean, string]> = [
     ['resume exit', resumeExit === 0, `exit=${String(resumeExit)}`],
     [
@@ -148,14 +181,32 @@ export async function plugTest(): Promise<void> {
     ],
     [
       'completed cells journaled',
-      completedBeforeKill.every((stepId) => journalStepIds.includes(stepId)),
-      `${completedBeforeKill.length} before kill`,
+      completedBeforeKill.every((stepId) => journalNodeIds.includes(stepId)),
+      `${completedBeforeKill.length} before kill; ${journal.length} Omega journal entries`,
     ],
     ['single report', reports.length === 1, `${reports.length} report file`],
     [
-      'in-flight build resumed',
-      finalLog.some((row) => row.event === 'step_finished' && row.stepId === selectedCell),
+      'in-flight build journaled and resumed',
+      journalNodeIds.includes(selectedCell) &&
+        finalLog.some((row) => row.event === 'step_finished' && row.stepId === selectedCell),
       selectedCell,
+    ],
+    [
+      'TFT 3.3.13 builds',
+      report.includes('| TFT_eSPI/Animated_Eyes_1 | 3.3.13 | esp32 | PASS |'),
+      '3.3.13 PASS',
+    ],
+    [
+      'TFT 4.0.0 exposes VSPI_HOST failure',
+      report.includes('4.0.0 | esp32 | FAIL') && report.includes('VSPI_HOST'),
+      '4.0.0 FAIL grouped',
+    ],
+    [
+      'report includes OTA evidence and image sizes',
+      report.includes('## OTA checks') &&
+        report.includes('Image bytes') &&
+        report.includes('fits_ota_slot'),
+      'OTA and image size rows',
     ],
   ];
   console.log('Check                         Result  Details');

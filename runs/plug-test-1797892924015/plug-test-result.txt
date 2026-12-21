@@ -1,0 +1,8 @@
+PASS resume exit
+PASS completed cells not repeated
+PASS completed cells journaled
+PASS single report
+PASS in-flight build journaled and resumed
+PASS TFT 3.3.13 builds
+PASS TFT 4.0.0 exposes VSPI_HOST failure
+PASS report includes OTA evidence and image sizes

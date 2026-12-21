@@ -15,6 +15,7 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm run check:omega
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check

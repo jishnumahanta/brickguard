@@ -19,11 +19,11 @@ export function renderReport(
     '',
     '## Build matrix',
     '',
-    '| Target / example | Core | Board | Result |',
-    '|---|---|---|---|',
+    '| Target / example | Core | Board | Result | Image bytes | Program limit |',
+    '|---|---|---|---|---:|---:|',
     ...results.map(
       (r) =>
-        `| ${r.cellId.split('/').slice(0, 2).join('/')} | ${r.cellId.split('/')[3] ?? ''} | ${r.cellId.split('/')[2] ?? ''} | ${r.ok ? 'PASS' : 'FAIL'} |`,
+        `| ${r.cellId.split('/').slice(0, 2).join('/')} | ${r.cellId.split('/')[3] ?? ''} | ${r.cellId.split('/')[2] ?? ''} | ${r.ok ? 'PASS' : 'FAIL'} | ${r.sketchBytes ?? 'unknown'} | ${r.maxBytes ?? 'unknown'} |`,
     ),
     '',
     '## OTA checks',

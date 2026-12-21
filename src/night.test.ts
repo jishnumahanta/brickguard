@@ -16,6 +16,7 @@ import {
   triage,
 } from './night.js';
 import { compareCores, checkOtaSafety } from './ota/checks.js';
+import { RunLogger } from './log.js';
 import type { Runner } from './arduino.js';
 
 const target: Target = {
@@ -73,8 +74,10 @@ class FakeImageRunner {
 }
 class FakeRunner {
   calls = 0;
-  readonly runner: Runner = async () => {
+  cores: string[] = [];
+  readonly runner: Runner = async (_command, _args, options) => {
     this.calls += 1;
+    this.cores.push(path.basename(options.env.ARDUINO_DIRECTORIES_DATA ?? 'unknown'));
     return {
       stdout: 'Sketch uses 100 bytes (10%) of program storage space. Maximum is 1000 bytes.',
       stderr: '',
@@ -82,6 +85,8 @@ class FakeRunner {
     };
   };
 }
+class FakeCrashRunner extends FakeRunner {}
+
 async function temp(run: (dir: string) => Promise<void>): Promise<void> {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'brickguard-night-'));
   try {
@@ -104,6 +109,23 @@ describe('Omega night workflow', () => {
     const client = new FakeScoutClient();
     await scout([target], client, 'work/repos');
     expect(client.calls).toBe(1);
+  });
+  it('filters boards, configured cores, and discovered releases before expansion', async () => {
+    const cells = await scout([target], new FakeScoutClient(), 'work/repos', {
+      only: ['Repo'],
+      boards: ['esp32'],
+      cores: ['3.3.13'],
+    });
+    expect(cells.map((cell) => cell.core)).toEqual(['3.3.13']);
+    await expect(
+      scout([target], new FakeScoutClient(), 'work/repos', { only: ['Missing'] }),
+    ).rejects.toThrow('No configured target matches');
+    await expect(
+      scout([target], new FakeScoutClient(), 'work/repos', { boards: ['esp32c3'] }),
+    ).rejects.toThrow('No configured target matches --boards');
+    await expect(
+      scout([target], new FakeScoutClient(), 'work/repos', { cores: ['9.9.9'] }),
+    ).rejects.toThrow('No matrix cells match --cores');
   });
   it('uses deterministic triage when model budget is zero', async () => {
     const briefs = await triage(
@@ -134,9 +156,14 @@ describe('Omega night workflow', () => {
         runner: runner.runner,
       };
       await runNightPass(args);
-      await runNightPass(args);
+      expect(client.calls).toBe(2);
+      await runNightPass({ ...args, resume: true });
+      expect(client.calls).toBe(2);
       expect(runner.calls).toBe(3);
-      const report = await readFile(path.join(dir, 'resume-test', 'MORNING_REPORT.md'), 'utf8');
+      const report = await readFile(
+        path.join(dir, 'resume-test', 'round-1', 'MORNING_REPORT.md'),
+        'utf8',
+      );
       expect(report).toContain('Build matrix');
     }));
   it('resumes a FakeCrashRunner pass without rebuilding completed matrix cells', async () =>
@@ -152,8 +179,78 @@ describe('Omega night workflow', () => {
       };
       await runNightPass(args);
       const firstPassCalls = fakeCrashRunner.calls;
-      await runNightPass(args);
+      await runNightPass({ ...args, resume: true });
       expect(fakeCrashRunner.calls).toBe(firstPassCalls);
+    }));
+  it('resumes an interrupted Omega build handoff with a Fake runner, without the CLI runner', async () =>
+    temp(async (dir) => {
+      const fakeCrashRunner = new FakeCrashRunner();
+      const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+      const logger = await RunLogger.create(path.join(dir, 'fake-crash.log'), 'fake-crash');
+      const originalStepStarted = logger.stepStarted.bind(logger);
+      let interrupted = false;
+      logger.stepStarted = async (stepId, fields) => {
+        if (!interrupted && stepId.startsWith('build:')) {
+          interrupted = true;
+          throw new Error('Fake runner interruption before cell execution');
+        }
+        await originalStepStarted(stepId, fields);
+      };
+      const args = {
+        runId: 'fake-workflow-interruption',
+        config: runConfig,
+        targets: [target],
+        scoutClient: new FakeScoutClient(),
+        runner: fakeCrashRunner.runner,
+        logger,
+      };
+      await expect(runNightPass(args)).rejects.toThrow('Omega workflow');
+      expect(fakeCrashRunner.calls).toBe(0);
+      const resumed = await runNightPass({ ...args, resume: true });
+      expect(resumed.status).toBe('succeeded');
+      expect(fakeCrashRunner.calls).toBe(3);
+      expect(await readFile(resumed.reportPath, 'utf8')).toContain('Build matrix');
+    }));
+  it('restores a checkpointed build result after Fake runner interruption without rebuilding it', async () =>
+    temp(async (dir) => {
+      const fakeRunner = new FakeRunner();
+      const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+      const logger = await RunLogger.create(
+        path.join(dir, 'restore-checkpoint.log'),
+        'restore-checkpoint',
+      );
+      const originalStepStarted = logger.stepStarted.bind(logger);
+      let buildStarts = 0;
+      logger.stepStarted = async (stepId, fields) => {
+        if (stepId.startsWith('build:') && ++buildStarts === 2)
+          throw new Error('Fake process exit during the second cell handoff');
+        await originalStepStarted(stepId, fields);
+      };
+      const args = {
+        runId: 'restore-build-result',
+        config: runConfig,
+        targets: [target],
+        scoutClient: new FakeScoutClient(),
+        runner: fakeRunner.runner,
+        logger,
+      };
+      await expect(runNightPass(args)).rejects.toThrow('Omega workflow');
+      expect(fakeRunner.calls).toBe(1);
+      const saved = JSON.parse(
+        await readFile(
+          path.join(dir, 'restore-build-result', 'round-1', 'checkpoint.json'),
+          'utf8',
+        ),
+      ) as { checkpoint: { nextNodeIds: string[]; state: { nodes?: Record<string, unknown> } } };
+      expect(saved.checkpoint.nextNodeIds).toEqual(['build:Repo/A/esp32/4.0.0']);
+      expect(saved.checkpoint.state.nodes?.['build:Repo/A/esp32/3.3.13']).toBeDefined();
+      const resumed = await runNightPass({ ...args, resume: true });
+      expect(fakeRunner.cores).toEqual(['core-3.3.13', 'core-4.0.0', 'core-4.1.0']);
+      expect(fakeRunner.calls).toBe(3);
+      expect(resumed.results).toHaveLength(3);
+      expect(await readFile(resumed.reportPath, 'utf8')).toContain(
+        '| Repo/A | 3.3.13 | esp32 | PASS |',
+      );
     }));
   it('replays saved image checks without rebuilding successful cells', async () =>
     temp(async (dir) => {
@@ -172,7 +269,7 @@ describe('Omega night workflow', () => {
         runner: runner.runner,
       };
       await runNightPass(args);
-      const result = await runNightPass(args);
+      const result = await runNightPass({ ...args, resume: true });
       const report = await readFile(result.reportPath, 'utf8');
       expect(runner.calls).toBe(3);
       expect(report).toContain('valid_image_header');
@@ -188,7 +285,7 @@ describe('Omega night workflow', () => {
         scoutClient: new FakeScoutClient(),
         runner: runner.runner,
       });
-      expect(result.reportPath).toBe(path.join(dir, 'single', 'MORNING_REPORT.md'));
+      expect(result.reportPath).toBe(path.join(dir, 'single', 'round-1', 'MORNING_REPORT.md'));
     }));
   it('persists checkpoint state after a pass', async () =>
     temp(async (dir) => {
@@ -200,9 +297,9 @@ describe('Omega night workflow', () => {
         scoutClient: new FakeScoutClient(),
         runner: new FakeRunner().runner,
       });
-      expect(await readFile(path.join(dir, 'checkpoint', 'checkpoint.json'), 'utf8')).toContain(
-        'completed',
-      );
+      expect(
+        await readFile(path.join(dir, 'checkpoint', 'round-1', 'checkpoint.json'), 'utf8'),
+      ).toContain('checkpoint');
     }));
   it('marks missing diagnostic paths explicitly', async () => {
     const briefs = await triage(
@@ -318,8 +415,8 @@ describe('Omega night workflow', () => {
         runner,
       };
       await runNightPass(args);
-      await runNightPass(args);
-      expect(calls).toBe(4);
+      await runNightPass({ ...args, round: 2 });
+      expect(calls).toBe(6);
     }));
   it('writes the report only once as a file while updates retain one path', async () =>
     temp(async (dir) => {
@@ -332,9 +429,23 @@ describe('Omega night workflow', () => {
         runner: new FakeRunner().runner,
       };
       const first = await runNightPass(args);
-      const second = await runNightPass(args);
+      const second = await runNightPass({ ...args, resume: true });
       expect(second.reportPath).toBe(first.reportPath);
-      expect(second.state.reports).toBe(1);
+      expect(second.round).toBe(1);
+    }));
+  it('refuses resume when the watch manifest does not exist', async () =>
+    temp(async (dir) => {
+      const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+      await expect(
+        runNight({
+          runId: 'missing-manifest',
+          config: runConfig,
+          resume: true,
+          targets: [target],
+          scoutClient: new FakeScoutClient(),
+          runner: new FakeRunner().runner,
+        }),
+      ).rejects.toThrow('Cannot resume without a watch manifest');
     }));
   it('uses fake clock to execute bounded watch rounds', async () =>
     temp(async (dir) => {
@@ -355,10 +466,13 @@ describe('Omega night workflow', () => {
         runner: new FakeRunner().runner,
         clock,
       });
-      const state = JSON.parse(
-        await readFile(path.join(dir, 'watch', 'checkpoint.json'), 'utf8'),
-      ) as { round: number };
-      expect(state.round).toBe(3);
+      const manifest = JSON.parse(
+        await readFile(path.join(dir, 'watch', 'manifest.json'), 'utf8'),
+      ) as { round: number; started: number; deadline: number };
+      expect(manifest).toMatchObject({ round: 3, started: 0, deadline: 60 * 60_000 });
+      expect(
+        await readFile(path.join(dir, 'watch', 'round-3', 'MORNING_REPORT.md'), 'utf8'),
+      ).toContain('Build matrix');
     }));
   it('loads config with its checked-in defaults', async () =>
     temp(async (dir) => {
@@ -461,9 +575,10 @@ describe('Omega night workflow', () => {
         scoutClient: new FakeScoutClient(),
         runner: runner.runner,
       });
-      const checkpoint = JSON.parse(
-        await readFile(path.join(dir, 'keys', 'checkpoint.json'), 'utf8'),
-      ) as { completed: Record<string, unknown> };
-      expect(Object.keys(checkpoint.completed).some((key) => key.includes('abc123'))).toBe(true);
+      const checkpoint = await readFile(
+        path.join(dir, 'keys', 'round-1', 'checkpoint.json'),
+        'utf8',
+      );
+      expect(checkpoint).toContain('abc123');
     }));
 });

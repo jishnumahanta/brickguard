@@ -6,6 +6,7 @@
   "scripts": {
     "build": "tsc",
     "night": "node dist/cli.js night",
+    "check:omega": "node scripts/check-omega.mjs",
     "tirion:ping": "node dist/tirion-worker.js",
     "plug-test": "npm run build && node dist/plug-test.js",
     "once": "node dist/cli.js once",

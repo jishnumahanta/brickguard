@@ -54,6 +54,7 @@ export async function buildCell(
   const started = Date.now();
   const args = [
     'compile',
+    '--clean',
     '-b',
     `esp32:esp32:${cell.board}`,
     ...cell.libraries.flatMap((l) => ['--library', l]),

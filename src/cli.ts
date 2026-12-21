@@ -1,10 +1,10 @@
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { loadNightConfig, makeRunId, printPlan, runNight } from './night.js';
+import { loadNightConfig, makeRunId, printPlan, runNight, type NightFilters } from './night.js';
 
 /** Runs BrickGuard commands without prompting or reading stdin. */
 const USAGE =
-  'Usage: brickguard <night|once|resume <runId>|plan> [--hours N] [--poll-minutes N] [--cache-root PATH]';
+  'Usage: brickguard <night|once|resume <runId>|plan> [--hours N] [--poll-minutes N] [--cache-root PATH] [--only NAMES] [--boards NAMES] [--cores VERSIONS]';
 
 /** Runs BrickGuard commands without prompting or reading stdin. */
 export async function main(args = process.argv.slice(2)): Promise<void> {
@@ -24,9 +24,8 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
     return;
   }
   let runId = makeRunId();
-  let watch = command === 'night';
-  if (command === 'once') watch = false;
-  if (command === 'resume') watch = false;
+  const watch = command === 'night' || command === 'resume';
+  const filters: NightFilters = {};
   for (let index = 0; index < flags.length; index += 1) {
     const flag = flags[index];
     if (flag === '--resume') runId = flags[++index] ?? runId;
@@ -37,11 +36,14 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
     if (flag === '--work-dir') config.workDir = flags[++index] ?? config.workDir;
     if (flag === '--runs-dir') config.runsDir = flags[++index] ?? config.runsDir;
     if (flag === '--run-id') runId = flags[++index] ?? runId;
+    if (flag === '--only') filters.only = (flags[++index] ?? '').split(',').filter(Boolean);
+    if (flag === '--boards') filters.boards = (flags[++index] ?? '').split(',').filter(Boolean);
+    if (flag === '--cores') filters.cores = (flags[++index] ?? '').split(',').filter(Boolean);
   }
   if (command === 'resume' && flags[0] && !flags[0].startsWith('--')) runId = flags[0]!;
-  if (command === 'night' && flags.includes('--resume')) watch = false;
+  const resume = command === 'resume' || flags.includes('--resume');
   await mkdir(path.join(config.runsDir, runId), { recursive: true });
-  await runNight({ runId, config, watch });
+  await runNight({ runId, config, watch, resume, filters });
 }
 
 if (
