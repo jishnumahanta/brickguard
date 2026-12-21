@@ -1,0 +1,5 @@
+[
+ {"name":"TFT_eSPI","repo":"https://github.com/jishnumahanta/TFT_eSPI","path":"work/TFT_eSPI","ref":"main","examples":["examples/Generic/Animated_Eyes_1"],"libraries":["work/TFT_eSPI"],"boards":["esp32","esp32s3","esp32c3"],"cores":["3.3.13","4.0.0"]},
+ {"name":"LibSSH-ESP32","repo":"https://github.com/jishnumahanta/LibSSH-ESP32","path":"work/LibSSH-ESP32","ref":"main","examples":["examples/exec"],"libraries":["work/LibSSH-ESP32"],"boards":["esp32","esp32s3","esp32c3"],"cores":["3.3.13","4.0.0"]},
+ {"name":"GitReleaseOTA","repo":"https://github.com/jishnumahanta/GitReleaseOTA","path":"work/GitReleaseOTA","ref":"main","examples":["examples/BasicOTA","examples/FreeRTOSMultiTask","examples/ScheduledOTA"],"libraries":["work/GitReleaseOTA"],"boards":["esp32","esp32s3","esp32c3"],"cores":["3.3.13","4.0.0"]}
+]

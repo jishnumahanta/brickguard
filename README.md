@@ -1,7 +1,10 @@
 # BrickGuard
 
-An overnight Omega agent crew that answers one question for ESP32 firmware libraries:
-"if the Arduino-ESP32 core moves to 4.0.0 tonight, which of my libraries stop building, and can they still ship an OTA update?"
-Built with Tirion for the WeMakeDevs Night Shift hackathon (Dec 2026).
+BrickGuard is a work-in-progress toolkit for checking ESP32 library builds across Arduino-ESP32 core versions and evaluating OTA image safety. The core modules are being developed; no automated overnight runner is included yet.
 
-Status: work in progress, started Dec 22 2026 during the event.
+## Quick start
+
+Install dependencies with `npm install`, then run `npm test` and `npm run typecheck`.
+
+## Other AI tools used
+Claude, for research and planning. Tirion was the main tool used to build this project.
