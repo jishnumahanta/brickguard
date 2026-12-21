@@ -36,12 +36,15 @@ export class RunLogger {
       await handle?.close();
     }
   }
-  async writeHeader(toolVersions: Record<string, string> = {}) {
+  async writeHeader(
+    toolVersions: Record<string, string> = {},
+    gitSha = process.env.GIT_SHA ?? 'unknown',
+  ) {
     await this.line('header', {
       startTime: timestamp(),
       host: os.hostname(),
       node: process.version,
-      gitSha: process.env.GIT_SHA ?? 'unknown',
+      gitSha,
       toolVersions,
       failOnAsk: true,
       noHumanInput: true,

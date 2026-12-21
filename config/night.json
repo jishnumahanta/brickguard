@@ -1,0 +1,11 @@
+{
+  "hours": 7,
+  "pollMinutes": 20,
+  "cacheRoot": ".cache/brickguard",
+  "workDir": "work/repos",
+  "runsDir": "runs",
+  "modelBudget": {
+    "maxSpendUsd": 1,
+    "maxRequests": 3
+  }
+}
