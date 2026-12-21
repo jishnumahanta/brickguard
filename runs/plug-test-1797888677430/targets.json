@@ -1,0 +1,21 @@
+[
+  {
+    "name": "TFT_eSPI",
+    "repo": "https://github.com/jishnumahanta/TFT_eSPI",
+    "path": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI",
+    "ref": "main",
+    "examples": [
+      "examples/Generic/Animated_Eyes_1"
+    ],
+    "libraries": [
+      "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+    ],
+    "boards": [
+      "esp32"
+    ],
+    "cores": [
+      "3.3.13",
+      "4.0.0"
+    ]
+  }
+]

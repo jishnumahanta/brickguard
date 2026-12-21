@@ -28,6 +28,9 @@ export function groupFailures(failures: Failure[]): FailureGroup[] {
     groups.set(signature, [...(groups.get(signature) ?? []), failure.cellId]);
   }
   return [...groups]
-    .map(([signature, cells]) => ({ signature, cells: cells.sort() }))
+    .map(([signature, cells]) => ({
+      signature,
+      cells: cells.sort((left, right) => left.localeCompare(right)),
+    }))
     .sort((left, right) => left.signature.localeCompare(right.signature));
 }

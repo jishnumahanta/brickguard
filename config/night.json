@@ -1,7 +1,7 @@
 {
   "hours": 7,
   "pollMinutes": 20,
-  "cacheRoot": ".cache/brickguard",
+  "cacheRoot": "/Volumes/MacStorage/Coding/brickguard-cache",
   "workDir": "work/repos",
   "runsDir": "runs",
   "modelBudget": {

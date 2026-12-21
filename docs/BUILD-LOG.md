@@ -6,3 +6,4 @@
 | 2             | `docs/prompts/02-quality.md`         | see `tirion sessions`   | 2026-12-21 | Readable formatting, correctness fixes, expanded unit tests, coverage, and CI workflow.           |
 | 3             | `docs/prompts/03-tests-and-audit.md` | see `tirion sessions`   | 2026-12-21 | Per-module test suites, higher coverage, target-config validation, and current test dependencies. |
 | 4             | `docs/prompts/04-omega-crew.md`      | see `tirion sessions`   | 2026-12-21 | Durable Omega night crew, Scout/Builder/Triage/Reporter workflow, CLI and resume checkpoints.     |
+| 5             | `docs/prompts/05-omega-native.md`    | see `tirion sessions`   | 2026-12-21 | Omega-native workflow durability, supervised Tirion worker, safer cache and CLI handling.         |

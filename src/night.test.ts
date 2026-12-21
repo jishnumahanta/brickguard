@@ -139,6 +139,22 @@ describe('Omega night workflow', () => {
       const report = await readFile(path.join(dir, 'resume-test', 'MORNING_REPORT.md'), 'utf8');
       expect(report).toContain('Build matrix');
     }));
+  it('resumes a FakeCrashRunner pass without rebuilding completed matrix cells', async () =>
+    temp(async (dir) => {
+      const fakeCrashRunner = new FakeRunner();
+      const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+      const args = {
+        runId: 'fake-crash-resume',
+        config: runConfig,
+        targets: [target],
+        scoutClient: new FakeScoutClient(),
+        runner: fakeCrashRunner.runner,
+      };
+      await runNightPass(args);
+      const firstPassCalls = fakeCrashRunner.calls;
+      await runNightPass(args);
+      expect(fakeCrashRunner.calls).toBe(firstPassCalls);
+    }));
   it('replays saved image checks without rebuilding successful cells', async () =>
     temp(async (dir) => {
       const runConfig = {

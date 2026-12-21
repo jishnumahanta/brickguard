@@ -9,7 +9,9 @@ export interface Target {
   boards: string[];
   cores: string[];
 }
-export async function loadTargets(file = 'config/targets.json'): Promise<Target[]> {
+export async function loadTargets(
+  file = process.env.BRICKGUARD_TARGETS_FILE ?? 'config/targets.json',
+): Promise<Target[]> {
   const value: unknown = JSON.parse(await readFile(file, 'utf8'));
   if (!Array.isArray(value)) throw new Error('Targets must be an array');
   const names = new Set<string>();

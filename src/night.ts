@@ -99,6 +99,36 @@ export async function loadNightConfig(file = 'config/night.json'): Promise<Night
   };
 }
 
+async function resolveCheckoutRef(destination: string, requested: string): Promise<string> {
+  try {
+    await execFileAsync('git', [
+      '-C',
+      destination,
+      'show-ref',
+      '--verify',
+      `refs/remotes/origin/${requested}`,
+    ]);
+    return requested;
+  } catch {
+    try {
+      const result = await execFileAsync('git', [
+        '-C',
+        destination,
+        'symbolic-ref',
+        '--short',
+        'refs/remotes/origin/HEAD',
+      ]);
+      return result.stdout.trim().replace(/^origin\//, '');
+    } catch {
+      const result = await execFileAsync('git', ['-C', destination, 'remote', 'show', 'origin']);
+      const match = result.stdout.match(/^\s*HEAD branch: (.+)$/m);
+      if (!match?.[1] || match[1] === '(unknown)')
+        throw new Error(`Unable to detect origin default branch for ${destination}`);
+      return match[1];
+    }
+  }
+}
+
 /** GitHub-backed checkout and release client. */
 export function createScoutClient(): ScoutClient {
   return {
@@ -107,17 +137,13 @@ export function createScoutClient(): ScoutClient {
       try {
         await access(path.join(destination, '.git'));
         await execFileAsync('git', ['-C', destination, 'fetch', '--prune', 'origin']);
-        await execFileAsync('git', [
-          '-C',
-          destination,
-          'merge',
-          '--ff-only',
-          `origin/${target.ref}`,
-        ]);
+        const ref = await resolveCheckoutRef(destination, target.ref);
+        await execFileAsync('git', ['-C', destination, 'merge', '--ff-only', `origin/${ref}`]);
       } catch (error) {
         if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
         await execFileAsync('git', ['clone', target.repo, destination]);
-        await execFileAsync('git', ['-C', destination, 'checkout', target.ref]);
+        const ref = await resolveCheckoutRef(destination, target.ref);
+        await execFileAsync('git', ['-C', destination, 'checkout', ref]);
       }
       const { stdout } = await execFileAsync('git', ['-C', destination, 'rev-parse', 'HEAD']);
       return stdout.trim();
@@ -147,7 +173,7 @@ export async function scout(
   client: ScoutClient,
   workDir: string,
 ): Promise<PlannedCell[]> {
-  const releases = await client.releases();
+  const releases = process.env.BRICKGUARD_SKIP_RELEASES === '1' ? [] : await client.releases();
   const pinned: Array<Target & { cores: string[]; commitSha: string }> = [];
   for (const target of targets) {
     const destination = path.join(workDir, target.name);
@@ -162,7 +188,9 @@ export async function scout(
       path: destination,
       libraries,
       commitSha,
-      cores: [...new Set([...target.cores, ...releases])].sort(),
+      cores: [...new Set([...target.cores, ...releases])].sort((left, right) =>
+        left.localeCompare(right),
+      ),
     });
   }
   return expandMatrix(pinned).map((cell) => ({
@@ -258,6 +286,7 @@ export async function runNightPass(options: {
   const runDir = options.runDir ?? path.join(config.runsDir, runId);
   const state = options.state ?? (await loadState(path.join(runDir, 'checkpoint.json')));
   await mkdir(runDir, { recursive: true });
+  const resumingRound = state.activeRound !== undefined;
   const round = state.activeRound ?? state.round + 1;
   state.activeRound = round;
   const targets = options.targets ?? (await loadTargets());
@@ -278,7 +307,7 @@ export async function runNightPass(options: {
   for (const cell of plan) {
     const stepId = `build:${cell.id}:${cell.commitSha}:${cell.core}`;
     const saved = state.completed[stepId] as CellResult | undefined;
-    if (saved?.ok) {
+    if (saved && (saved.ok || resumingRound)) {
       results.push(saved);
       if (saved.binPath) {
         const bytes = await readFile(saved.binPath);

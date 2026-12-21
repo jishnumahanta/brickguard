@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { readdir } from 'node:fs/promises';
+import { access, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import type { Cell } from './matrix.js';
 export interface CellResult {
@@ -42,6 +42,14 @@ export async function buildCell(
   runner: Runner = defaultRunner,
   cacheRoot = process.env.BRICKGUARD_CACHE ?? '/Volumes/MacStorage/Coding/brickguard-cache',
 ): Promise<CellResult> {
+  const dataDir = path.join(cacheRoot, `core-${cell.core}`);
+  if (runner === defaultRunner) {
+    try {
+      await access(dataDir);
+    } catch {
+      throw new Error(`Arduino core data directory does not exist for ${cell.core}: ${dataDir}`);
+    }
+  }
   const buildDir = path.resolve(cacheRoot, 'build', cell.id.replaceAll('/', '_'));
   const started = Date.now();
   const args = [

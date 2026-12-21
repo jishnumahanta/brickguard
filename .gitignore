@@ -4,6 +4,8 @@ dist/
 coverage/
 .env
 *.log
-runs/tmp/
-work/
+runs/*
+!runs/official-*/
+!runs/plug-test-*/
+work/*
 .ref/

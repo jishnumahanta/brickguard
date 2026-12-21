@@ -46,6 +46,12 @@ describe('parseSizeLine', () => {
 });
 
 describe('buildCell', () => {
+  it('refuses to build when the requested core data directory is missing', async () =>
+    withTempDir(async (dir) => {
+      await expect(buildCell(cell, undefined, dir)).rejects.toThrow(
+        'Arduino core data directory does not exist for 4.0.0',
+      );
+    }));
   it('collects sizes and chooses only the app binary', async () =>
     withTempDir(async (dir) => {
       const runner: Runner = async (_command, args) => {
