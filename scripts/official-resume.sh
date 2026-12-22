@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 
-if [ "$#" -ne 1 ] || [ -z "$1" ]; then
+if [[ "$#" -ne 1 || -z "$1" ]]; then
   printf 'Usage: bash scripts/official-resume.sh official-<run-id>\n' >&2
   exit 2
 fi

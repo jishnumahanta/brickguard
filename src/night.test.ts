@@ -803,6 +803,7 @@ describe('Omega night workflow', () => {
       expect(loaded.runsDir).toBe('runs');
       expect(loaded.fixerTimeoutSeconds).toBe(1500);
       expect(loaded.fixerMaxRequests).toBe(80);
+      expect(loaded.fixerAttempts).toBe(3);
       expect(loaded.maxChangedLines).toBe(60);
       expect(loaded.sonarProjects).toEqual({});
       expect(loaded.push).toBe(false);

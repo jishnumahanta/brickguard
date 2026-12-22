@@ -13,8 +13,6 @@ const args = [
   'esp32',
   '--cores',
   '3.3.13,4.0.0',
-  '--fixer-attempts',
-  '1',
 ];
 
 console.log(`Starting real BrickGuard demo run ${runId}.`);

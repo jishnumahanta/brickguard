@@ -64,20 +64,6 @@ export function tirionSelection(
   };
 }
 
-function withTirionSelection(
-  args: readonly string[],
-  options: { providerProfile?: string; baseModel?: string } = {},
-): string[] {
-  const selection = tirionSelection(options);
-  return [
-    ...args,
-    '--build-provider-profile',
-    selection.providerProfile,
-    '--build-base-model',
-    selection.baseModel,
-  ];
-}
-
 function restrictedWorkerEnvironment(): Record<string, string> {
   const env: Record<string, string> = {
     PATH: process.env.PATH ?? '',
@@ -93,8 +79,6 @@ export async function runTirionCommand(options: {
   args: readonly string[];
   cwd: string;
   timeoutMs?: number;
-  providerProfile?: string;
-  baseModel?: string;
   processRunner?: TirionProcessRunner;
 }): Promise<{ stdout: string; stderr: string; exitCode: number }> {
   const env = restrictedWorkerEnvironment();
@@ -102,14 +86,14 @@ export async function runTirionCommand(options: {
   if (options.processRunner) {
     return options.processRunner({
       command: 'tirion',
-      args: withTirionSelection(options.args, options),
+      args: [...options.args],
       cwd: path.resolve(options.cwd),
       env,
       timeoutMs,
     });
   }
   try {
-    const result = await execFileAsync('tirion', withTirionSelection(options.args, options), {
+    const result = await execFileAsync('tirion', [...options.args], {
       cwd: path.resolve(options.cwd),
       env,
       timeout: timeoutMs,
@@ -134,10 +118,15 @@ function parseResult(stdout: string): TirionResult {
   const result: unknown = JSON.parse(stdout);
   if (!result || typeof result !== 'object') throw new Error('Tirion returned invalid result JSON');
   const value = result as Partial<TirionResult>;
-  if (!value.session_id || !value.outcome || typeof value.exit_code !== 'number') {
-    throw new Error('Tirion result is missing session_id, outcome, or exit_code');
+  if (!value.outcome || typeof value.exit_code !== 'number') {
+    throw new Error('Tirion result is missing outcome or exit_code');
   }
-  return value as TirionResult;
+  return {
+    ...value,
+    session_id: value.session_id ?? 'unavailable',
+    final_text: value.final_text ?? '',
+    usage: value.usage ?? {},
+  } as TirionResult;
 }
 
 /** Runs a supervised Tirion CLI task with only PATH, HOME, and optional OMEGA_HOME. */
@@ -175,6 +164,8 @@ export async function runTirionTask(options: {
       'build',
       '--access',
       'workspace',
+      '--shell-sandbox',
+      'external',
       '--format',
       'result-json',
       '--prompt-permission-mode',
@@ -275,6 +266,8 @@ export async function tirionPing(
     'ask',
     '--access',
     'workspace',
+    '--shell-sandbox',
+    'external',
     '--format',
     'result-json',
     '--prompt-permission-mode',

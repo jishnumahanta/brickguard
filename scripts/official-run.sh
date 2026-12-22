@@ -7,17 +7,17 @@ cd "$ROOT_DIR" || exit 1
 PRECHECK_ONLY=0
 RESUME=0
 RUN_ID="official-$(date -u '+%Y-%m-%dT%H-%M-%SZ')"
-while [ "$#" -gt 0 ]; do
+while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --preflight-only) PRECHECK_ONLY=1; shift ;;
     --resume)
       RESUME=1
       shift
-      if [ "$#" -gt 0 ]; then RUN_ID=$1; shift; fi
+      if [[ "$#" -gt 0 ]]; then RUN_ID=$1; shift; fi
       ;;
     --run-id)
       shift
-      if [ "$#" -gt 0 ]; then RUN_ID=$1; shift; fi
+      if [[ "$#" -gt 0 ]]; then RUN_ID=$1; shift; fi
       ;;
     --run-id=*) RUN_ID=${1#--run-id=}; shift ;;
     *) shift ;;
@@ -27,7 +27,7 @@ done
 RUN_DIR="runs/$RUN_ID"
 PREFLIGHT_FILE="$RUN_DIR/preflight.txt"
 FAILURES=0
-if git diff --quiet && git diff --cached --quiet && [ -z "$(git status --porcelain)" ]; then
+if git diff --quiet && git diff --cached --quiet && [[ -z "$(git status --porcelain)" ]]; then
   INITIAL_GIT_CLEAN=1
 else
   INITIAL_GIT_CLEAN=0
@@ -83,7 +83,7 @@ check_command 'build artifacts for Sonar client' npm run build --silent
 
 CACHE_ROOT=${BRICKGUARD_CACHE:-/Volumes/MacStorage/Coding/brickguard-cache}
 for CORE in 3.3.13 4.0.0; do
-  if [ -d "$CACHE_ROOT/core-$CORE" ]; then
+  if [[ -d "$CACHE_ROOT/core-$CORE" ]]; then
     printf 'PASS core data directory: %s\n' "$CACHE_ROOT/core-$CORE"
   else
     printf 'FAIL core data directory missing: %s\n' "$CACHE_ROOT/core-$CORE"
@@ -92,7 +92,7 @@ for CORE in 3.3.13 4.0.0; do
 done
 
 AVAILABLE_KB=$(df -Pk "$CACHE_ROOT" 2>/dev/null | tail -1 | awk '{print $4}')
-if [ -n "${AVAILABLE_KB:-}" ] && [ "$AVAILABLE_KB" -ge $((20 * 1024 * 1024)) ]; then
+if [[ -n "${AVAILABLE_KB:-}" && "$AVAILABLE_KB" -ge $((20 * 1024 * 1024)) ]]; then
   printf 'PASS free disk: %s KiB available\n' "$AVAILABLE_KB"
 else
   printf 'FAIL free disk: need at least 20 GiB under %s\n' "$CACHE_ROOT"
@@ -100,7 +100,7 @@ else
 fi
 check_command 'network reachable' curl -fsS --max-time 10 https://sonarcloud.io/api/system/status
 
-if [ "$INITIAL_GIT_CLEAN" -eq 1 ]; then
+if [[ "$INITIAL_GIT_CLEAN" -eq 1 ]]; then
   printf 'PASS repository git status: clean at launch\n'
 else
   printf 'FAIL repository git status: working tree is not clean\n'
@@ -114,18 +114,18 @@ else
   FAILURES=$((FAILURES + 1))
 fi
 
-printf 'Preflight result: %s (%d failure(s))\n' "$([ "$FAILURES" -eq 0 ] && printf PASS || printf FAIL)" "$FAILURES"
+printf 'Preflight result: %s (%d failure(s))\n' "$(if [[ "$FAILURES" -eq 0 ]]; then printf PASS; else printf FAIL; fi)" "$FAILURES"
 printf 'Resume command: bash scripts/official-resume.sh %s\n' "$RUN_ID"
-if [ "$PRECHECK_ONLY" -eq 1 ]; then
-  exit "$([ "$FAILURES" -eq 0 ] && printf 0 || printf 1)"
+if [[ "$PRECHECK_ONLY" -eq 1 ]]; then
+  if [[ "$FAILURES" -eq 0 ]]; then exit 0; else exit 1; fi
 fi
-if [ "$FAILURES" -ne 0 ]; then
+if [[ "$FAILURES" -ne 0 ]]; then
   printf 'Official run not started: fix every failed preflight check.\n'
   exit 1
 fi
 
 LOCK_FILE="$RUN_DIR/.lock"
-if [ -f "$LOCK_FILE" ]; then
+if [[ -f "$LOCK_FILE" ]]; then
   PID=$(cat "$LOCK_FILE")
   if kill -0 "$PID" 2>/dev/null; then
     printf 'Official run refused: %s is already live with pid %s.\n' "$RUN_ID" "$PID"

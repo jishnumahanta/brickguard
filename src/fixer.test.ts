@@ -131,13 +131,16 @@ async function fixture(
     overrides.worker ??
     (async (input) => {
       if (input.args[0] === 'secrets') {
-        expect(input.args).toContain('--json');
-        expect(input.args).toContain('--all');
-        expect(input.args).toContain('--untracked');
-        expect(input.args).toContain('--all');
-        expect(input.args).toContain('--untracked');
-        expect(input.args).toContain('--include');
-        expect(input.args[input.args.indexOf('--include') + 1]).toBe('TFT.cpp');
+        expect(input.args).toEqual([
+          'secrets',
+          'scan',
+          input.cwd,
+          '--json',
+          '--all',
+          '--untracked',
+          '--include',
+          'TFT.cpp',
+        ]);
         return {
           stdout: JSON.stringify({
             data: {
@@ -156,6 +159,8 @@ async function fixture(
         path.join(input.cwd, 'TFT.cpp'),
         'const int pin = 2; // compatible with both cores\n',
       );
+      await mkdir(path.join(input.cwd, '.brickguard-build', '4.0.0'), { recursive: true });
+      await writeFile(path.join(input.cwd, '.brickguard-build', '4.0.0', 'compile.log'), 'ignored');
       return {
         stdout: JSON.stringify({
           session_id: 'session-fixer-test',
@@ -213,6 +218,18 @@ describe('isolated fixer and verifier', () => {
         'new_core_build:TFT_eSPI/Demo/esp32/4.0.0',
       );
       expect(outcome.checks.find((check) => check.name === 'secrets_scan')?.status).toBe('pass');
+      expect(outcome.checks.find((check) => check.name === 'small_source_diff')?.status).toBe(
+        'pass',
+      );
+      expect(outcome.checks.find((check) => check.name === 'allowed_files_only')?.status).toBe(
+        'pass',
+      );
+      const excludePath = path.resolve(
+        outcome.worktree!,
+        await git(outcome.worktree!, 'rev-parse', '--git-path', 'info/exclude'),
+      );
+      expect(await readFile(excludePath, 'utf8')).toContain('.brickguard-build/');
+      expect(await readFile(outcome.patchPath!, 'utf8')).not.toContain('.brickguard-build');
       expect(outcome.checks.find((check) => check.name === 'sonarqube_gate')?.status).toBe(
         'skipped',
       );
@@ -275,7 +292,7 @@ describe('isolated fixer and verifier', () => {
       };
       const outcome = await fixFailureGroup(options);
       expect(outcome.status).toBe('rejected');
-      expect(repairs).toBe(2);
+      expect(repairs).toBe(3);
       expect(outcome.rejectionReasons.join(' ')).toContain('secrets_scan');
       expect(outcome.worktree).toBeTruthy();
       expect(outcome.proofPath).toContain(path.join(root, 'runs', 'run-test', 'fixes'));
@@ -442,6 +459,61 @@ describe('isolated fixer and verifier', () => {
         'Tirion exited with code 2: Permission denied by fail-on-ask.',
       );
       expect(outcome.checks).toEqual([]);
+    });
+  });
+
+  it('records permission denials and feeds the exact reason into the next attempt', async () => {
+    await withRepo(async ({ options, root }) => {
+      options.maxAttempts = 2;
+      const prompts: string[] = [];
+      const events: string[] = [];
+      let workerCalls = 0;
+      options.onEvent = async (event) => {
+        events.push(event);
+      };
+      options.processRunner = async (input) => {
+        if (input.args[0] === 'secrets') return cleanScanResult();
+        workerCalls += 1;
+        prompts.push(input.args[input.args.indexOf('--prompt') + 1] ?? '');
+        if (workerCalls === 1)
+          return {
+            stdout: JSON.stringify({
+              session_id: 'permission-denied',
+              outcome: { status: 'failed' },
+              exit_code: 1,
+              final_text: '',
+              error: 'non-interactive prompt requested permission allow = ["Edit(/outside)"]',
+              usage: {},
+            }),
+            stderr: '',
+            exitCode: 1,
+          };
+        await writeFile(path.join(input.cwd, 'TFT.cpp'), 'const int pin = 2;\n');
+        return {
+          stdout: JSON.stringify({
+            session_id: 'permission-recovered',
+            outcome: { status: 'ok' },
+            exit_code: 0,
+            final_text: 'done',
+            usage: {},
+          }),
+          stderr: '',
+          exitCode: 0,
+        };
+      };
+      const outcome = await fixFailureGroup(options);
+      expect(outcome.status).toBe('accepted');
+      expect(outcome.permissionDenials).toEqual([
+        'non-interactive prompt requested permission allow = ["Edit(/outside)"]',
+      ]);
+      expect(prompts[1]).toContain('Previous Tirion permission denial (do not repeat it)');
+      expect(prompts[1]).toContain('allow = ["Edit(/outside)"]');
+      expect(events).toContain('fixer.permission_denied');
+      const proof = JSON.parse(await readFile(outcome.proofPath!, 'utf8')) as {
+        permissionDenials?: string[];
+      };
+      expect(proof.permissionDenials).toEqual(outcome.permissionDenials);
+      expect(outcome.proofPath).toContain(path.join(root, 'runs', 'run-test', 'fixes'));
     });
   });
 
@@ -720,10 +792,36 @@ describe('isolated fixer and verifier', () => {
   it('records the exact supervised build prompt constraints and uses the worktree as cwd', async () => {
     await withRepo(async ({ options, sourceCheckout }) => {
       let prompt = '';
+      let worktree = '';
       options.processRunner = async (input) => {
         if (input.args[0] === 'secrets') return cleanScanResult();
+        worktree = input.cwd;
         prompt = input.args[input.args.indexOf('--prompt') + 1] ?? '';
         expect(input.cwd).not.toBe(sourceCheckout);
+        expect(input.args).toEqual([
+          '--prompt',
+          prompt,
+          '--cd',
+          input.cwd,
+          '--mode',
+          'build',
+          '--access',
+          'workspace',
+          '--shell-sandbox',
+          'external',
+          '--format',
+          'result-json',
+          '--prompt-permission-mode',
+          'fail-on-ask',
+          '--timeout',
+          '1500',
+          '--max-model-requests',
+          '80',
+          '--build-provider-profile',
+          'openai',
+          '--build-base-model',
+          'gpt-5.6-luna',
+        ]);
         expect(input.args).toContain('--mode');
         expect(input.args).toContain('build');
         expect(input.args).toContain('--access');
@@ -744,10 +842,76 @@ describe('isolated fixer and verifier', () => {
       };
       await fixFailureGroup(options);
       expect(prompt).toContain('arduino-cli compile --clean');
+      expect(prompt).toContain('Exact baseline-core verification command');
+      expect(prompt).toContain(
+        'ARDUINO_DIRECTORIES_DATA=' + path.join(options.cacheRoot, 'core-3.3.13'),
+      );
+      expect(prompt).toContain(path.join(worktree, '.brickguard-build', '4.0.0'));
+      expect(prompt).toContain(path.join(worktree, '.brickguard-build', '3.3.13'));
+      expect(prompt).not.toContain(path.join(path.dirname(worktree), '.tirion-build'));
+      expect(prompt).toContain(`--library ${worktree}`);
       expect(prompt).toContain('VSPI_HOST');
       expect(prompt).toContain('keep the code compiling on the OLD core too');
+      expect(prompt).toContain('ESP_ARDUINO_VERSION_VAL(4, 0, 0)');
+      expect(prompt).toContain('enums such as SPI3_HOST cannot be tested with #if defined');
       expect(prompt).toContain('exactly 3 sentences');
-      expect(prompt).toContain('do not run any build command');
+      expect(prompt).toContain('MUST run it too');
+      expect(prompt).not.toContain('do not run any build command');
+    });
+  });
+
+  it('resets a failed build attempt and sends its rejection plus diff to the next prompt', async () => {
+    await withRepo(async ({ options }) => {
+      options.maxAttempts = 2;
+      let workerCalls = 0;
+      const prompts: string[] = [];
+      options.processRunner = async (input) => {
+        if (input.args[0] === 'secrets') return cleanScanResult();
+        workerCalls += 1;
+        prompts.push(input.args[input.args.indexOf('--prompt') + 1] ?? '');
+        if (workerCalls === 2)
+          expect(await readFile(path.join(input.cwd, 'TFT.cpp'), 'utf8')).toBe(
+            'const int pin = 1;\n',
+          );
+        await writeFile(
+          path.join(input.cwd, 'TFT.cpp'),
+          workerCalls === 1 ? '#if defined(SPI3_HOST)\n' : 'const int pin = 2;\n',
+        );
+        return {
+          stdout: JSON.stringify({
+            session_id: `reliability-${workerCalls}`,
+            outcome: { status: 'ok' },
+            exit_code: 0,
+            final_text: 'done',
+            usage: {},
+          }),
+          stderr: '',
+          exitCode: 0,
+        };
+      };
+      options.runner = async (_command, args, context) => {
+        const failedBuild =
+          workerCalls === 1 && context.env.ARDUINO_DIRECTORIES_DATA?.endsWith('core-4.0.0');
+        if (failedBuild) return { stdout: 'error: SPI3_HOST is not a macro', stderr: '', code: 1 };
+        const buildDir = args[args.indexOf('--build-path') + 1]!;
+        await mkdir(buildDir, { recursive: true });
+        const image = new Uint8Array(24);
+        image[0] = 0xe9;
+        image[1] = 3;
+        image[12] = 0;
+        await writeFile(path.join(buildDir, 'app.ino.bin'), image);
+        return {
+          stdout: 'Sketch uses 100 bytes (10%) of program storage space. Maximum is 1000 bytes.',
+          stderr: '',
+          code: 0,
+        };
+      };
+      const outcome = await fixFailureGroup(options);
+      expect(outcome.status).toBe('accepted');
+      expect(workerCalls).toBe(2);
+      expect(prompts[1]).toContain('Verifier rejection reasons to address');
+      expect(prompts[1]).toContain('Previous attempt diff:');
+      expect(prompts[1]).toContain('#if defined(SPI3_HOST)');
     });
   });
 });

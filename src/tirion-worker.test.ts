@@ -127,15 +127,7 @@ exit 1
       timeoutMs: 12_000,
       processRunner: async (input) => {
         expect(input.command).toBe('tirion');
-        expect(input.args).toEqual([
-          'secrets',
-          'scan',
-          '/tmp/worktree',
-          '--build-provider-profile',
-          'openai',
-          '--build-base-model',
-          'gpt-5.6-luna',
-        ]);
+        expect(input.args).toEqual(['secrets', 'scan', '/tmp/worktree']);
         expect(input.cwd).toBe('/tmp/worktree');
         expect(input.timeoutMs).toBe(12_000);
         expect(Object.keys(input.env).sort()).toEqual(['HOME', 'PATH']);
@@ -240,23 +232,41 @@ exit 1
     expect(fake.calls[0]?.args).toContain('--build-base-model');
   });
 
-  it('passes the configured provider profile and base model on every worker call', async () => {
+  it('passes the configured provider profile and base model on the exact prompt call', async () => {
     const fake = new FakeTirionProcessRunner();
     fake.codes = [0];
     await runTirionTask({
       runId: 'explicit-route',
       worktree: '/tmp/worktree',
       prompt: 'repair',
+      timeoutSeconds: 77,
+      maxRequests: 12,
       providerProfile: 'backup-profile',
       baseModel: 'backup-model',
       processRunner: fake.runner,
       maxAttempts: 0,
     });
-    const args = fake.calls[0]?.args ?? [];
-    expect(
-      args.slice(args.indexOf('--build-provider-profile'), args.indexOf('--build-base-model')),
-    ).toEqual(['--build-provider-profile', 'backup-profile']);
-    expect(args.slice(args.indexOf('--build-base-model'))).toEqual([
+    expect(fake.calls[0]?.args).toEqual([
+      '--prompt',
+      'repair',
+      '--cd',
+      '/tmp/worktree',
+      '--mode',
+      'build',
+      '--access',
+      'workspace',
+      '--shell-sandbox',
+      'external',
+      '--format',
+      'result-json',
+      '--prompt-permission-mode',
+      'fail-on-ask',
+      '--timeout',
+      '77',
+      '--max-model-requests',
+      '12',
+      '--build-provider-profile',
+      'backup-profile',
       '--build-base-model',
       'backup-model',
     ]);
@@ -361,6 +371,16 @@ exit 1
   it('validates subagent result data and performs an injectable read-only ping', async () => {
     expect(resultFromSubagent({ stdout: resultJson(0) } as never).session_id).toBe('session-y');
     expect(() => resultFromSubagent({ stdout: '{' } as never)).toThrow();
+    expect(
+      resultFromSubagent({
+        stdout: JSON.stringify({
+          schema_version: 1,
+          outcome: { status: 'failed' },
+          exit_code: 1,
+          error: 'non-interactive prompt requested permission allow = ["Edit(/outside)"]',
+        }),
+      } as never),
+    ).toMatchObject({ session_id: 'unavailable', exit_code: 1 });
     const missingFields: TirionProcessRunner = async () => ({
       stdout: '{}',
       stderr: '',
@@ -373,16 +393,37 @@ exit 1
         prompt: 'repair',
         processRunner: missingFields,
       }),
-    ).rejects.toThrow('missing session_id');
+    ).rejects.toThrow('missing outcome or exit_code');
     const oldLog = console.log;
     const messages: string[] = [];
     console.log = (message?: unknown) => messages.push(String(message));
     try {
       const session = await tirionPing('/tmp/repo', async (input) => {
         expect(input.command).toBe('tirion');
-        expect(input.args).toContain('ask');
-        expect(input.args).toContain('--build-provider-profile');
-        expect(input.args).toContain('--build-base-model');
+        expect(input.args).toEqual([
+          '--prompt',
+          'Reply with exactly: ok',
+          '--cd',
+          '/tmp/repo',
+          '--mode',
+          'ask',
+          '--access',
+          'workspace',
+          '--shell-sandbox',
+          'external',
+          '--format',
+          'result-json',
+          '--prompt-permission-mode',
+          'fail-on-ask',
+          '--timeout',
+          '60',
+          '--max-model-requests',
+          '1',
+          '--build-provider-profile',
+          'openai',
+          '--build-base-model',
+          'gpt-5.6-luna',
+        ]);
         expect(input.timeoutMs).toBe(65_000);
         return { stdout: resultJson(0), stderr: '', exitCode: 0 };
       });

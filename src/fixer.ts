@@ -46,6 +46,7 @@ export interface FixOutcome {
   sizeGrowth?: { bytes: number | null; percent: number | null };
   verifiedResults?: CellResult[];
   retries?: string[];
+  permissionDenials?: string[];
 }
 
 /** Inputs required to repair and independently verify one eligible failure group. */
@@ -113,7 +114,9 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
   const branch = `brickguard/fix-${signature8}`;
   await mkdir(root, { recursive: true });
   await ensureFixWorktree(options.sourceCheckout, worktree, branch, options.commitSha);
+  await ensureBuildPathExcluded(worktree);
   const rejectionReasons: string[] = [];
+  const permissionDenials: string[] = [];
   let lastResult: TirionResult | undefined;
   let checks: FixCheck[] = [];
   let sizeGrowth: FixOutcome['sizeGrowth'];
@@ -136,6 +139,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
       usage: reusableProof.usage,
       retries: reusableProof.retries,
       estimatedCostUsd,
+      permissionDenials: permissionDenials.length ? permissionDenials : undefined,
       checks: verified.checks,
       sizeGrowth: verified.sizeGrowth,
       reusedPriorProofPath: reusableProof.proofPath,
@@ -198,12 +202,19 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
     rejectionReasons.push(...verified.reasons);
   }
 
-  for (
-    let attempt = 1;
-    attempt <= Math.max(1, Math.min(2, options.maxAttempts ?? 2));
-    attempt += 1
-  ) {
-    const prompt = repairPrompt(options, eligible, rejectionReasons);
+  let previousDiff = '';
+  let previousBuildChecksPassed = false;
+  for (let attempt = 1; attempt <= Math.max(1, options.maxAttempts ?? 3); attempt += 1) {
+    if (attempt === 1 || !previousBuildChecksPassed)
+      await resetWorktree(worktree, options.commitSha);
+    const prompt = repairPrompt(
+      options,
+      eligible,
+      rejectionReasons,
+      permissionDenials,
+      worktree,
+      previousDiff,
+    );
     try {
       lastResult = await runTirionTask({
         runId: options.runId,
@@ -218,9 +229,21 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
         sessionStorePath: path.join(options.runDir, 'subagents', 'sessions.json'),
       });
     } catch (error) {
-      rejectionReasons.push(
-        `Tirion worker failed: ${error instanceof Error ? error.message : String(error)}`,
-      );
+      const workerError = error instanceof Error ? error.message : String(error);
+      rejectionReasons.push(`Tirion worker failed: ${workerError}`);
+      const permissionDenial = extractPermissionDenial(workerError);
+      if (permissionDenial) {
+        permissionDenials.push(permissionDenial);
+        await options.onEvent?.('fixer.permission_denied', {
+          signature: options.group.signature,
+          description: options.group.description,
+          attempt,
+          reason: permissionDenial,
+          worktree,
+        });
+      }
+      previousDiff = await worktreeDiff(worktree, options.commitSha);
+      previousBuildChecksPassed = false;
       await options.onEvent?.('fixer.worker_failed', {
         signature: options.group.signature,
         description: options.group.description,
@@ -245,15 +268,29 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
     });
     if (lastResult.exit_code !== 0) {
       const errorDetail = lastResult.error?.replace(/\s+/g, ' ').trim().slice(0, 500);
-      rejectionReasons.push(
-        `Tirion exited with code ${lastResult.exit_code}${errorDetail ? `: ${errorDetail}` : '.'}`,
-      );
+      const exitReason = `Tirion exited with code ${lastResult.exit_code}${errorDetail ? `: ${errorDetail}` : '.'}`;
+      rejectionReasons.push(exitReason);
+      const permissionDenial = extractPermissionDenial(errorDetail ?? '');
+      if (permissionDenial) {
+        permissionDenials.push(permissionDenial);
+        await options.onEvent?.('fixer.permission_denied', {
+          signature: options.group.signature,
+          description: options.group.description,
+          attempt,
+          reason: permissionDenial,
+          worktree,
+        });
+      }
+      previousDiff = await worktreeDiff(worktree, options.commitSha);
+      previousBuildChecksPassed = false;
       continue;
     }
     const verified = await verifyWorktree(options, worktree, eligible);
     checks = verified.checks;
     sizeGrowth = verified.sizeGrowth;
     rejectionReasons.push(...verified.reasons);
+    previousDiff = await worktreeDiff(worktree, options.commitSha);
+    previousBuildChecksPassed = buildChecksPassed(verified.checks);
     if (verified.reasons.length === 0) {
       const commit = await commitFix(options, worktree, branch, eligible[0]!.failing.core);
       const proof = await persistProof(options, signature8, {
@@ -266,6 +303,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
         usage: lastResult.usage,
         retries,
         estimatedCostUsd: estimatedCost(lastResult.usage),
+        permissionDenials: permissionDenials.length ? permissionDenials : undefined,
         checks,
         sizeGrowth,
       });
@@ -302,6 +340,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
         retries,
         usage: lastResult.usage,
         estimatedCostUsd: estimatedCost(lastResult.usage),
+        permissionDenials: permissionDenials.length ? permissionDenials : undefined,
         checks,
         rejectionReasons: [],
         proofPath: proof.proofPath,
@@ -327,6 +366,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
   rejected.usage = lastResult?.usage;
   rejected.estimatedCostUsd = lastResult ? estimatedCost(lastResult.usage) : null;
   rejected.rejectionReasons = rejectionReasons;
+  rejected.permissionDenials = permissionDenials.length ? permissionDenials : undefined;
   rejected.sizeGrowth = sizeGrowth;
   rejected.retries = retries;
   await options.onEvent?.('fixer.rejected', {
@@ -595,32 +635,66 @@ function repairPrompt(
   options: FixFailureOptions,
   eligible: EligibleFailure[],
   rejectionReasons: string[],
+  permissionDenials: string[],
+  worktree: string,
+  previousDiff: string,
 ): string {
   const first = eligible[0]!;
-  const libraries = first.failing.libraries.flatMap((library) => ['--library', library]).join(' ');
-  const buildPath = path.resolve(options.cacheRoot, 'build', first.failing.id.replaceAll('/', '_'));
-  const dataDir = path.join(options.cacheRoot, `core-${first.failing.core}`);
-  const userDir = path.join(options.cacheRoot, `user-${first.failing.core}`);
-  const command =
-    `ARDUINO_DIRECTORIES_DATA=${dataDir} ARDUINO_DIRECTORIES_USER=${userDir} arduino-cli compile --clean -b esp32:esp32:${first.failing.board} ${libraries} ${first.failing.sketch} --build-path ${buildPath}`
-      .replaceAll('  ', ' ')
-      .trim();
+  const failing = mapToWorktree(first.failing, options.sourceCheckout, worktree);
+  const baseline = mapToWorktree(first.baseline, options.sourceCheckout, worktree);
+  const failingCommand = verificationCommand(options, failing, worktree);
+  const baselineCommand = verificationCommand(options, baseline, worktree);
   const errors = eligible.flatMap(({ failureResult }) => failureResult.errors).slice(0, 10);
   const files = extractAffectedFiles(errors);
   return [
     `Repair the ${options.target.name} build for Arduino-ESP32 ${first.failing.core}.`,
-    `Exact failing build command: ${command}`,
+    `Exact failing-core verification command (you MUST run it): ${failingCommand}`,
+    `Exact baseline-core verification command (you MUST run it too): ${baselineCommand}`,
+    'Run both exact commands after every change and only stop when both compile successfully. If you cannot make both commands compile, say so plainly instead of claiming success.',
+    `The exact throwaway build paths are inside the worktree under ${path.join(worktree, '.brickguard-build')}. Use exactly those build paths. If a command is refused by the sandbox or permissions, do not retry it in another way and do not ask for permission: finish with your best reasoned fix and say that you could not compile. The Verifier compiles independently. Never ask for permission.`,
+    permissionDenials.length
+      ? `Previous Tirion permission denial (do not repeat it):\n- ${permissionDenials.join('\n- ')}`
+      : '',
     `First compiler error lines:\n${errors.join('\n') || '(no compiler error lines were captured)'}`,
     `Affected files: ${files.join(', ') || '(not identified; inspect only the compiler-referenced source)'}`,
     options.repairBrief ? `Repair brief from Triage: ${options.repairBrief}` : '',
-    'Hard constraints: make the smallest possible change; keep the code compiling on the OLD core too (use #if ESP_ARDUINO_VERSION >= ESP_ARDUINO_VERSION_VAL(4, 0, 0) guards or an equivalent compatible approach); do not reformat or touch unrelated files; do not edit tests or CI; do not add dependencies; do not run any build command or write to the Arduino cache because the independent Verifier runs the exact command after your change.',
-    'At the end, explain the change in exactly 3 sentences.',
+    'Hard constraints: make the smallest possible change; keep the code compiling on the OLD core too; preprocessor guards must use macros that exist on both cores, for example ESP_ARDUINO_VERSION with ESP_ARDUINO_VERSION_VAL(4, 0, 0) or ESP_ARDUINO_VERSION_MAJOR; enums such as SPI3_HOST cannot be tested with #if defined(...); do not reformat or touch unrelated files; do not edit tests or CI; do not add dependencies.',
     rejectionReasons.length
       ? `Verifier rejection reasons to address:\n- ${rejectionReasons.join('\n- ')}`
       : '',
+    previousDiff ? `Previous attempt diff:\n${previousDiff}` : '',
+    'At the end, explain the change in exactly 3 sentences and state plainly whether both exact verification commands compiled.',
   ]
     .filter(Boolean)
     .join('\n\n');
+}
+
+/** Builds the exact clean compile command that Tirion must execute before answering. */
+function verificationCommand(options: FixFailureOptions, cell: Cell, worktree: string): string {
+  const dataDir = path.join(options.cacheRoot, `core-${cell.core}`);
+  const userDir = path.join(options.cacheRoot, `user-${cell.core}`);
+  const buildPath = path.join(worktree, '.brickguard-build', cell.core);
+  const libraries = [worktree, ...cell.libraries.filter((library) => library !== worktree)];
+  return [
+    `ARDUINO_DIRECTORIES_DATA=${shellArgument(dataDir)}`,
+    `ARDUINO_DIRECTORIES_USER=${shellArgument(userDir)}`,
+    'arduino-cli',
+    'compile',
+    '--clean',
+    '-b',
+    `esp32:esp32:${cell.board}`,
+    ...libraries.flatMap((library) => ['--library', shellArgument(library)]),
+    shellArgument(cell.sketch),
+    '--build-path',
+    shellArgument(buildPath),
+  ].join(' ');
+}
+
+/** Quotes a prompt path only when the shell would otherwise split it. */
+function shellArgument(value: string): string {
+  if (!value) return "''";
+  if (!/[\s'"$`]/.test(value)) return value;
+  return "'" + value.replaceAll("'", "'\"'\"'") + "'";
 }
 
 function extractAffectedFiles(lines: string[]): string[] {
@@ -693,6 +767,43 @@ async function findReusableAcceptedProof(
     }
   }
   return undefined;
+}
+
+/** Resets an attempt to the pinned source commit and removes untracked files. */
+async function resetWorktree(worktree: string, commitSha: string): Promise<void> {
+  await execGit(worktree, ['reset', '--hard', commitSha]);
+  await execGit(worktree, ['clean', '-fd']);
+}
+
+/** Returns the current patch relative to the pinned source commit for the next prompt. */
+async function worktreeDiff(worktree: string, commitSha: string): Promise<string> {
+  return execGit(worktree, ['diff', commitSha]);
+}
+
+/** Reports whether every independent compile check passed in an attempt. */
+function buildChecksPassed(checks: FixCheck[]): boolean {
+  const buildChecks = checks.filter(
+    (check) =>
+      check.name.startsWith('new_core_build:') ||
+      check.name.startsWith('baseline_build:') ||
+      check.name.startsWith('previously_passing_cell:'),
+  );
+  return buildChecks.length > 0 && buildChecks.every((check) => check.status === 'pass');
+}
+
+async function ensureBuildPathExcluded(worktree: string): Promise<void> {
+  const gitExclude = await execGit(worktree, ['rev-parse', '--git-path', 'info/exclude']);
+  const excludePath = path.isAbsolute(gitExclude) ? gitExclude : path.resolve(worktree, gitExclude);
+  let contents = '';
+  try {
+    contents = await readFile(excludePath, 'utf8');
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+  }
+  if (/^\.brickguard-build\/?$/m.test(contents)) return;
+  await mkdir(path.dirname(excludePath), { recursive: true });
+  const separator = contents && !contents.endsWith('\n') ? '\n' : '';
+  await writeFile(excludePath, `${contents}${separator}.brickguard-build/\n`);
 }
 
 async function ensureFixWorktree(
@@ -931,6 +1042,15 @@ function summarizeSecretScan(result: { exitCode: number; stdout: string; stderr:
   }
 }
 
+function extractPermissionDenial(detail: string): string | undefined {
+  const normalized = detail.replace(/\s+/g, ' ').trim();
+  return /permission|permitted|fail-on-ask|sandbox|requested permission|allow\s*=|EACCES|EPERM/i.test(
+    normalized,
+  )
+    ? normalized.slice(0, 1000)
+    : undefined;
+}
+
 function addCheck(
   checks: FixCheck[],
   reasons: string[],
@@ -940,6 +1060,10 @@ function addCheck(
 ): void {
   checks.push({ name, status: passed ? 'pass' : 'fail', evidence });
   if (!passed) reasons.push(`${name}: ${evidence}`);
+}
+
+function isBuildArtifact(file: string): boolean {
+  return file === '.brickguard-build' || file.startsWith('.brickguard-build/');
 }
 
 async function inspectDiff(
@@ -954,12 +1078,13 @@ async function inspectDiff(
   stat: string;
 }> {
   await execGit(worktree, ['add', '-N', '--', '.']);
+  const diffPathspec = ['.', ':(exclude).brickguard-build/**'];
   const [stat, names, numberOutput] = await Promise.all([
-    execGit(worktree, ['diff', baseCommit, '--stat']),
-    execGit(worktree, ['diff', baseCommit, '--name-only']),
-    execGit(worktree, ['diff', baseCommit, '--numstat']),
+    execGit(worktree, ['diff', baseCommit, '--stat', '--', ...diffPathspec]),
+    execGit(worktree, ['diff', baseCommit, '--name-only', '--', ...diffPathspec]),
+    execGit(worktree, ['diff', baseCommit, '--numstat', '--', ...diffPathspec]),
   ]);
-  const files = names ? names.split(/\r?\n/).filter(Boolean) : [];
+  const files = names ? names.split(/\r?\n/).filter((file) => file && !isBuildArtifact(file)) : [];
   const changedLines = numberOutput
     .split(/\r?\n/)
     .filter(Boolean)

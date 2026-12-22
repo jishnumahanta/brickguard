@@ -6,7 +6,7 @@
   "runsDir": "runs",
   "fixerTimeoutSeconds": 1500,
   "fixerMaxRequests": 80,
-  "fixerAttempts": 2,
+  "fixerAttempts": 3,
   "maxChangedLines": 60,
   "sonarProjects": {},
   "push": false,

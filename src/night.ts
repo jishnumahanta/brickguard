@@ -128,7 +128,7 @@ export async function loadNightConfig(file = 'config/night.json'): Promise<Night
     runsDir: process.env.BRICKGUARD_RUNS_DIR ?? config.runsDir,
     fixerTimeoutSeconds: config.fixerTimeoutSeconds ?? 1500,
     fixerMaxRequests: config.fixerMaxRequests ?? 80,
-    fixerAttempts: config.fixerAttempts ?? 2,
+    fixerAttempts: config.fixerAttempts ?? 3,
     maxChangedLines: config.maxChangedLines ?? 60,
     sonarProjects: config.sonarProjects ?? {},
     push: config.push ?? false,
@@ -623,12 +623,27 @@ function summarizeTokenUsage(usage: unknown): string {
   return tokens.length ? tokens.join(', ') : 'token fields unavailable';
 }
 
-function isSubscriptionCovered(usage: unknown): boolean {
-  if (!usage || typeof usage !== 'object') return false;
+function subscriptionCoverage(usages: unknown[]): boolean | null {
+  const configured = process.env.TIRION_SUBSCRIPTION_COVERED?.trim().toLowerCase();
+  if (configured === 'true') return true;
+  if (configured === 'false') return false;
+  const observed = usages.map(subscriptionCoverageFromUsage).filter((value) => value !== null);
+  if (observed.includes(true)) return true;
+  return observed.length ? false : null;
+}
+
+function subscriptionCoverageFromUsage(usage: unknown): boolean | null {
+  if (!usage || typeof usage !== 'object') return null;
   const session = (usage as Record<string, unknown>).session;
-  if (!session || typeof session !== 'object') return false;
+  if (!session || typeof session !== 'object') return null;
   const coveredMicros = (session as Record<string, unknown>).subscription_covered_usd_micros;
-  return typeof coveredMicros === 'number' && coveredMicros > 0;
+  return typeof coveredMicros === 'number' ? coveredMicros > 0 : null;
+}
+
+function mergeSubscriptionCoverage(values: Array<boolean | null | undefined>): boolean | null {
+  const known = values.filter((value): value is boolean => typeof value === 'boolean');
+  if (known.includes(true)) return true;
+  return known.length ? false : null;
 }
 
 function sumKnownCosts(fixes: FixOutcome[]): number | null {
@@ -716,6 +731,7 @@ export async function runNightPass(options: {
       issues: pendingSelfFix.issues,
       timeoutSeconds: config.fixerTimeoutSeconds ?? 1500,
       maxRequests: config.fixerMaxRequests ?? 80,
+      maxAttempts: Math.max(1, config.fixerAttempts ?? 3),
       tirionProviderProfile: config.tirion?.providerProfile,
       tirionBaseModel: config.tirion?.baseModel,
       worktreeRoot: options.selfFixWorktreeRoot,
@@ -850,7 +866,7 @@ export async function runNightPass(options: {
           runId,
           timeoutSeconds: config.fixerTimeoutSeconds ?? 1500,
           maxRequests: config.fixerMaxRequests ?? 80,
-          maxAttempts: Math.max(1, Math.min(2, config.fixerAttempts ?? 2)),
+          maxAttempts: Math.max(1, config.fixerAttempts ?? 3),
           maxChangedLines: config.maxChangedLines ?? 60,
           tirionProviderProfile: config.tirion?.providerProfile,
           tirionBaseModel: config.tirion?.baseModel,
@@ -1022,11 +1038,8 @@ export async function runNightPass(options: {
         cost: {
           tirionUsd,
           omegaUsd: null,
-          subscriptionCovered: Boolean(
-            process.env.TIRION_SUBSCRIPTION_COVERED === 'true' ||
-            fixOutcomes.some((fix) => isSubscriptionCovered(fix.usage)),
-          ),
-          modelUsage: `${fixOutcomes.filter((fix) => fix.sessionId).length} Tirion session(s): ${fixOutcomes.map((fix) => summarizeTokenUsage(fix.usage)).join('; ') || 'no worker usage'}; Omega request budget ${config.modelBudget.maxRequests}, measured token totals unavailable.`,
+          subscriptionCovered: subscriptionCoverage(fixOutcomes.map((fix) => fix.usage)),
+          modelUsage: `${fixOutcomes.filter((fix) => fix.sessionId).length} Tirion session(s): ${fixOutcomes.map((fix) => summarizeTokenUsage(fix.usage)).join('; ') || 'no worker usage'}; Omega model calls: ${provider ? 1 : 0} (token counts not reported by Omega)`,
         },
         runtime: {
           startedAt: new Date(passStarted).toISOString(),
@@ -1409,7 +1422,7 @@ interface RoundReportRecord {
   cost?: {
     tirionUsd?: number | null;
     omegaUsd?: number | null;
-    subscriptionCovered?: boolean;
+    subscriptionCovered?: boolean | null;
     modelUsage?: string;
   };
   events?: string[];
@@ -1477,7 +1490,9 @@ async function writeFinalNightReports(
     cost: {
       tirionUsd: costs.length ? costs.reduce((sum, value) => sum + value, 0) : null,
       omegaUsd: null,
-      subscriptionCovered: records.some((record) => record.cost?.subscriptionCovered),
+      subscriptionCovered: mergeSubscriptionCoverage(
+        records.map((record) => record.cost?.subscriptionCovered),
+      ),
       modelUsage:
         records
           .map((record) => record.cost?.modelUsage)

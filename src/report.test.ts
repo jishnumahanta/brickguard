@@ -160,6 +160,20 @@ describe('renderReport', () => {
     expect(html).not.toContain('<img');
   });
 
+  it('reports unmeasured Omega cost and unknown subscription coverage honestly', () => {
+    const report = renderReport([], [], {
+      cost: {
+        tirionUsd: null,
+        omegaUsd: null,
+        subscriptionCovered: null,
+        modelUsage: 'Omega model calls: 0 (token counts not reported by Omega)',
+      },
+    });
+    expect(report).toContain('Omega cost not measured by Omega');
+    expect(report).toContain('subscription-covered: unknown');
+    expect(report).toContain('Omega model calls: 0 (token counts not reported by Omega)');
+  });
+
   it('renders local runtime and model-cost details', () => {
     const report = renderReport([], [], {
       cost: {
@@ -198,6 +212,14 @@ describe('renderReport', () => {
     const html = renderReportHtml(`| value |\n|${hostile}|\n| ${hostile} |`);
     expect(performance.now() - started).toBeLessThan(1_000);
     expect(html).toContain('<table>');
+  });
+
+  it('renders a hostile heading without super-linear backtracking', () => {
+    const hostile = `#${' '.repeat(50_000)}heading`;
+    const started = performance.now();
+    const html = renderReportHtml(hostile);
+    expect(performance.now() - started).toBeLessThan(1_000);
+    expect(html).toContain('<h1>heading</h1>');
   });
 
   it('does not print raw JSON objects into the Markdown report', () => {

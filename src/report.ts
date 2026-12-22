@@ -41,7 +41,7 @@ export interface ReportOptions {
     | {
         tirionUsd: number | null;
         omegaUsd: number | null;
-        subscriptionCovered: boolean;
+        subscriptionCovered: boolean | null;
         modelUsage: string;
       };
   runtime?: string | { startedAt: string; endedAt: string; rounds: number; heartbeats: number };
@@ -127,7 +127,7 @@ export function renderReport(
     ...(options.needsHuman ?? []).map((item) => `- [ ] ${item}`),
     '',
     '## Cost and runtime',
-    `- Cost: ${typeof options.cost === 'string' ? options.cost : `Tirion ${formatMoney(options.cost?.tirionUsd)}; Omega ${formatMoney(options.cost?.omegaUsd)}; subscription-covered: ${options.cost?.subscriptionCovered ? 'yes' : 'no/unknown'}`}.`,
+    `- Cost: ${typeof options.cost === 'string' ? options.cost : `Tirion ${formatMoney(options.cost?.tirionUsd)}; Omega cost not measured by Omega; subscription-covered: ${formatSubscriptionCoverage(options.cost?.subscriptionCovered)}`}.`,
     `- Model usage: ${typeof options.cost === 'string' ? 'not separately measured' : (options.cost?.modelUsage ?? 'not measured')}.`,
     `- Runtime: ${typeof options.runtime === 'string' ? options.runtime : `${options.runtime?.startedAt ?? 'unknown'} to ${options.runtime?.endedAt ?? 'unknown'}; ${options.runtime?.rounds ?? 1} round(s); ${options.runtime?.heartbeats ?? 0} heartbeats`}.`,
     '',
@@ -231,6 +231,10 @@ function formatMoney(value?: number | null): string {
   return value === null || value === undefined ? 'not available' : `$${value.toFixed(4)}`;
 }
 
+function formatSubscriptionCoverage(value?: boolean | null): string {
+  return value === true ? 'yes' : value === false ? 'no' : 'unknown';
+}
+
 function markdownToHtml(markdown: string): string {
   const lines = markdown.split(/\r?\n/);
   const html: string[] = [];
@@ -248,10 +252,9 @@ function markdownToHtml(markdown: string): string {
       html.push(renderTable(rows));
       continue;
     }
-    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    const heading = parseHeading(line);
     if (heading) {
-      const level = heading[1]!.length;
-      html.push(`<h${level}>${inlineMarkup(heading[2]!)}</h${level}>`);
+      html.push(`<h${heading.level}>${inlineMarkup(heading.text)}</h${heading.level}>`);
       index += 1;
       continue;
     }
@@ -272,6 +275,19 @@ function markdownToHtml(markdown: string): string {
     index += 1;
   }
   return html.join('\n');
+}
+
+function parseHeading(line: string): { level: number; text: string } | undefined {
+  let level = 0;
+  while (level < line.length && line[level] === '#') level += 1;
+  if (level === 0 || level > 3 || !isMarkdownWhitespace(line[level] ?? '')) return undefined;
+  let textStart = level;
+  while (textStart < line.length && isMarkdownWhitespace(line[textStart]!)) textStart += 1;
+  return textStart < line.length ? { level, text: line.slice(textStart) } : undefined;
+}
+
+function isMarkdownWhitespace(value: string): boolean {
+  return value.length > 0 && value.trim().length === 0;
 }
 
 function renderTable(rows: string[][]): string {
