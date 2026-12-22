@@ -1,0 +1,24 @@
+BrickGuard official preflight: official-2026-12-22T12-00-39Z
+Started: 2026-12-22T12:00:39Z
+PASS tirion on PATH: /Users/jishnu/.local/bin/tirion
+PASS tirion version: tirion 0.5.0.983+a793bae22837
+PASS omega on PATH: /opt/homebrew/bin/omega
+PASS omega version: 1.9.0
+PASS arduino-cli on PATH: /opt/homebrew/bin/arduino-cli
+PASS caffeinate on PATH: /usr/bin/caffeinate
+PASS arduino-cli version: arduino-cli  Version: 1.5.1 Commit: Homebrew Date: 2026-06-05T09:39:33Z
+INFO Tirion route: profile=openai model=gpt-5.4-mini
+PASS Tirion provider ping: session_id: sess_34e6b48d6ec22710
+PASS Omega architecture/provider check: Omega workflow architecture check passed.
+PASS Omega provider ping: ok
+PASS build artifacts for Sonar client: 
+PASS core data directory: /Volumes/MacStorage/Coding/brickguard-cache/core-3.3.13
+PASS core data directory: /Volumes/MacStorage/Coding/brickguard-cache/core-4.0.0
+PASS free disk: 52311512 KiB available
+PASS network reachable: {"id":"1BD809FA-AWHW8ct9-T_TB3XqouNu","version":"8.0.0.119963","status":"UP"}
+PASS repository git status: clean at launch
+PASS SonarQube gate: gate=OK openIssues=0
+Preflight result: PASS (0 failure(s))
+Resume command: bash scripts/official-resume.sh official-2026-12-22T12-00-39Z
+Starting official run; output is appended to runs/official-2026-12-22T12-00-39Z/stdout.log
+Exact resume command: bash scripts/official-resume.sh official-2026-12-22T12-00-39Z

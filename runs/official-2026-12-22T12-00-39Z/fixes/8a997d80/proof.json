@@ -1,0 +1,325 @@
+{
+  "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+  "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+  "signature8": "8a997d80",
+  "status": "rejected",
+  "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+  "worktree": "/Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80",
+  "branch": "brickguard/fix-8a997d80",
+  "checks": [],
+  "rejectionReasons": [
+    "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  ],
+  "sessionId": "sess_d26cc31ba20e0e91",
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "openai",
+        "provider_profile": "openai",
+        "model": "gpt-5.4-mini",
+        "pricing": {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        },
+        "reference_input_usd_micros_per_mtok": 750000,
+        "reference_output_usd_micros_per_mtok": 4500000,
+        "usd_origin": "local_estimate",
+        "accounting_available": true,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "openai:gpt-5.4-mini"
+        ]
+      }
+    ],
+    "turn": {
+      "input_tokens": 14920,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_write_input_tokens": 14911,
+      "cache_usage_estimated": true,
+      "estimated_usd_micros": 11189,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-mini",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797884936
+            },
+            "rates": {
+              "input": 750000,
+              "output": 4500000,
+              "cache_read": 75000,
+              "cache_write": null,
+              "cache_write_1h": null,
+              "context_overflow": []
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "context_overflow": "bundled",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "models_dev": {
+                "provider": "openai",
+                "model": "gpt-5.4-mini"
+              },
+              "bundled": {
+                "provider": "openai",
+                "model": "gpt-5.4-mini"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [
+              "Cache writes billed at the input rate"
+            ],
+            "accounting_unavailable": false,
+            "estimate_only": false
+          }
+        }
+      ],
+      "priced_provider_calls": 1,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 1,
+      "failed_provider_requests": 1,
+      "provider_requests": [
+        {
+          "process_scope_id": "0f6d5e92d0ee1a85c07fccb0d85e9753",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai",
+          "provider_profile": "openai",
+          "requested_model": "gpt-5.4-mini",
+          "wire_protocol": "open_ai_responses",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-5.4-mini-2026-03-17",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "failure_phase": "stream",
+          "failure_kind": "unknown",
+          "failure_retryability": "terminal",
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 14920,
+          "cache_write_input_tokens": 14911,
+          "estimated_input_tokens": 13029,
+          "gate_input_tokens": 12003,
+          "raw_context_window_tokens": 400000,
+          "effective_input_window_tokens": 368000,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 32572,
+          "estimated_usd_micros": 11189,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ],
+      "unpriced_provider_cost_exposure_usd_micros": 574582,
+      "unpriced_provider_cost_exposure_attempts": 1,
+      "served_model": "gpt-5.4-mini-2026-03-17",
+      "served_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    "session": {
+      "input_tokens": 14920,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_write_input_tokens": 14911,
+      "cache_usage_estimated": true,
+      "estimated_usd_micros": 11189,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.4-mini",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797884936
+            },
+            "rates": {
+              "input": 750000,
+              "output": 4500000,
+              "cache_read": 75000,
+              "cache_write": null,
+              "cache_write_1h": null,
+              "context_overflow": []
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "context_overflow": "bundled",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "models_dev": {
+                "provider": "openai",
+                "model": "gpt-5.4-mini"
+              },
+              "bundled": {
+                "provider": "openai",
+                "model": "gpt-5.4-mini"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [
+              "Cache writes billed at the input rate"
+            ],
+            "accounting_unavailable": false,
+            "estimate_only": false
+          }
+        }
+      ],
+      "priced_provider_calls": 1,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 3,
+      "failed_provider_requests": 2,
+      "provider_requests": [
+        {
+          "process_scope_id": "0f6d5e92d0ee1a85c07fccb0d85e9753",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai",
+          "provider_profile": "openai",
+          "requested_model": "gpt-5.4-mini",
+          "wire_protocol": "open_ai_responses",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-5.4-mini-2026-03-17",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "failure_phase": "stream",
+          "failure_kind": "unknown",
+          "failure_retryability": "terminal",
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 14920,
+          "cache_write_input_tokens": 14911,
+          "estimated_input_tokens": 13029,
+          "gate_input_tokens": 12003,
+          "raw_context_window_tokens": 400000,
+          "effective_input_window_tokens": 368000,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 32572,
+          "estimated_usd_micros": 11189,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        },
+        {
+          "process_scope_id": "0f6d5e92d0ee1a85c07fccb0d85e9753",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "memory_extraction",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6-luna",
+          "wire_protocol": "open_ai_responses",
+          "requested_service_tier": "standard",
+          "dispatch_evidence": "transport_dispatch",
+          "failure_phase": "body",
+          "failure_kind": "quota",
+          "failure_http_status": 429,
+          "failure_retryability": "retryable",
+          "settlement": "retried",
+          "usage_authority": "unavailable",
+          "usage_unavailable_reason": "attempt_not_accepted",
+          "estimated_input_tokens": 4625,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "user override",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 2048,
+          "estimated_context_utilization_millionths": 24533,
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        },
+        {
+          "process_scope_id": "0f6d5e92d0ee1a85c07fccb0d85e9753",
+          "sequence": 3,
+          "logical_request_sequence": 2,
+          "attempt": 2,
+          "lane": "memory_extraction",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6-luna",
+          "wire_protocol": "open_ai_responses",
+          "requested_service_tier": "standard",
+          "retry_of_sequence": 2,
+          "retry_reason": "rate_limit",
+          "dispatch_evidence": "transport_dispatch",
+          "settlement": "settled",
+          "usage_authority": "unavailable",
+          "usage_unavailable_reason": "attempt_not_accepted",
+          "estimated_input_tokens": 4625,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "user override",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 2048,
+          "estimated_context_utilization_millionths": 24533,
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ],
+      "unpriced_provider_cost_exposure_usd_micros": 576068,
+      "unpriced_provider_cost_exposure_attempts": 2,
+      "served_models": [
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    }
+  },
+  "estimatedCostUsd": 0.011189,
+  "retries": [],
+  "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+  "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch"
+}

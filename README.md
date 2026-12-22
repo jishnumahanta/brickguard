@@ -35,16 +35,25 @@ Omega owns the durable workflow, named handoffs, checkpointing and run journal. 
 
 ## Does it qualify?
 
-| Requirement             | Status  | Link |
-| ----------------------- | ------- | ---- |
-| Built with Tirion       | pending | TBD  |
-| Public repo and licence | pending | TBD  |
-| SonarQube gate          | pending | TBD  |
-| Runs on Omega           | pending | TBD  |
-| 6-hour unattended log   | pending | TBD  |
-| Pull-the-plug test      | pending | TBD  |
-| Demo video              | pending | TBD  |
-| Feedback form           | pending | TBD  |
+| Requirement             | Status  | Link                                                                                                                                                     |
+| ----------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Built with Tirion       | done    | [prompts and session ids](docs/BUILD-LOG.md), [prompts](docs/prompts/)                                                                                   |
+| Public repo and licence | done    | MIT, this repository                                                                                                                                     |
+| SonarQube gate          | done    | [gate on main](https://sonarcloud.io/summary/overall?id=jishnumahanta_brickguard&branch=main)                                                            |
+| Runs on Omega           | done    | `npm run check:omega`, workflows in `src/night.ts`                                                                                                       |
+| 6-hour unattended log   | done    | [night.log](runs/official-2026-12-22T12-00-39Z/night.log), 7 h 13 min, 12 rounds, [morning report](runs/official-2026-12-22T12-00-39Z/MORNING_REPORT.md) |
+| Pull-the-plug test      | done    | [plug-test evidence](runs/plug-test-1797923064442), `npm run plug-test`                                                                                  |
+| Demo video              | pending | TBD                                                                                                                                                      |
+| Feedback form           | pending | TBD                                                                                                                                                      |
+
+### About the official run
+
+Run `official-2026-12-22T12-00-39Z` started 22 Dec 2026 17:31 IST and ended 23 Dec 00:44 IST (7 h 13 min, 12 rounds, 12 reports, 86 heartbeats, no failed rounds, nobody typed into it). Models: Tirion and Omega both used `gpt-5.4-mini`. Honest notes:
+
+- Two earlier launches were stopped by me within minutes (wrong model and a shutdown bug) and one died after 26 minutes (the report step crashed on a build image removed from disk, fixed in commit `7131d41`). Their folders are not part of the evidence.
+- 4 of 30 cells fail on core 4.0.0 (the LibSSH-ESP32 Mbed TLS 4 break). Tirion's repair of that one was rejected by the verifier in round 1, and from round 2 on the model provider refused the call with `credit_balance_exhausted`, so no new LibSSH fix was attempted. The log records every one of those rejections.
+- The TFT_eSPI repair was verified in round 1 and re-verified in each later round without a new model call. The "12 fixes verified" headline in the morning report counts those re-verifications, not 12 different fixes.
+- The SonarQube gate check inside the Verifier is skipped for third-party forks (no project mapping), and the report says so.
 
 ## Other AI tools used
 

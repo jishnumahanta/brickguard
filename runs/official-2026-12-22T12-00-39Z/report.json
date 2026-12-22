@@ -1,0 +1,2625 @@
+{
+  "runId": "official-2026-12-22T12-00-39Z",
+  "startedAt": "2026-12-22T12:00:59.014Z",
+  "endedAt": "2026-12-22T19:14:02.269Z",
+  "rounds": 12,
+  "results": [
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 28583,
+      "errors": [],
+      "sketchBytes": 1054356,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32_3.3.13/BasicOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 28256,
+      "errors": [],
+      "sketchBytes": 1102729,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32_4.0.0/BasicOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 26737,
+      "errors": [],
+      "sketchBytes": 1133041,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32c3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32c3_3.3.13/BasicOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 25495,
+      "errors": [],
+      "sketchBytes": 1186459,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32c3_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32c3_4.0.0/BasicOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 31299,
+      "errors": [],
+      "sketchBytes": 1022783,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32s3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32s3_3.3.13/BasicOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 29133,
+      "errors": [],
+      "sketchBytes": 1093264,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32s3_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_BasicOTA_esp32s3_4.0.0/BasicOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 31822,
+      "errors": [],
+      "sketchBytes": 1053708,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32_3.3.13/FreeRTOSMultiTask.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 29477,
+      "errors": [],
+      "sketchBytes": 1102081,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32_4.0.0/FreeRTOSMultiTask.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 28665,
+      "errors": [],
+      "sketchBytes": 1132179,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32c3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32c3_3.3.13/FreeRTOSMultiTask.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 26378,
+      "errors": [],
+      "sketchBytes": 1185583,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32c3_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32c3_4.0.0/FreeRTOSMultiTask.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 29967,
+      "errors": [],
+      "sketchBytes": 1022175,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32s3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32s3_3.3.13/FreeRTOSMultiTask.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 28564,
+      "errors": [],
+      "sketchBytes": 1092640,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32s3_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_FreeRTOSMultiTask_esp32s3_4.0.0/FreeRTOSMultiTask.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 35442,
+      "errors": [],
+      "sketchBytes": 1053344,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32_3.3.13/ScheduledOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 30099,
+      "errors": [],
+      "sketchBytes": 1101653,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32_4.0.0/ScheduledOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 28457,
+      "errors": [],
+      "sketchBytes": 1131779,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32c3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32c3_3.3.13/ScheduledOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 26503,
+      "errors": [],
+      "sketchBytes": 1185207,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32c3_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32c3_4.0.0/ScheduledOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 30574,
+      "errors": [],
+      "sketchBytes": 1021751,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32s3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32s3_3.3.13/ScheduledOTA.ino.bin"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 31031,
+      "errors": [],
+      "sketchBytes": 1092212,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32s3_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/GitReleaseOTA_ScheduledOTA_esp32s3_4.0.0/ScheduledOTA.ino.bin"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 33765,
+      "errors": [],
+      "sketchBytes": 1267497,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/LibSSH-ESP32_exec_esp32_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/LibSSH-ESP32_exec_esp32_3.3.13/exec.ino.bin"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32/4.0.0",
+      "ok": false,
+      "exitCode": 1,
+      "durationMs": 8215,
+      "errors": [
+        "/Volumes/MacStorage/Coding/brickguard/work/repos/LibSSH-ESP32/src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+        "Error during build: exit status 1",
+        "/Volumes/MacStorage/Coding/brickguard/work/repos/LibSSH-ESP32/src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+        "Error during build: exit status 1"
+      ],
+      "sketchBytes": null,
+      "maxBytes": null,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/LibSSH-ESP32_exec_esp32_4.0.0",
+      "binPath": null
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32c3/3.3.13",
+      "ok": false,
+      "exitCode": 1,
+      "durationMs": 30778,
+      "errors": [
+        "Error during build: text section exceeds available space in board",
+        "Error during build: text section exceeds available space in board"
+      ],
+      "sketchBytes": 1327039,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/LibSSH-ESP32_exec_esp32c3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/LibSSH-ESP32_exec_esp32c3_3.3.13/exec.ino.bin"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32c3/4.0.0",
+      "ok": false,
+      "exitCode": 1,
+      "durationMs": 7536,
+      "errors": [
+        "/Volumes/MacStorage/Coding/brickguard/work/repos/LibSSH-ESP32/src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+        "Error during build: exit status 1",
+        "/Volumes/MacStorage/Coding/brickguard/work/repos/LibSSH-ESP32/src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+        "Error during build: exit status 1"
+      ],
+      "sketchBytes": null,
+      "maxBytes": null,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/LibSSH-ESP32_exec_esp32c3_4.0.0",
+      "binPath": null
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32s3/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 35387,
+      "errors": [],
+      "sketchBytes": 1209022,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/LibSSH-ESP32_exec_esp32s3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/LibSSH-ESP32_exec_esp32s3_3.3.13/exec.ino.bin"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32s3/4.0.0",
+      "ok": false,
+      "exitCode": 1,
+      "durationMs": 8732,
+      "errors": [
+        "/Volumes/MacStorage/Coding/brickguard/work/repos/LibSSH-ESP32/src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+        "Error during build: exit status 1",
+        "/Volumes/MacStorage/Coding/brickguard/work/repos/LibSSH-ESP32/src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+        "Error during build: exit status 1"
+      ],
+      "sketchBytes": null,
+      "maxBytes": null,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/LibSSH-ESP32_exec_esp32s3_4.0.0",
+      "binPath": null
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 23600,
+      "errors": [],
+      "sketchBytes": 484548,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13/Animated_Eyes_1.ino.bin"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 23295,
+      "errors": [],
+      "sketchBytes": 496832,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0/Animated_Eyes_1.ino.bin"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 24694,
+      "errors": [],
+      "sketchBytes": 515518,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32c3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32c3_3.3.13/Animated_Eyes_1.ino.bin"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 22231,
+      "errors": [],
+      "sketchBytes": 519241,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32c3_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32c3_4.0.0/Animated_Eyes_1.ino.bin"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 28330,
+      "errors": [],
+      "sketchBytes": 507660,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32s3_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32s3_3.3.13/Animated_Eyes_1.ino.bin"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 25364,
+      "errors": [],
+      "sketchBytes": 514685,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32s3_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32s3_4.0.0/Animated_Eyes_1.ino.bin"
+    }
+  ],
+  "groups": [
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "cells": [
+        "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0"
+      ]
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "cells": [
+        "LibSSH-ESP32/exec/esp32/4.0.0",
+        "LibSSH-ESP32/exec/esp32c3/4.0.0",
+        "LibSSH-ESP32/exec/esp32s3/4.0.0"
+      ]
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "cells": [
+        "LibSSH-ESP32/exec/esp32c3/3.3.13"
+      ]
+    }
+  ],
+  "ota": [
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1054512 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "80.5% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1102880 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "84.1% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1133184 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/3.3.13",
+      "name": "slot_headroom",
+      "status": "warn",
+      "detail": "86.5% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-C3 vs esp32c3"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1186608 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/4.0.0",
+      "name": "slot_headroom",
+      "status": "warn",
+      "detail": "90.5% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-C3 vs esp32c3"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1022928 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "78.0% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-S3 vs esp32s3"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1093424 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "83.4% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-S3 vs esp32s3"
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1053856 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "80.4% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1102240 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "84.1% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1132336 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/3.3.13",
+      "name": "slot_headroom",
+      "status": "warn",
+      "detail": "86.4% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-C3 vs esp32c3"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1185744 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/4.0.0",
+      "name": "slot_headroom",
+      "status": "warn",
+      "detail": "90.5% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-C3 vs esp32c3"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1022320 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "78.0% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-S3 vs esp32s3"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1092800 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "83.4% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-S3 vs esp32s3"
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1053488 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "80.4% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1101808 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "84.1% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1131936 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/3.3.13",
+      "name": "slot_headroom",
+      "status": "warn",
+      "detail": "86.4% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-C3 vs esp32c3"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1185360 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/4.0.0",
+      "name": "slot_headroom",
+      "status": "warn",
+      "detail": "90.4% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-C3 vs esp32c3"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1021904 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "78.0% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-S3 vs esp32s3"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1092368 / 1310720 bytes"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "83.3% used"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-S3 vs esp32s3"
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1267648 / 1310720 bytes"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32/3.3.13",
+      "name": "slot_headroom",
+      "status": "warn",
+      "detail": "96.7% used"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32c3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32c3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "fail",
+      "detail": "1327184 / 1310720 bytes"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32c3/3.3.13",
+      "name": "slot_headroom",
+      "status": "fail",
+      "detail": "101.3% used"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32c3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-C3 vs esp32c3"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32c3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32s3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32s3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "1209168 / 1310720 bytes"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32s3/3.3.13",
+      "name": "slot_headroom",
+      "status": "warn",
+      "detail": "92.3% used"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32s3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-S3 vs esp32s3"
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32s3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "484720 / 1310720 bytes"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "37.0% used"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "496992 / 1310720 bytes"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "37.9% used"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "515680 / 1310720 bytes"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "39.3% used"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-C3 vs esp32c3"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "519408 / 1310720 bytes"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "39.6% used"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-C3 vs esp32c3"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "507824 / 1310720 bytes"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "38.7% used"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-S3 vs esp32s3"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "514848 / 1310720 bytes"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "39.3% used"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32-S3 vs esp32s3"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    }
+  ],
+  "coreGrowth": [
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32/4.0.0",
+      "growthBytes": 48373,
+      "growthPercent": 4.587919070977924
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32c3/4.0.0",
+      "growthBytes": 53418,
+      "growthPercent": 4.714569022656726
+    },
+    {
+      "cellId": "GitReleaseOTA/BasicOTA/esp32s3/4.0.0",
+      "growthBytes": 70481,
+      "growthPercent": 6.891100067169674
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32/4.0.0",
+      "growthBytes": 48373,
+      "growthPercent": 4.590740508755746
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32c3/4.0.0",
+      "growthBytes": 53404,
+      "growthPercent": 4.716921970819102
+    },
+    {
+      "cellId": "GitReleaseOTA/FreeRTOSMultiTask/esp32s3/4.0.0",
+      "growthBytes": 70465,
+      "growthPercent": 6.89363367329469
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32/4.0.0",
+      "growthBytes": 48309,
+      "growthPercent": 4.586251025306073
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32c3/4.0.0",
+      "growthBytes": 53428,
+      "growthPercent": 4.7207096085013065
+    },
+    {
+      "cellId": "GitReleaseOTA/ScheduledOTA/esp32s3/4.0.0",
+      "growthBytes": 70461,
+      "growthPercent": 6.896102866549677
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32/4.0.0",
+      "growthBytes": null,
+      "growthPercent": null
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32c3/4.0.0",
+      "growthBytes": null,
+      "growthPercent": null
+    },
+    {
+      "cellId": "LibSSH-ESP32/exec/esp32s3/4.0.0",
+      "growthBytes": null,
+      "growthPercent": null
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "growthBytes": 12284,
+      "growthPercent": 2.535146156830696
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+      "growthBytes": 3723,
+      "growthPercent": 0.722186228220935
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+      "growthBytes": 7025,
+      "growthPercent": 1.3838001812236536
+    }
+  ],
+  "fixes": [
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "new_core_build:LibSSH-ESP32/exec/esp32/4.0.0: build failed; exit 1; /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 | /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 new_core_build:LibSSH-ESP32/exec/esp32s3/4.0.0: build failed; exit 1; /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 | /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 baseline_build:LibSSH-ESP32/exec/esp32/3.3.13: baseline build failed; exit 1 baseline_build:LibSSH-ESP32/exec/esp32s3/3.3.13: baseline build failed; exit 1 ota_image_safety: No verified app image was produced for OTA checks. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_2992a78af516c8cf",
+      "tokenUsage": "input_tokens=49935, output_tokens=94",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:LibSSH-ESP32/exec/esp32/4.0.0",
+          "status": "fail",
+          "evidence": "build failed; exit 1; /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 | /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1"
+        },
+        {
+          "name": "new_core_build:LibSSH-ESP32/exec/esp32s3/4.0.0",
+          "status": "fail",
+          "evidence": "build failed; exit 1; /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 | /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1"
+        },
+        {
+          "name": "baseline_build:LibSSH-ESP32/exec/esp32/3.3.13",
+          "status": "fail",
+          "evidence": "baseline build failed; exit 1"
+        },
+        {
+          "name": "baseline_build:LibSSH-ESP32/exec/esp32s3/3.3.13",
+          "status": "fail",
+          "evidence": "baseline build failed; exit 1"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "fail",
+          "evidence": "No verified app image was produced for OTA checks."
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "7 changed lines (limit 60); src/libssh/libmbedcrypto.h | 4 +++-\n src/mbedcrypto-compat.h    | 3 +++\n 2 files changed, 6 insertions(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "src/libssh/libmbedcrypto.h, src/mbedcrypto-compat.h"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 2 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [
+        "new_core_build:LibSSH-ESP32/exec/esp32/4.0.0: build failed; exit 1; /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 | /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1",
+        "new_core_build:LibSSH-ESP32/exec/esp32s3/4.0.0: build failed; exit 1; /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 | /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1",
+        "baseline_build:LibSSH-ESP32/exec/esp32/3.3.13: baseline build failed; exit 1",
+        "baseline_build:LibSSH-ESP32/exec/esp32s3/3.3.13: baseline build failed; exit 1",
+        "ota_image_safety: No verified app image was produced for OTA checks.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.010501
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_d1922490b321633d",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_4180ec5308da2bd5",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_b1a24abb1f5cbc57",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_5166defaf271adef",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_fa550fefc0979899",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_324bf401c64a3fda",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_c71595ca8875d91f",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_8ae4eb6afeccfbc7",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_8ea616b2026dd7e2",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_1c6336a191ccf0b8",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    },
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "description": "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_3cd1a873047df541",
+      "tokenUsage": "input_tokens=81887, output_tokens=1084",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32c3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/3.3.13",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "previously_passing_cell:TFT_eSPI/Animated_Eyes_1/esp32s3/4.0.0",
+          "status": "pass",
+          "evidence": "still builds; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "2 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.004498
+    },
+    {
+      "signature": "<path>:<n>:<n>: fatal error: mbedtls<path>: No such file or directory",
+      "description": "src/libssh/libmbedcrypto.h:34:10: fatal error: mbedtls/cipher.h: No such file or directory",
+      "status": "rejected",
+      "detail": "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sessionId": "sess_d26cc31ba20e0e91",
+      "tokenUsage": "input_tokens=14920",
+      "branch": "brickguard/fix-8a997d80",
+      "proofPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/proof.json",
+      "patchPath": "runs/official-2026-12-22T12-00-39Z/fixes/8a997d80/fix.patch",
+      "checks": [],
+      "rejectionReasons": [
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      ],
+      "retries": [],
+      "estimatedCostUsd": 0.011189
+    },
+    {
+      "signature": "Error during build: text section exceeds available space in board",
+      "description": "Error during build: text section exceeds available space in board",
+      "status": "skipped",
+      "detail": "No failed new-core cell has a passing baseline core.",
+      "tokenUsage": "usage unavailable",
+      "branch": null,
+      "checks": [],
+      "rejectionReasons": []
+    }
+  ],
+  "sonar": {
+    "projectKey": "jishnumahanta_brickguard",
+    "branch": "main",
+    "gateStatus": "OK",
+    "issueCount": 0,
+    "issues": [],
+    "url": "https://sonarcloud.io/summary/overall?id=jishnumahanta_brickguard&branch=main"
+  },
+  "cost": {
+    "tirionUsd": 0.18755600000000003,
+    "omegaUsd": null,
+    "subscriptionCovered": null,
+    "modelUsage": "2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=49935, output_tokens=94; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega); 2 Tirion session(s): input_tokens=81887, output_tokens=1084; input_tokens=14920; usage unavailable; Omega model calls: 0 (token counts not reported by Omega)"
+  },
+  "runtime": {
+    "startedAt": "2026-12-22T12:00:59.014Z",
+    "endedAt": "2026-12-22T19:14:02.269Z",
+    "rounds": 12,
+    "heartbeats": 86
+  },
+  "events": [
+    "22 Dec 2026, 5:31:03 pm — Round 1 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 5:48:00 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 5:57:04 pm — Rejected a fix for LibSSH-ESP32: new_core_build:LibSSH-ESP32/exec/esp32/4.0.0: build failed; exit 1; /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 | /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1; new_core_build:LibSSH-ESP32/exec/esp32s3/4.0.0: build failed; exit 1; /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1 | /Volumes/MacStorage/Coding/brickguard/work/worktrees/libssh-esp32-8a997d80/src/libssh/crypto.h:34:10: fatal error: mbedtls/gcm.h: No such file or directory | Error during build: exit status 1; baseline_build:LibSSH-ESP32/exec/esp32/3.3.13: baseline build failed; exit 1; baseline_build:LibSSH-ESP32/exec/esp32s3/3.3.13: baseline build failed; exit 1; ota_image_safety: No verified app image was produced for OTA checks.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 5:57:04 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 5:57:05 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 5:57:05 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 5:57:05 pm — Round 1 report completed.",
+    "22 Dec 2026, 6:17:09 pm — Round 2 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 6:32:44 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 6:34:20 pm — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 6:34:20 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 6:34:21 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 6:34:21 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 6:34:21 pm — Round 2 report completed.",
+    "22 Dec 2026, 6:54:25 pm — Round 3 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 7:09:11 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 7:10:46 pm — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 7:10:46 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 7:10:47 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 7:10:47 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 7:10:47 pm — Round 3 report completed.",
+    "22 Dec 2026, 7:30:51 pm — Round 4 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 7:45:28 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 7:47:05 pm — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 7:47:05 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 7:47:06 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 7:47:06 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 7:47:06 pm — Round 4 report completed.",
+    "22 Dec 2026, 8:07:11 pm — Round 5 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 8:22:07 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 8:23:41 pm — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 8:23:41 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 8:23:42 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 8:23:42 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 8:23:42 pm — Round 5 report completed.",
+    "22 Dec 2026, 8:43:47 pm — Round 6 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 8:58:27 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 9:00:02 pm — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 9:00:02 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 9:00:06 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 9:00:06 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 9:00:06 pm — Round 6 report completed.",
+    "22 Dec 2026, 9:20:10 pm — Round 7 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 9:35:06 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 9:36:42 pm — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 9:36:42 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 9:36:42 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 9:36:42 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 9:36:42 pm — Round 7 report completed.",
+    "22 Dec 2026, 9:56:47 pm — Round 8 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 10:11:49 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 10:13:25 pm — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 10:13:25 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 10:13:26 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 10:13:26 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 10:13:26 pm — Round 8 report completed.",
+    "22 Dec 2026, 10:33:30 pm — Round 9 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 10:50:53 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 10:52:29 pm — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 10:52:29 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 10:52:30 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 10:52:30 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 10:52:30 pm — Round 9 report completed.",
+    "22 Dec 2026, 11:12:35 pm — Round 10 started; Scout pinned 30 matrix cell(s).",
+    "22 Dec 2026, 11:28:24 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 11:29:59 pm — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "22 Dec 2026, 11:29:59 pm — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "22 Dec 2026, 11:30:00 pm — Builder completed 26 pass(es) and 4 failure(s).",
+    "22 Dec 2026, 11:30:00 pm — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "22 Dec 2026, 11:30:00 pm — Round 10 report completed.",
+    "22 Dec 2026, 11:50:05 pm — Round 11 started; Scout pinned 30 matrix cell(s).",
+    "23 Dec 2026, 12:05:05 am — Verified a fix for TFT_eSPI on 4.0.0.",
+    "23 Dec 2026, 12:06:42 am — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "23 Dec 2026, 12:06:42 am — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "23 Dec 2026, 12:06:42 am — Builder completed 26 pass(es) and 4 failure(s).",
+    "23 Dec 2026, 12:06:42 am — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "23 Dec 2026, 12:06:42 am — Round 11 report completed.",
+    "23 Dec 2026, 12:26:47 am — Round 12 started; Scout pinned 30 matrix cell(s).",
+    "23 Dec 2026, 12:42:25 am — Verified a fix for TFT_eSPI on 4.0.0.",
+    "23 Dec 2026, 12:44:00 am — Rejected a fix for LibSSH-ESP32: Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.; Tirion exited with code 1: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/..",
+    "23 Dec 2026, 12:44:00 am — No safe baseline fix was eligible for LibSSH-ESP32.",
+    "23 Dec 2026, 12:44:02 am — Builder completed 26 pass(es) and 4 failure(s).",
+    "23 Dec 2026, 12:44:02 am — BrickGuard SonarQube gate OK; 0 open issue(s).",
+    "23 Dec 2026, 12:44:02 am — Round 12 report completed."
+  ]
+}
