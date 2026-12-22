@@ -27,12 +27,18 @@ done
 RUN_DIR="runs/$RUN_ID"
 PREFLIGHT_FILE="$RUN_DIR/preflight.txt"
 FAILURES=0
+CLEANUP_RUN_DIR=0
+cleanup_preflight() {
+  if [[ "$PRECHECK_ONLY" -eq 1 && "$CLEANUP_RUN_DIR" -eq 1 ]]; then rm -rf "$RUN_DIR"; fi
+}
+trap cleanup_preflight EXIT
 if git diff --quiet && git diff --cached --quiet && [[ -z "$(git status --porcelain)" ]]; then
   INITIAL_GIT_CLEAN=1
 else
   INITIAL_GIT_CLEAN=0
 fi
 
+if [[ ! -e "$RUN_DIR" ]]; then CLEANUP_RUN_DIR=1; fi
 mkdir -p "$RUN_DIR"
 : > "$PREFLIGHT_FILE"
 exec > >(tee -a "$PREFLIGHT_FILE") 2>&1
@@ -79,6 +85,7 @@ MODEL=${BRICKGUARD_TIRION_MODEL:-gpt-5.6-luna}
 printf 'INFO Tirion route: profile=%s model=%s\n' "$PROFILE" "$MODEL"
 check_command 'Tirion provider ping' npm run tirion:ping --silent
 check_command 'Omega architecture/provider check' npm run check:omega --silent
+check_command 'Omega provider ping' npm run omega:ping --silent
 check_command 'build artifacts for Sonar client' npm run build --silent
 
 CACHE_ROOT=${BRICKGUARD_CACHE:-/Volumes/MacStorage/Coding/brickguard-cache}
@@ -134,7 +141,7 @@ if [[ -f "$LOCK_FILE" ]]; then
   rm -f "$LOCK_FILE"
 fi
 printf '%s\n' "$$" > "$LOCK_FILE"
-trap 'rm -f "$LOCK_FILE"' EXIT
+trap 'rm -f "$LOCK_FILE"; cleanup_preflight' EXIT
 LOG_FILE="$RUN_DIR/stdout.log"
 printf 'Starting official run; output is appended to %s\n' "$LOG_FILE"
 printf 'Exact resume command: bash scripts/official-resume.sh %s\n' "$RUN_ID"

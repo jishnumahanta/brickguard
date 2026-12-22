@@ -57,6 +57,7 @@ export interface NightConfig {
   maxChangedLines?: number;
   sonarProjects?: Record<string, string>;
   push?: boolean;
+  omega?: { model?: string };
   tirion?: { providerProfile: string; baseModel: string };
   modelBudget: { maxSpendUsd: number; maxRequests: number };
 }
@@ -90,6 +91,7 @@ export interface ScoutClient {
 export interface NightClock {
   now(): number;
   sleep(ms: number): Promise<void>;
+  schedule?(callback: () => void, ms: number): () => void;
 }
 
 /** Persistent watch loop timing and next-round pointer. */
@@ -111,7 +113,119 @@ export interface NightPassResult {
 const realClock: NightClock = {
   now: () => Date.now(),
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  schedule: (callback, ms) => {
+    const timer = setTimeout(callback, ms);
+    return () => clearTimeout(timer);
+  },
 };
+
+const OFFLINE_MODEL = 'none (offline)';
+const SHUTDOWN_GRACE_MS = 60_000;
+
+/** Dependencies for resolving and exercising the configured Omega route. */
+export interface OmegaModelDependencies {
+  env?: Readonly<Record<string, string | undefined>>;
+  resolveDefaultModel?: () => string | undefined;
+  createProvider?: (model: string) => ReturnType<typeof createProviderFromModel>;
+  runAgent?: typeof runAgent;
+  runCli?: (model: string, prompt: string) => Promise<string>;
+}
+
+/** Selects Omega's model with environment, config, and SDK defaults in that order. */
+export function resolveOmegaModel(
+  config?: Pick<NightConfig, 'omega'>,
+  dependencies: OmegaModelDependencies = {},
+): string | undefined {
+  const environment = dependencies.env ?? process.env;
+  const configured = environment.OMEGA_MODEL ?? config?.omega?.model;
+  if (configured !== undefined) return configured.trim();
+  return (dependencies.resolveDefaultModel ?? resolveDefaultBuilderModel)()?.trim();
+}
+
+/** Returns whether a resolved model names a live provider rather than Omega's stand-in. */
+export function isLiveOmegaModel(model: string | undefined): model is string {
+  const normalized = model?.trim().toLowerCase();
+  return Boolean(normalized && normalized !== 'echo' && normalized !== OFFLINE_MODEL);
+}
+
+function isCliOmegaModel(model: string): boolean {
+  return model.toLowerCase().startsWith('openai-chatgpt:');
+}
+
+async function runOmegaCliPrompt(model: string, prompt: string): Promise<string> {
+  try {
+    const result = await execFileAsync(
+      'omega',
+      [
+        'chat',
+        '--backend',
+        model.slice(0, model.indexOf(':')),
+        '--model',
+        model.slice(model.indexOf(':') + 1),
+        '--workspace',
+        process.cwd(),
+        '--no-memory-blocks',
+        '--no-learning',
+        '--no-tui',
+        '--no-onboarding',
+        '--json',
+        prompt,
+      ],
+      { maxBuffer: 2 * 1024 * 1024 },
+    );
+    const parsed = JSON.parse(result.stdout) as {
+      content?: unknown;
+      text?: unknown;
+      output?: unknown;
+    };
+    const text = parsed.content ?? parsed.text ?? parsed.output;
+    if (typeof text !== 'string') throw new Error('Omega CLI returned no text');
+    return text;
+  } catch {
+    throw new Error('Omega model call failed');
+  }
+}
+
+async function runOmegaPrompt(
+  model: string,
+  prompt: string,
+  dependencies: OmegaModelDependencies,
+): Promise<string> {
+  if (dependencies.runCli) return dependencies.runCli(model, prompt);
+  if (isCliOmegaModel(model) && !dependencies.createProvider && !dependencies.runAgent)
+    return runOmegaCliPrompt(model, prompt);
+  const provider = (dependencies.createProvider ?? createProviderFromModel)(model);
+  const output = await (dependencies.runAgent ?? runAgent)(
+    {
+      id: 'brickguard-omega-prompt',
+      name: 'BrickGuard Omega prompt',
+      instructions: 'Answer the supplied request concisely and use only supplied evidence.',
+      model: provider.id,
+      tools: [],
+    },
+    prompt,
+    { providers: [provider] },
+  );
+  return typeof output.content === 'string' ? output.content : '';
+}
+
+/** Uses the public Omega agent seam for a deliberately tiny provider health check. */
+export async function pingOmega(
+  config?: Pick<NightConfig, 'omega'>,
+  dependencies: OmegaModelDependencies = {},
+): Promise<{ model: string; response: string }> {
+  const model = resolveOmegaModel(config, dependencies);
+  if (!isLiveOmegaModel(model)) throw new Error('Omega model is offline; configure a live model');
+  const response = (
+    dependencies.runCli
+      ? await dependencies.runCli(model, 'Reply with exactly: ok')
+      : isCliOmegaModel(model) && !dependencies.createProvider && !dependencies.runAgent
+        ? await runOmegaCliPrompt(model, 'Reply with exactly: ok')
+        : await runOmegaPrompt(model, 'Reply with exactly: ok', dependencies)
+  ).trim();
+  if (response !== 'ok') throw new Error('Omega ping did not return exactly ok');
+  return { model, response };
+}
 
 const workflowJournals = new Map<string, RuntimeJournalOptions>();
 let toolJournalDefaultsInstalled = false;
@@ -132,6 +246,7 @@ export async function loadNightConfig(file = 'config/night.json'): Promise<Night
     maxChangedLines: config.maxChangedLines ?? 60,
     sonarProjects: config.sonarProjects ?? {},
     push: config.push ?? false,
+    omega: { model: config.omega?.model },
     tirion: {
       providerProfile:
         process.env.BRICKGUARD_TIRION_PROFILE?.trim() || config.tirion?.providerProfile || 'openai',
@@ -327,9 +442,11 @@ export async function triage(
   groups: FailureGroup[],
   results: CellResult[],
   budget: NightConfig['modelBudget'],
+  config?: Pick<NightConfig, 'omega'>,
+  dependencies: OmegaModelDependencies = {},
 ): Promise<RepairBrief[]> {
   let requests = 0;
-  const model = process.env.OMEGA_MODEL ?? resolveDefaultBuilderModel();
+  const model = resolveOmegaModel(config, dependencies);
   const briefs: RepairBrief[] = [];
   for (const group of groups) {
     const fallback = fallbackBrief(group, results);
@@ -339,28 +456,23 @@ export async function triage(
     }
     try {
       requests += 1;
-      const provider = createProviderFromModel(model);
-      const reviewer = agent({
-        id: 'brickguard-triage',
-        name: 'BrickGuard Triage',
-        instructions:
-          'Write a concise repair brief: plain-language root cause, affected files explicitly present in diagnostics, and what a fix should and should not change. Do not invent paths.',
-        model: provider.id,
-        tools: [],
-      });
+      if (!isLiveOmegaModel(model)) {
+        briefs.push({ group, text: fallback, modelUsed: false });
+        continue;
+      }
       const errors = results
         .filter((result) => group.cells.includes(result.cellId))
         .flatMap((result) => result.errors);
-      const output = await runAgent(
-        reviewer,
-        JSON.stringify({ signature: group.signature, errors }),
-        {
-          providers: [provider],
-          maxModelCalls: budget.maxRequests,
-          spendBudget: { maxRunUsd: budget.maxSpendUsd / budget.maxRequests, mode: 'block' },
-        },
+      const text = await runOmegaPrompt(
+        model,
+        JSON.stringify({
+          instruction:
+            'Write a concise repair brief: plain-language root cause, affected files explicitly present in diagnostics, and what a fix should and should not change. Do not invent paths.',
+          signature: group.signature,
+          errors,
+        }),
+        dependencies,
       );
-      const text = typeof output.content === 'string' ? output.content : fallback;
       briefs.push({ group, text: text || fallback, modelUsed: Boolean(text) });
     } catch {
       briefs.push({ group, text: fallback, modelUsed: false });
@@ -411,7 +523,7 @@ export function createNightCrew(provider?: ReturnType<typeof createProviderFromM
       id: role.id,
       name: role.name,
       instructions: role.charter,
-      model: provider?.id ?? 'echo',
+      model: provider?.id ?? OFFLINE_MODEL,
       tools: [],
     }),
   );
@@ -427,9 +539,11 @@ export function createNightCrew(provider?: ReturnType<typeof createProviderFromM
   });
 }
 
-function configuredProvider(): ReturnType<typeof createProviderFromModel> | undefined {
-  const model = process.env.OMEGA_MODEL ?? resolveDefaultBuilderModel();
-  if (!model) return undefined;
+function configuredProvider(
+  config?: Pick<NightConfig, 'omega'>,
+): ReturnType<typeof createProviderFromModel> | undefined {
+  const model = resolveOmegaModel(config);
+  if (!isLiveOmegaModel(model)) return undefined;
   try {
     return createProviderFromModel(model);
   } catch {
@@ -478,7 +592,7 @@ function extractText(value: unknown): string {
   if (typeof value === 'string') return value;
   if (!value || typeof value !== 'object') return '';
   const record = value as Record<string, unknown>;
-  const content = record.content ?? record.output ?? record.result;
+  const content = record.content ?? record.output ?? record.result ?? record.text;
   if (typeof content === 'string') return content;
   return content === undefined ? JSON.stringify(value) : extractText(content);
 }
@@ -697,6 +811,9 @@ export async function runNightPass(options: {
     worktree: string,
     args: string[],
   ) => Promise<{ stdout: string; stderr: string; code: number }>;
+  noFix?: boolean;
+  signal?: AbortSignal;
+  drainSignal?: AbortSignal;
   runDir?: string;
   resume?: boolean;
   logger?: RunLogger;
@@ -721,7 +838,7 @@ export async function runNightPass(options: {
   const reportEvents: string[] = [];
   const passStarted = Date.now();
   const pendingSelfFix = await readSelfFixPending(path.join(runDir, 'self-fix-pending.json'));
-  if (round > 1 && pendingSelfFix) {
+  if (round > 1 && pendingSelfFix && !options.noFix) {
     const selfFix = await runSonarSelfFix({
       runId,
       round,
@@ -755,7 +872,7 @@ export async function runNightPass(options: {
   const jsonReportPath = path.join(roundDir, 'report.json');
   const provider =
     config.modelBudget.maxRequests > 0 && config.modelBudget.maxSpendUsd > 0
-      ? configuredProvider()
+      ? configuredProvider(config)
       : undefined;
   const crew = createNightCrew(provider);
   void crew;
@@ -797,7 +914,7 @@ export async function runNightPass(options: {
       const cell = plan.find((candidate) => candidate.id === cellId);
       if (!cell || cell.commitSha !== commitSha || cell.core !== core)
         throw new Error(`Builder received an unpinned cell handoff for ${cellId}`);
-      const result = await buildCell(cell, options.runner, config.cacheRoot);
+      const result = await buildCell(cell, options.runner, config.cacheRoot, options.signal);
       cellResults.set(cellId, result);
       options.onProgress?.(cellResults.size);
       return asJsonValue(result);
@@ -841,6 +958,7 @@ export async function runNightPass(options: {
     inputSchema: { round: 'number' },
     annotations: { idempotent: true },
     execute: async () => {
+      if (options.noFix) return asJsonValue({ fixes: [], handoff: 'fixer disabled for this run' });
       const groups = splitFailureGroups(
         groupsForResults(resultList(cellResults, plan), plan, config.workDir),
         plan,
@@ -924,8 +1042,41 @@ export async function runNightPass(options: {
     name: 'Night Triage Agent',
     instructions:
       'Summarize the provided failure groups and compiler diagnostics as a cautious repair brief. Cite only supplied paths, preserve unrelated behavior, and do not claim a repair was applied.',
-    model: provider?.id ?? 'brickguard-no-configured-model',
+    model: provider?.id ?? OFFLINE_MODEL,
     tools: [],
+  });
+  const triageTool = tool({
+    name: 'night_triage',
+    description: 'Produce a live Omega repair brief or a deterministic offline fallback.',
+    inputSchema: { round: 'number' },
+    annotations: { idempotent: true, readOnly: true },
+    execute: async () => {
+      const results = resultList(cellResults, plan);
+      const groups = initialFailureGroups ?? groupsForResults(results, plan, config.workDir);
+      const model = resolveOmegaModel(config);
+      if (
+        !isLiveOmegaModel(model) ||
+        config.modelBudget.maxRequests <= 0 ||
+        config.modelBudget.maxSpendUsd <= 0
+      ) {
+        return asJsonValue({
+          text: groups.map((group) => fallbackBrief(group, results)).join('\n'),
+          modelUsed: false,
+        });
+      }
+      try {
+        const text = await runOmegaPrompt(model, JSON.stringify({ groups, results }), {});
+        return asJsonValue({
+          text: text || groups.map((group) => fallbackBrief(group, results)).join('\n'),
+          modelUsed: Boolean(text),
+        });
+      } catch {
+        return asJsonValue({
+          text: groups.map((group) => fallbackBrief(group, results)).join('\n'),
+          modelUsed: false,
+        });
+      }
+    },
   });
   const reporterTool = tool({
     name: 'night_reporter',
@@ -1079,7 +1230,15 @@ export async function runNightPass(options: {
   });
 
   const tools = new ToolRegistry();
-  for (const definition of [scoutTool, buildTool, otaTool, fixTool, verifyTool, reporterTool])
+  for (const definition of [
+    scoutTool,
+    buildTool,
+    otaTool,
+    triageTool,
+    fixTool,
+    verifyTool,
+    reporterTool,
+  ])
     tools.register(definition);
   const steps = [
     inputStep(),
@@ -1099,23 +1258,25 @@ export async function runNightPass(options: {
       }),
     ),
     toolStep('ota_checks', otaTool, { arguments: { round } }),
-    agentStep('triage', triager, {
-      inputFrom: 'nodes.ota_checks',
-      onError: () => ({
-        update: {
-          content: JSON.stringify(
-            resultList(cellResults, plan).map((result) => ({
-              cellId: result.cellId,
-              text: fallbackBrief(
-                { signature: result.errors[0] ?? 'Build passed', cells: [result.cellId] },
-                [result],
+    provider
+      ? agentStep('triage', triager, {
+          inputFrom: 'nodes.ota_checks',
+          onError: () => ({
+            update: {
+              content: JSON.stringify(
+                resultList(cellResults, plan).map((result) => ({
+                  cellId: result.cellId,
+                  text: fallbackBrief(
+                    { signature: result.errors[0] ?? 'Build passed', cells: [result.cellId] },
+                    [result],
+                  ),
+                  modelUsed: false,
+                })),
               ),
-              modelUsed: false,
-            })),
-          ),
-        },
-      }),
-    }),
+            },
+          }),
+        })
+      : toolStep('triage', triageTool, { arguments: { round } }),
     toolStep('fix', fixTool, { arguments: { round } }),
     toolStep('verify', verifyTool, { arguments: { round } }),
     toolStep('report', reporterTool, { arguments: { round } }),
@@ -1198,13 +1359,16 @@ export async function runNightPass(options: {
     options.onProgress?.(cellResults.size);
   }
   try {
+    const runInput = {
+      input: saved
+        ? (saved.checkpoint.state.input as Record<string, never>)
+        : asJsonValue({ plan }),
+      ...(options.signal ? { signal: options.signal } : {}),
+      ...(options.drainSignal ? { drain: options.drainSignal } : {}),
+    };
     const run = saved
-      ? await workflowRunner.resume(
-          workflow,
-          { input: saved.checkpoint.state.input as Record<string, never> },
-          { checkpoint: saved.checkpoint },
-        )
-      : await workflowRunner.run(workflow, { input: asJsonValue({ plan }) });
+      ? await workflowRunner.resume(workflow, runInput, { checkpoint: saved.checkpoint })
+      : await workflowRunner.run(workflow, runInput);
     if (run.status !== 'succeeded')
       throw new Error(`Omega workflow ${workflow.id} ended ${run.status}`);
     for (const step of run.steps) {
@@ -1262,6 +1426,7 @@ export async function runNight(options: {
   processRunner?: TirionProcessRunner;
   sonarClient?: SonarClient;
   selfFixWorktreeRoot?: string;
+  noFix?: boolean;
   clock?: NightClock;
 }): Promise<void> {
   const { runId, config } = options;
@@ -1281,7 +1446,8 @@ export async function runNight(options: {
     // A source archive may have no Git metadata.
   }
   const tirion = tirionSelection(config.tirion);
-  const omegaModel = process.env.OMEGA_MODEL ?? resolveDefaultBuilderModel();
+  const omegaModel = resolveOmegaModel(config);
+  const advertisedOmegaModel = isLiveOmegaModel(omegaModel) ? omegaModel : OFFLINE_MODEL;
   let completedCells = 0;
   await logger.writeHeader(
     {
@@ -1295,7 +1461,7 @@ export async function runNight(options: {
     gitSha,
     {
       config: { ...config },
-      models: { tirion: tirion.baseModel, omega: omegaModel },
+      models: { tirion: tirion.baseModel, omega: advertisedOmegaModel },
       tirionProviderProfile: tirion.providerProfile,
       tirionBaseModel: tirion.baseModel,
     },
@@ -1308,24 +1474,55 @@ export async function runNight(options: {
   let resume = options.resume ?? false;
   let stopRequested = false;
   let stopReason: NodeJS.Signals | undefined;
-  let currentPassStartedAt: number | undefined;
-  let lastPassDurationMs = 0;
+  let shutdownInterrupted = false;
+  let shutdownForced = false;
+  let activePass:
+    | {
+        abort: AbortController;
+        drain: AbortController;
+        cancelGrace: () => void;
+        finished: boolean;
+        forced: boolean;
+      }
+    | undefined;
   let resolveSignal: (signal: NodeJS.Signals) => void = () => undefined;
   const signalReceived = new Promise<NodeJS.Signals>((resolve) => {
     resolveSignal = resolve;
   });
+  const signalExitCode = (signal: NodeJS.Signals): 130 | 143 => (signal === 'SIGINT' ? 130 : 143);
   const onSignal = (signal: NodeJS.Signals): void => {
-    if (stopRequested) return;
+    process.exitCode = signalExitCode(signal);
+    if (stopRequested) {
+      activePass?.abort.abort(new Error(`Shutdown interrupted by ${signal}`));
+      return;
+    }
     stopRequested = true;
     stopReason = signal;
     resolveSignal(signal);
+    const pass = activePass;
+    if (pass) {
+      pass.drain.abort();
+      pass.cancelGrace = (clock.schedule ?? realClock.schedule)!(() => {
+        if (pass.finished) return;
+        pass.forced = true;
+        shutdownForced = true;
+        pass.abort.abort(new Error('Shutdown grace period expired'));
+      }, SHUTDOWN_GRACE_MS);
+    }
     void logger.workflowEvent('shutdown_requested', { signal, round }).catch(() => undefined);
   };
   process.once('SIGTERM', onSignal);
   process.once('SIGINT', onSignal);
   try {
     while (true) {
-      currentPassStartedAt = Date.now();
+      const passControl = {
+        abort: new AbortController(),
+        drain: new AbortController(),
+        cancelGrace: () => undefined,
+        finished: false,
+        forced: false,
+      };
+      activePass = passControl;
       let pass: NightPassResult;
       try {
         pass = await runNightPass({
@@ -1334,24 +1531,28 @@ export async function runNight(options: {
           round,
           resume,
           logger,
+          noFix: options.noFix,
+          signal: passControl.abort.signal,
+          drainSignal: passControl.drain.signal,
           onProgress: (cellsDone) => {
             completedCells = cellsDone;
           },
         });
       } catch (error) {
         if (!stopRequested) throw error;
-        lastPassDurationMs = Date.now() - (currentPassStartedAt ?? Date.now());
-        currentPassStartedAt = undefined;
+        shutdownInterrupted = true;
         await logger.workflowEvent('shutdown_step_interrupted', {
           signal: stopReason,
           error: error instanceof Error ? error.message : String(error),
           resumeCommand: `bash scripts/official-resume.sh ${runId}`,
         });
         break;
+      } finally {
+        passControl.finished = true;
+        passControl.cancelGrace();
+        if (activePass === passControl) activePass = undefined;
       }
       completedCells = pass.results.length;
-      lastPassDurationMs = Date.now() - (currentPassStartedAt ?? Date.now());
-      currentPassStartedAt = undefined;
       resume = false;
       if (stopRequested || !options.watch || clock.now() >= manifest.deadline) break;
       const sleep = clock.sleep(
@@ -1362,10 +1563,10 @@ export async function runNight(options: {
       round += 1;
       await saveJsonAtomically(manifestFile, { ...manifest, round });
     }
-    if (stopReason)
+    if (stopReason && !shutdownInterrupted)
       await logger.workflowEvent('shutdown_complete', {
         signal: stopReason,
-        finishedCurrentStep: lastPassDurationMs < 60_000,
+        finishedCurrentStep: !shutdownForced,
         resumeCommand: `bash scripts/official-resume.sh ${runId}`,
       });
     await writeFinalNightReports(runDir, runId, manifest.started, clock.now(), round);

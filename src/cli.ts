@@ -4,7 +4,7 @@ import { loadNightConfig, makeRunId, printPlan, runNight, type NightFilters } fr
 
 /** Runs BrickGuard commands without prompting or reading stdin. */
 const USAGE =
-  'Usage: brickguard <night|once|resume <runId>|plan> [--hours N] [--poll-minutes N] [--cache-root PATH] [--only NAMES] [--boards NAMES] [--cores VERSIONS]';
+  'Usage: brickguard <night|once|resume <runId>|plan> [--hours N] [--poll-minutes N] [--cache-root PATH] [--only NAMES] [--boards NAMES] [--cores VERSIONS] [--no-fix]';
 
 /** Runs BrickGuard commands without prompting or reading stdin. */
 export async function main(args = process.argv.slice(2)): Promise<void> {
@@ -45,8 +45,9 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
   }
   if (command === 'resume' && flags[0] && !flags[0].startsWith('--')) runId = flags[0]!;
   const resume = command === 'resume' || flags.includes('--resume');
+  const noFix = flags.includes('--no-fix');
   await mkdir(path.join(config.runsDir, runId), { recursive: true });
-  await runNight({ runId, config, watch, resume, filters });
+  await runNight({ runId, config, watch, resume, filters, ...(noFix ? { noFix: true } : {}) });
 }
 
 if (

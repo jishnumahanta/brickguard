@@ -10,6 +10,9 @@
   "maxChangedLines": 60,
   "sonarProjects": {},
   "push": false,
+  "omega": {
+    "model": "openai-chatgpt:gpt-5.6-terra"
+  },
   "tirion": {
     "providerProfile": "openai",
     "baseModel": "gpt-5.6-luna"

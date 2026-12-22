@@ -17,11 +17,12 @@ export interface CellResult {
 export type Runner = (
   command: string,
   args: string[],
-  options: { env: NodeJS.ProcessEnv },
+  options: { env: NodeJS.ProcessEnv; signal?: AbortSignal },
 ) => Promise<{ stdout: string; stderr: string; code: number }>;
 const defaultRunner: Runner = async (command, args, options) => {
   const r = await promisify(execFile)(command, args, {
     env: options.env,
+    signal: options.signal,
     maxBuffer: 20 * 1024 * 1024,
   });
   return { stdout: r.stdout, stderr: r.stderr, code: 0 };
@@ -41,6 +42,7 @@ export async function buildCell(
   cell: Cell,
   runner: Runner = defaultRunner,
   cacheRoot = process.env.BRICKGUARD_CACHE ?? '/Volumes/MacStorage/Coding/brickguard-cache',
+  signal?: AbortSignal,
 ): Promise<CellResult> {
   const dataDir = path.join(cacheRoot, `core-${cell.core}`);
   if (runner === defaultRunner) {
@@ -71,10 +73,12 @@ export async function buildCell(
         ARDUINO_DIRECTORIES_DATA: path.join(cacheRoot, `core-${cell.core}`),
         ARDUINO_DIRECTORIES_USER: path.join(cacheRoot, `user-${cell.core}`),
       },
+      signal,
     });
     out = r.stdout + '\n' + r.stderr;
     code = r.code;
   } catch (e) {
+    if (signal?.aborted) throw e;
     const failure = e as Error & { code?: number; stdout?: string; stderr?: string };
     out = `${failure.stdout ?? ''}\n${failure.stderr ?? ''}\n${failure.message}`;
     code = typeof failure.code === 'number' ? failure.code : 1;

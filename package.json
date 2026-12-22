@@ -8,6 +8,7 @@
     "demo": "npm run build && node scripts/demo.mjs",
     "night": "node dist/cli.js night",
     "check:omega": "node scripts/check-omega.mjs",
+    "omega:ping": "npm run build --silent && node scripts/omega-ping.mjs",
     "tirion:ping": "node dist/tirion-worker.js",
     "plug-test": "npm run build && node dist/plug-test.js",
     "once": "node dist/cli.js once",
@@ -17,7 +18,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.ts\" \"*.{json,ts,js}\" \"docs/**/*.md\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"*.{json,ts,js}\" \"docs/**/*.md\"",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "shutdown-test": "npm run build --silent && node scripts/shutdown-test.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

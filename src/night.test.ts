@@ -11,6 +11,8 @@ import {
   parseOriginDefaultBranch,
   loadNightConfig,
   makeRunId,
+  pingOmega,
+  resolveOmegaModel,
   printPlan,
   runNight,
   runNightPass as runNightPassImpl,
@@ -90,6 +92,29 @@ class FakeRunner {
 }
 class FakeCrashRunner extends FakeRunner {}
 
+class FakeShutdownClock extends FakeClock {
+  schedule(callback: () => void): () => void {
+    callback();
+    return () => undefined;
+  }
+}
+
+class FakeLongRunner {
+  signalled = false;
+  readonly runner: Runner = async (_command, _args, options) => {
+    if (!this.signalled) {
+      this.signalled = true;
+      queueMicrotask(() => process.emit('SIGTERM'));
+    }
+    await new Promise<never>((_resolve, reject) => {
+      options.signal?.addEventListener('abort', () => reject(new Error('fake build aborted')), {
+        once: true,
+      });
+    });
+    throw new Error('fake build did not abort');
+  };
+}
+
 const defaultTestSonar = new SonarClient({
   fetch: async (input) =>
     String(input).includes('qualitygates')
@@ -159,6 +184,50 @@ describe('Omega night workflow', () => {
     await expect(
       scout([target], new FakeScoutClient(), 'work/repos', { cores: ['9.9.9'] }),
     ).rejects.toThrow('No matrix cells match --cores');
+  });
+  it('resolves Omega models in environment, config, and default order', () => {
+    const defaults = { resolveDefaultModel: () => 'default:model', env: {} };
+    expect(
+      resolveOmegaModel(
+        { omega: { model: 'config:model' } },
+        { ...defaults, env: { OMEGA_MODEL: 'env:model' } },
+      ),
+    ).toBe('env:model');
+    expect(resolveOmegaModel({ omega: { model: 'config:model' } }, defaults)).toBe('config:model');
+    expect(resolveOmegaModel({}, defaults)).toBe('default:model');
+  });
+  it('treats echo as offline for triage and ping preflight', async () => {
+    const groups = [{ signature: 'failure', cells: ['Repo/A/esp32/4.0.0'] }];
+    const briefs = await triage(
+      groups,
+      [],
+      { maxSpendUsd: 1, maxRequests: 1 },
+      { omega: { model: 'echo' } },
+      {
+        env: {},
+        createProvider: () => {
+          throw new Error('offline model must not create a provider');
+        },
+      },
+    );
+    expect(briefs[0]).toMatchObject({ modelUsed: false });
+    await expect(pingOmega({ omega: { model: 'echo' } }, { env: {} })).rejects.toThrow('offline');
+  });
+  it('uses an injected Omega provider for the exact ping', async () => {
+    const provider = { id: 'fake:live' } as ReturnType<
+      typeof import('@future-agi/omega-core').createProviderFromModel
+    >;
+    const result = await pingOmega(
+      { omega: { model: 'fake:configured' } },
+      {
+        env: {},
+        createProvider: () => provider,
+        runAgent: (async (_agent, prompt) => ({
+          content: prompt === 'Reply with exactly: ok' ? 'ok' : 'no',
+        })) as typeof import('@future-agi/omega-core').runAgent,
+      },
+    );
+    expect(result).toEqual({ model: 'fake:configured', response: 'ok' });
   });
   it('uses deterministic triage when model budget is zero', async () => {
     const briefs = await triage(
@@ -549,6 +618,53 @@ describe('Omega night workflow', () => {
       expect(reportJson.cost).toMatchObject({ tirionUsd: 0.002755, subscriptionCovered: true });
       expect(checks.map((args) => args[0])).toEqual(['test', 'run', 'audit']);
     }));
+  it('writes the configured live Omega id in the run header', async () =>
+    temp(async (dir) => {
+      const oldModel = process.env.OMEGA_MODEL;
+      process.env.OMEGA_MODEL = 'openai-chatgpt:gpt-5.6-terra';
+      try {
+        const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+        await runNight({
+          runId: 'live-header',
+          config: runConfig,
+          watch: false,
+          targets: [target],
+          scoutClient: new FakeScoutClient(),
+          runner: new FakeRunner().runner,
+          sonarClient: defaultTestSonar,
+        });
+        const header = JSON.parse(
+          (await readFile(path.join(dir, 'live-header', 'night.log'), 'utf8')).split('\n')[0]!,
+        );
+        expect(header.models.omega).toBe('openai-chatgpt:gpt-5.6-terra');
+      } finally {
+        if (oldModel === undefined) delete process.env.OMEGA_MODEL;
+        else process.env.OMEGA_MODEL = oldModel;
+      }
+    }));
+  it('interrupts a long build after the shutdown grace period', async () =>
+    temp(async (dir) => {
+      const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+      const longRunner = new FakeLongRunner();
+      try {
+        await runNight({
+          runId: 'shutdown-fake',
+          config: runConfig,
+          watch: false,
+          targets: [target],
+          scoutClient: new FakeScoutClient(),
+          runner: longRunner.runner,
+          sonarClient: defaultTestSonar,
+          clock: new FakeShutdownClock(),
+        });
+        const log = await readFile(path.join(dir, 'shutdown-fake', 'night.log'), 'utf8');
+        expect(log).toContain('shutdown_requested');
+        expect(log).toContain('shutdown_step_interrupted');
+        expect(process.exitCode).toBe(143);
+      } finally {
+        process.exitCode = 0;
+      }
+    }));
   it('writes final whole-night Markdown, HTML and JSON reports after watch rounds', async () =>
     temp(async (dir) => {
       const sonarClient = new SonarClient({
@@ -807,6 +923,7 @@ describe('Omega night workflow', () => {
       expect(loaded.maxChangedLines).toBe(60);
       expect(loaded.sonarProjects).toEqual({});
       expect(loaded.push).toBe(false);
+      expect(loaded.omega).toEqual({ model: undefined });
       expect(loaded.tirion).toEqual({ providerProfile: 'openai', baseModel: 'gpt-5.6-luna' });
     }));
   it('applies environment overrides to config paths and intervals', async () =>
