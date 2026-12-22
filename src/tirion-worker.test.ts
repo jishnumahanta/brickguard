@@ -232,6 +232,24 @@ exit 1
     expect(fake.calls[0]?.args).toContain('--build-base-model');
   });
 
+  it('does not pass a shell sandbox override to Tirion command lines', async () => {
+    const fake = new FakeTirionProcessRunner();
+    fake.codes = [0];
+    await runTirionTask({
+      runId: 'no-shell-sandbox',
+      worktree: '/tmp/worktree',
+      prompt: 'repair',
+      processRunner: fake.runner,
+      maxAttempts: 0,
+    });
+    expect(fake.calls[0]?.args).not.toContain('--shell-sandbox');
+
+    await tirionPing('/tmp/worktree', async (input) => {
+      expect(input.args).not.toContain('--shell-sandbox');
+      return { stdout: resultJson(0), stderr: '', exitCode: 0 };
+    });
+  });
+
   it('passes the configured provider profile and base model on the exact prompt call', async () => {
     const fake = new FakeTirionProcessRunner();
     fake.codes = [0];
@@ -255,8 +273,6 @@ exit 1
       'build',
       '--access',
       'workspace',
-      '--shell-sandbox',
-      'external',
       '--format',
       'result-json',
       '--prompt-permission-mode',
@@ -409,8 +425,6 @@ exit 1
           'ask',
           '--access',
           'workspace',
-          '--shell-sandbox',
-          'external',
           '--format',
           'result-json',
           '--prompt-permission-mode',

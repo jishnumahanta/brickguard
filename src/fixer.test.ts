@@ -807,8 +807,6 @@ describe('isolated fixer and verifier', () => {
           'build',
           '--access',
           'workspace',
-          '--shell-sandbox',
-          'external',
           '--format',
           'result-json',
           '--prompt-permission-mode',
