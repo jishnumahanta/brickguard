@@ -43,7 +43,7 @@ export type TirionExecFileRunner = (
 const execFileAsync = promisify(execFile);
 
 const DEFAULT_TIRION_PROVIDER_PROFILE = 'openai';
-const DEFAULT_TIRION_BASE_MODEL = 'gpt-5.6-luna';
+const DEFAULT_TIRION_BASE_MODEL = 'gpt-5.4-mini';
 
 /** Resolves the explicitly selected Tirion route without ever reading credentials. */
 export function tirionSelection(

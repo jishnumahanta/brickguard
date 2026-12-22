@@ -251,7 +251,7 @@ export async function loadNightConfig(file = 'config/night.json'): Promise<Night
       providerProfile:
         process.env.BRICKGUARD_TIRION_PROFILE?.trim() || config.tirion?.providerProfile || 'openai',
       baseModel:
-        process.env.BRICKGUARD_TIRION_MODEL?.trim() || config.tirion?.baseModel || 'gpt-5.6-luna',
+        process.env.BRICKGUARD_TIRION_MODEL?.trim() || config.tirion?.baseModel || 'gpt-5.4-mini',
     },
   };
 }
@@ -932,7 +932,18 @@ export async function runNightPass(options: {
         if (!result.binPath) continue;
         const cell = plan.find((candidate) => candidate.id === result.cellId);
         if (!cell) continue;
-        const bytes = await readFile(result.binPath);
+        let bytes: Buffer;
+        try {
+          bytes = await readFile(result.binPath);
+        } catch {
+          ota.push({
+            cellId: cell.id,
+            name: 'image_available',
+            status: 'warn',
+            detail: `image no longer on disk: ${result.binPath}`,
+          });
+          continue;
+        }
         for (const check of checkOtaSafety(
           { id: result.binPath },
           bytes,
@@ -1092,7 +1103,18 @@ export async function runNightPass(options: {
         if (!result.binPath) continue;
         const cell = plan.find((candidate) => candidate.id === result.cellId);
         if (!cell) continue;
-        const bytes = await readFile(result.binPath);
+        let bytes: Buffer;
+        try {
+          bytes = await readFile(result.binPath);
+        } catch {
+          ota.push({
+            cellId: cell.id,
+            name: 'image_available',
+            status: 'warn',
+            detail: `image no longer on disk: ${result.binPath}`,
+          });
+          continue;
+        }
         for (const check of checkOtaSafety(
           { id: result.binPath },
           bytes,
@@ -1539,14 +1561,23 @@ export async function runNight(options: {
           },
         });
       } catch (error) {
-        if (!stopRequested) throw error;
-        shutdownInterrupted = true;
-        await logger.workflowEvent('shutdown_step_interrupted', {
-          signal: stopReason,
-          error: error instanceof Error ? error.message : String(error),
-          resumeCommand: `bash scripts/official-resume.sh ${runId}`,
-        });
-        break;
+        if (!stopRequested) {
+          if (!options.watch) throw error;
+          await logger.workflowEvent('round_failed', {
+            round,
+            error: error instanceof Error ? error.message : String(error),
+            willRetryInMinutes: config.pollMinutes,
+          });
+          pass = { round, workflowId: '', results: [], reportPath: '', status: 'failed' };
+        } else {
+          shutdownInterrupted = true;
+          await logger.workflowEvent('shutdown_step_interrupted', {
+            signal: stopReason,
+            error: error instanceof Error ? error.message : String(error),
+            resumeCommand: `bash scripts/official-resume.sh ${runId}`,
+          });
+          break;
+        }
       } finally {
         passControl.finished = true;
         passControl.cancelGrace();

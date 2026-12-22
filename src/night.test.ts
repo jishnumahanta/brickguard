@@ -621,7 +621,7 @@ describe('Omega night workflow', () => {
   it('writes the configured live Omega id in the run header', async () =>
     temp(async (dir) => {
       const oldModel = process.env.OMEGA_MODEL;
-      process.env.OMEGA_MODEL = 'openai-chatgpt:gpt-5.6-terra';
+      process.env.OMEGA_MODEL = 'openai-chatgpt:gpt-5.4-mini';
       try {
         const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
         await runNight({
@@ -636,7 +636,7 @@ describe('Omega night workflow', () => {
         const header = JSON.parse(
           (await readFile(path.join(dir, 'live-header', 'night.log'), 'utf8')).split('\n')[0]!,
         );
-        expect(header.models.omega).toBe('openai-chatgpt:gpt-5.6-terra');
+        expect(header.models.omega).toBe('openai-chatgpt:gpt-5.4-mini');
       } finally {
         if (oldModel === undefined) delete process.env.OMEGA_MODEL;
         else process.env.OMEGA_MODEL = oldModel;
@@ -664,6 +664,41 @@ describe('Omega night workflow', () => {
       } finally {
         process.exitCode = 0;
       }
+    }));
+  it('still writes the report when an earlier built image vanished from disk', async () =>
+    temp(async (dir) => {
+      const made: string[] = [];
+      let calls = 0;
+      const runner: Runner = async (_command, args) => {
+        calls += 1;
+        const buildDir = args[args.indexOf('--build-path') + 1]!;
+        await mkdir(buildDir, { recursive: true });
+        const file = path.join(buildDir, 'firmware.ino.bin');
+        const image = new Uint8Array(24);
+        image[0] = 0xe9;
+        await writeFile(file, image);
+        made.push(file);
+        if (calls === 3) for (const earlier of made.slice(0, 2)) await rm(earlier, { force: true });
+        return {
+          stdout: 'Sketch uses 100 bytes (10%) of program storage space. Maximum is 1000 bytes.',
+          stderr: '',
+          code: 0,
+        };
+      };
+      const result = await runNightPass({
+        runId: 'image-gone',
+        config: {
+          ...config,
+          cacheRoot: path.join(dir, 'cache'),
+          runsDir: dir,
+          workDir: path.join(dir, 'repos'),
+        },
+        targets: [target],
+        scoutClient: new FakeScoutClient(),
+        runner,
+      });
+      const report = await readFile(result.reportPath, 'utf8');
+      expect(report).toContain('image no longer on disk');
     }));
   it('writes final whole-night Markdown, HTML and JSON reports after watch rounds', async () =>
     temp(async (dir) => {
@@ -910,6 +945,40 @@ describe('Omega night workflow', () => {
         await readFile(path.join(dir, 'watch', 'round-3', 'MORNING_REPORT.md'), 'utf8'),
       ).toContain('Build matrix');
     }));
+  it('keeps watching after one round fails and logs the failure', async () =>
+    temp(async (dir) => {
+      class FailsFirst extends FakeScoutClient {
+        override async ensureCheckout(): Promise<string> {
+          if (this.calls === 0) {
+            this.calls += 1;
+            throw new Error('network dropped');
+          }
+          return super.ensureCheckout();
+        }
+      }
+      await runNight({
+        runId: 'watch-fail',
+        config: {
+          ...config,
+          hours: 1,
+          pollMinutes: 20,
+          runsDir: dir,
+          workDir: path.join(dir, 'repos'),
+        },
+        watch: true,
+        targets: [target],
+        scoutClient: new FailsFirst(),
+        runner: new FakeRunner().runner,
+        sonarClient: defaultTestSonar,
+        clock: new FakeClock(),
+      });
+      const log = await readFile(path.join(dir, 'watch-fail', 'night.log'), 'utf8');
+      expect(log).toContain('round_failed');
+      expect(log).toContain('network dropped');
+      expect(
+        await readFile(path.join(dir, 'watch-fail', 'round-2', 'MORNING_REPORT.md'), 'utf8'),
+      ).toContain('Build matrix');
+    }));
   it('loads config with its checked-in defaults', async () =>
     temp(async (dir) => {
       const file = path.join(dir, 'config.json');
@@ -924,7 +993,7 @@ describe('Omega night workflow', () => {
       expect(loaded.sonarProjects).toEqual({});
       expect(loaded.push).toBe(false);
       expect(loaded.omega).toEqual({ model: undefined });
-      expect(loaded.tirion).toEqual({ providerProfile: 'openai', baseModel: 'gpt-5.6-luna' });
+      expect(loaded.tirion).toEqual({ providerProfile: 'openai', baseModel: 'gpt-5.4-mini' });
     }));
   it('applies environment overrides to config paths and intervals', async () =>
     temp(async (dir) => {

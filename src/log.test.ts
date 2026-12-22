@@ -10,9 +10,9 @@ it('writes sequenced +05:30 JSONL and syncs via logger', async () => {
     const log = await RunLogger.create(file, 'run');
     await log.writeHeader({ cli: 'test' }, 'commit-sha', {
       config: { hours: 7 },
-      models: { tirion: 'gpt-5.6-luna', omega: 'omega-model' },
+      models: { tirion: 'gpt-5.4-mini', omega: 'omega-model' },
       tirionProviderProfile: 'openai',
-      tirionBaseModel: 'gpt-5.6-luna',
+      tirionBaseModel: 'gpt-5.4-mini',
     });
     await log.stepStarted('compile');
     await log.writeFooter({ pass: 1 });
@@ -28,9 +28,9 @@ it('writes sequenced +05:30 JSONL and syncs via logger', async () => {
       crewGitCommitSha: 'commit-sha',
       nodeVersion: expect.any(String),
       config: { hours: 7 },
-      models: { tirion: 'gpt-5.6-luna', omega: 'omega-model' },
+      models: { tirion: 'gpt-5.4-mini', omega: 'omega-model' },
       tirionProviderProfile: 'openai',
-      tirionBaseModel: 'gpt-5.6-luna',
+      tirionBaseModel: 'gpt-5.4-mini',
     });
   } finally {
     await rm(dir, { recursive: true, force: true });

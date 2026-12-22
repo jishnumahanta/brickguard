@@ -11,11 +11,11 @@
   "sonarProjects": {},
   "push": false,
   "omega": {
-    "model": "openai-chatgpt:gpt-5.6-terra"
+    "model": "openai-chatgpt:gpt-5.4-mini"
   },
   "tirion": {
     "providerProfile": "openai",
-    "baseModel": "gpt-5.6-luna"
+    "baseModel": "gpt-5.4-mini"
   },
   "modelBudget": {
     "maxSpendUsd": 1,

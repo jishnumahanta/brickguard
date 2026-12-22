@@ -436,7 +436,7 @@ exit 1
           '--build-provider-profile',
           'openai',
           '--build-base-model',
-          'gpt-5.6-luna',
+          'gpt-5.4-mini',
         ]);
         expect(input.timeoutMs).toBe(65_000);
         return { stdout: resultJson(0), stderr: '', exitCode: 0 };

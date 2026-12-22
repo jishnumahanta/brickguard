@@ -81,7 +81,7 @@ done
 check_command 'arduino-cli version' arduino-cli version
 
 PROFILE=${BRICKGUARD_TIRION_PROFILE:-openai}
-MODEL=${BRICKGUARD_TIRION_MODEL:-gpt-5.6-luna}
+MODEL=${BRICKGUARD_TIRION_MODEL:-gpt-5.4-mini}
 printf 'INFO Tirion route: profile=%s model=%s\n' "$PROFILE" "$MODEL"
 check_command 'Tirion provider ping' npm run tirion:ping --silent
 check_command 'Omega architecture/provider check' npm run check:omega --silent
