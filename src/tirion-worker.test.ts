@@ -127,7 +127,15 @@ exit 1
       timeoutMs: 12_000,
       processRunner: async (input) => {
         expect(input.command).toBe('tirion');
-        expect(input.args).toEqual(['secrets', 'scan', '/tmp/worktree']);
+        expect(input.args).toEqual([
+          'secrets',
+          'scan',
+          '/tmp/worktree',
+          '--build-provider-profile',
+          'openai',
+          '--build-base-model',
+          'gpt-5.6-luna',
+        ]);
         expect(input.cwd).toBe('/tmp/worktree');
         expect(input.timeoutMs).toBe(12_000);
         expect(Object.keys(input.env).sort()).toEqual(['HOME', 'PATH']);
@@ -202,6 +210,8 @@ exit 1
     expect(fake.calls).toHaveLength(2);
     expect(fake.calls[0]?.command).toBe('tirion');
     expect(fake.calls[0]?.args).toContain('--prompt-permission-mode');
+    expect(fake.calls[0]?.args).toContain('--build-provider-profile');
+    expect(fake.calls[0]?.args).toContain('--build-base-model');
     expect(Object.keys(fake.calls[0]?.env ?? {}).sort()).toEqual(['HOME', 'PATH']);
   });
 
@@ -226,6 +236,30 @@ exit 1
       args.slice(args.indexOf('--max-model-requests'), args.indexOf('--max-model-requests') + 2),
     ).toEqual(['--max-model-requests', '12']);
     expect(fake.calls[0]?.timeoutMs).toBe(77_000);
+    expect(fake.calls[0]?.args).toContain('--build-provider-profile');
+    expect(fake.calls[0]?.args).toContain('--build-base-model');
+  });
+
+  it('passes the configured provider profile and base model on every worker call', async () => {
+    const fake = new FakeTirionProcessRunner();
+    fake.codes = [0];
+    await runTirionTask({
+      runId: 'explicit-route',
+      worktree: '/tmp/worktree',
+      prompt: 'repair',
+      providerProfile: 'backup-profile',
+      baseModel: 'backup-model',
+      processRunner: fake.runner,
+      maxAttempts: 0,
+    });
+    const args = fake.calls[0]?.args ?? [];
+    expect(
+      args.slice(args.indexOf('--build-provider-profile'), args.indexOf('--build-base-model')),
+    ).toEqual(['--build-provider-profile', 'backup-profile']);
+    expect(args.slice(args.indexOf('--build-base-model'))).toEqual([
+      '--build-base-model',
+      'backup-model',
+    ]);
   });
 
   it('resumes a prior session for a verifier follow-up task', async () => {
@@ -347,6 +381,8 @@ exit 1
       const session = await tirionPing('/tmp/repo', async (input) => {
         expect(input.command).toBe('tirion');
         expect(input.args).toContain('ask');
+        expect(input.args).toContain('--build-provider-profile');
+        expect(input.args).toContain('--build-base-model');
         expect(input.timeoutMs).toBe(65_000);
         return { stdout: resultJson(0), stderr: '', exitCode: 0 };
       });

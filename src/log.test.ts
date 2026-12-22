@@ -8,7 +8,12 @@ it('writes sequenced +05:30 JSONL and syncs via logger', async () => {
   try {
     const file = path.join(dir, 'run.jsonl');
     const log = await RunLogger.create(file, 'run');
-    await log.writeHeader({ cli: 'test' });
+    await log.writeHeader({ cli: 'test' }, 'commit-sha', {
+      config: { hours: 7 },
+      models: { tirion: 'gpt-5.6-luna', omega: 'omega-model' },
+      tirionProviderProfile: 'openai',
+      tirionBaseModel: 'gpt-5.6-luna',
+    });
     await log.stepStarted('compile');
     await log.writeFooter({ pass: 1 });
     const rows = (await readFile(file, 'utf8'))
@@ -18,6 +23,15 @@ it('writes sequenced +05:30 JSONL and syncs via logger', async () => {
     expect(rows.map((x) => x.seq)).toEqual([1, 2, 3]);
     expect(rows[0].ts).toMatch(/\+05:30$/);
     expect(rows[0].noHumanInput).toBe(true);
+    expect(rows[0]).toMatchObject({
+      gitSha: 'commit-sha',
+      crewGitCommitSha: 'commit-sha',
+      nodeVersion: expect.any(String),
+      config: { hours: 7 },
+      models: { tirion: 'gpt-5.6-luna', omega: 'omega-model' },
+      tirionProviderProfile: 'openai',
+      tirionBaseModel: 'gpt-5.6-luna',
+    });
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -63,16 +77,19 @@ it('stops heartbeat cleanly without leaving later heartbeat records', async () =
   try {
     const file = path.join(dir, 'run.jsonl');
     const logger = await RunLogger.create(file, 'run');
-    const stop = logger.heartbeat(5);
+    const stop = logger.heartbeat(5, () => ({ cellsDone: 4, round: 2 }));
     await new Promise((resolve) => setTimeout(resolve, 20));
     stop();
     await new Promise((resolve) => setTimeout(resolve, 15));
     const before = await readFile(file, 'utf8');
     await new Promise((resolve) => setTimeout(resolve, 15));
     expect(await readFile(file, 'utf8')).toBe(before);
-    expect(before.split('\n').filter((line) => line.includes('heartbeat')).length).toBeGreaterThan(
-      0,
-    );
+    const heartbeat = before
+      .split('\n')
+      .filter((line) => line.includes('heartbeat'))
+      .map((line) => JSON.parse(line));
+    expect(heartbeat.length).toBeGreaterThan(0);
+    expect(heartbeat[0]).toMatchObject({ cellsDone: 4, round: 2 });
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

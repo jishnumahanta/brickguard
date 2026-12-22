@@ -14,7 +14,7 @@ import {
 } from './tirion-worker.js';
 import { SonarClient } from './sonar.js';
 import type { Cell } from './matrix.js';
-import type { FailureGroup } from './failures.js';
+import { extractAbsolutePaths, type FailureGroup } from './failures.js';
 import type { Target } from './targets.js';
 
 const execFileAsync = promisify(execFile);
@@ -29,6 +29,7 @@ export interface FixCheck {
 /** A fixer outcome and the complete verification evidence retained for reporting. */
 export interface FixOutcome {
   signature: string;
+  description?: string;
   signature8: string;
   status: 'accepted' | 'rejected' | 'skipped';
   detail: string;
@@ -63,6 +64,8 @@ export interface FixFailureOptions {
   maxRequests?: number;
   maxAttempts?: number;
   maxChangedLines?: number;
+  tirionProviderProfile?: string;
+  tirionBaseModel?: string;
   sonarProject?: string;
   repairBrief?: string;
   push?: boolean;
@@ -146,6 +149,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
         publishWarning = error instanceof Error ? error.message : String(error);
         await options.onEvent?.('fixer.push_failed', {
           signature: options.group.signature,
+          description: options.group.description,
           error: publishWarning,
         });
       }
@@ -157,6 +161,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
     }
     return {
       signature: options.group.signature,
+      description: options.group.description,
       signature8,
       status: 'accepted',
       detail: 'Previously committed fix passed all verifier checks again.',
@@ -184,6 +189,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
     if (verified.reasons.length === 0) {
       await options.onEvent?.('fixer.reverified_commit', {
         signature: options.group.signature,
+        description: options.group.description,
         priorProofPath: reusableProof.proofPath,
         worktree,
       });
@@ -206,6 +212,8 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
         timeoutSeconds,
         maxRequests,
         maxAttempts: 1,
+        providerProfile: options.tirionProviderProfile,
+        baseModel: options.tirionBaseModel,
         processRunner: options.processRunner,
         sessionStorePath: path.join(options.runDir, 'subagents', 'sessions.json'),
       });
@@ -215,6 +223,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
       );
       await options.onEvent?.('fixer.worker_failed', {
         signature: options.group.signature,
+        description: options.group.description,
         attempt,
         error: String(error),
         worktree,
@@ -227,6 +236,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
       );
     await options.onEvent?.('fixer.session', {
       signature: options.group.signature,
+      description: options.group.description,
       attempt,
       sessionId: lastResult.session_id,
       usage: lastResult.usage,
@@ -268,6 +278,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
           publishWarning = error instanceof Error ? error.message : String(error);
           await options.onEvent?.('fixer.push_failed', {
             signature: options.group.signature,
+            description: options.group.description,
             error: publishWarning,
           });
         }
@@ -279,6 +290,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
       }
       return {
         signature: options.group.signature,
+        description: options.group.description,
         signature8,
         status: 'accepted',
         detail: publishWarning
@@ -301,6 +313,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
     }
     await options.onEvent?.('fixer.rejected', {
       signature: options.group.signature,
+      description: options.group.description,
       attempt,
       reasons: verified.reasons,
       worktree,
@@ -318,6 +331,7 @@ export async function fixFailureGroup(options: FixFailureOptions): Promise<FixOu
   rejected.retries = retries;
   await options.onEvent?.('fixer.rejected', {
     signature: options.group.signature,
+    description: options.group.description,
     reasons: rejectionReasons,
     worktree,
   });
@@ -350,6 +364,8 @@ export async function runSonarSelfFix(options: {
   timeoutSeconds?: number;
   maxRequests?: number;
   maxAttempts?: number;
+  tirionProviderProfile?: string;
+  tirionBaseModel?: string;
   processRunner?: TirionProcessRunner;
   onEvent?: (event: string, fields: Record<string, unknown>) => Promise<void>;
 }): Promise<FixOutcome> {
@@ -391,6 +407,8 @@ export async function runSonarSelfFix(options: {
       maxRequests: options.maxRequests ?? 80,
       maxAttempts: 1,
       resumeSessionId: attempt > 1 ? lastResult?.session_id : undefined,
+      providerProfile: options.tirionProviderProfile,
+      baseModel: options.tirionBaseModel,
       processRunner: options.processRunner,
       sessionStorePath: path.join(options.runDir, 'subagents', 'sessions.json'),
     });
@@ -608,8 +626,8 @@ function repairPrompt(
 function extractAffectedFiles(lines: string[]): string[] {
   const paths = new Set<string>();
   for (const line of lines) {
-    const match = line.match(/(?:[A-Za-z]:\\|\/)[^\s:]+/);
-    if (match?.[0]) paths.add(match[0]);
+    const path = extractAbsolutePaths(line)[0];
+    if (path) paths.add(path);
   }
   return [...paths];
 }
@@ -1072,6 +1090,7 @@ function outcome(
 ): FixOutcome {
   return {
     signature: options.group.signature,
+    description: options.group.description,
     signature8,
     status,
     detail,

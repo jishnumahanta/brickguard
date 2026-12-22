@@ -81,3 +81,5 @@ npm audit --audit-level=high
 ```
 
 The plug test is an integration test: it interrupts and resumes a real Arduino build. It needs the configured cache and can take several minutes. Do not run it as a replacement for the unit tests.
+
+For reference, the unattended official-run helpers are `bash scripts/official-run.sh` (preflight, seven-hour launch and resume command) and `bash scripts/official-resume.sh official-<run-id>` (resume after a crash or reboot). They are operational helpers, not additional judge steps.

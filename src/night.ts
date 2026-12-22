@@ -35,12 +35,12 @@ import { expandMatrix, type Cell } from './matrix.js';
 import { buildCell, type CellResult, type Runner } from './arduino.js';
 import { checkOtaSafety, compareCores } from './ota/checks.js';
 import { defaultSlotBytes } from './ota/partition.js';
-import { groupFailures, type FailureGroup } from './failures.js';
+import { extractAbsolutePaths, groupFailures, type FailureGroup } from './failures.js';
 import { renderReport, renderReportHtml, type ReportFix, type ReportSonar } from './report.js';
 import { RunLogger } from './log.js';
 import { fixFailureGroup, runSonarSelfFix, type FixOutcome } from './fixer.js';
 import { SonarClient } from './sonar.js';
-import type { TirionProcessRunner } from './tirion-worker.js';
+import { tirionSelection, type TirionProcessRunner } from './tirion-worker.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -57,6 +57,7 @@ export interface NightConfig {
   maxChangedLines?: number;
   sonarProjects?: Record<string, string>;
   push?: boolean;
+  tirion?: { providerProfile: string; baseModel: string };
   modelBudget: { maxSpendUsd: number; maxRequests: number };
 }
 
@@ -131,6 +132,12 @@ export async function loadNightConfig(file = 'config/night.json'): Promise<Night
     maxChangedLines: config.maxChangedLines ?? 60,
     sonarProjects: config.sonarProjects ?? {},
     push: config.push ?? false,
+    tirion: {
+      providerProfile:
+        process.env.BRICKGUARD_TIRION_PROFILE?.trim() || config.tirion?.providerProfile || 'openai',
+      baseModel:
+        process.env.BRICKGUARD_TIRION_MODEL?.trim() || config.tirion?.baseModel || 'gpt-5.6-luna',
+    },
   };
 }
 
@@ -311,8 +318,8 @@ function fallbackBrief(group: FailureGroup, results: CellResult[]): string {
   const errors = results
     .filter((result) => group.cells.includes(result.cellId))
     .flatMap((result) => result.errors);
-  const paths = errors.flatMap((line) => line.match(/(?:[A-Za-z]:\\|\/)[^\s:]+/g) ?? []);
-  return `Root cause: ${group.signature}. Affected files: ${paths.join(', ') || 'not identified in compiler output'}. Change only the failing code or configuration; preserve unrelated behavior.`;
+  const paths = errors.flatMap((line) => extractAbsolutePaths(line));
+  return `Root cause: ${group.description ?? group.signature}. Affected files: ${paths.join(', ') || 'not identified in compiler output'}. Change only the failing code or configuration; preserve unrelated behavior.`;
 }
 
 /** Uses Omega's configured route, with deterministic fallback when no live provider can run. */
@@ -571,6 +578,20 @@ function compareCoreVersions(left: string, right: string): number {
   return 0;
 }
 
+function groupsForResults(
+  results: CellResult[],
+  plan: PlannedCell[],
+  workDir: string,
+): FailureGroup[] {
+  const roots = new Map(plan.map((cell) => [cell.id, path.resolve(workDir, cell.target)] as const));
+  return groupFailures(
+    results
+      .filter((result) => !result.ok)
+      .map((result) => ({ cellId: result.cellId, errors: result.errors })),
+    (cellId) => roots.get(cellId),
+  );
+}
+
 function splitFailureGroups(groups: FailureGroup[], cells: PlannedCell[]): FailureGroup[] {
   const split: FailureGroup[] = [];
   for (const group of groups) {
@@ -579,7 +600,8 @@ function splitFailureGroups(groups: FailureGroup[], cells: PlannedCell[]): Failu
       const target = cells.find((cell) => cell.id === cellId)?.target;
       if (target) byTarget.set(target, [...(byTarget.get(target) ?? []), cellId]);
     }
-    for (const ids of byTarget.values()) split.push({ signature: group.signature, cells: ids });
+    for (const ids of byTarget.values())
+      split.push({ signature: group.signature, description: group.description, cells: ids });
   }
   return split;
 }
@@ -663,6 +685,7 @@ export async function runNightPass(options: {
   runDir?: string;
   resume?: boolean;
   logger?: RunLogger;
+  onProgress?: (cellsDone: number) => void;
 }): Promise<NightPassResult> {
   const round = options.round ?? 1;
   const { runId, config } = options;
@@ -693,6 +716,8 @@ export async function runNightPass(options: {
       issues: pendingSelfFix.issues,
       timeoutSeconds: config.fixerTimeoutSeconds ?? 1500,
       maxRequests: config.fixerMaxRequests ?? 80,
+      tirionProviderProfile: config.tirion?.providerProfile,
+      tirionBaseModel: config.tirion?.baseModel,
       worktreeRoot: options.selfFixWorktreeRoot,
       sourceCheckout: options.selfFixSourceCheckout,
       checkRunner: options.selfFixCheckRunner,
@@ -758,6 +783,7 @@ export async function runNightPass(options: {
         throw new Error(`Builder received an unpinned cell handoff for ${cellId}`);
       const result = await buildCell(cell, options.runner, config.cacheRoot);
       cellResults.set(cellId, result);
+      options.onProgress?.(cellResults.size);
       return asJsonValue(result);
     },
   });
@@ -788,11 +814,7 @@ export async function runNightPass(options: {
           });
         }
       }
-      const groups = groupFailures(
-        results
-          .filter((result) => !result.ok)
-          .map((result) => ({ cellId: result.cellId, errors: result.errors })),
-      );
+      const groups = groupsForResults(results, plan, config.workDir);
       initialFailureGroups = groups;
       return asJsonValue({ results, ota, groups, handoff: 'builder -> verifier and triager' });
     },
@@ -804,11 +826,7 @@ export async function runNightPass(options: {
     annotations: { idempotent: true },
     execute: async () => {
       const groups = splitFailureGroups(
-        groupFailures(
-          resultList(cellResults, plan)
-            .filter((result) => !result.ok)
-            .map((result) => ({ cellId: result.cellId, errors: result.errors })),
-        ),
+        groupsForResults(resultList(cellResults, plan), plan, config.workDir),
         plan,
       );
       fixOutcomes = fixOutcomes.filter((fix) => fix.signature8.startsWith('self-fix-'));
@@ -834,6 +852,8 @@ export async function runNightPass(options: {
           maxRequests: config.fixerMaxRequests ?? 80,
           maxAttempts: Math.max(1, Math.min(2, config.fixerAttempts ?? 2)),
           maxChangedLines: config.maxChangedLines ?? 60,
+          tirionProviderProfile: config.tirion?.providerProfile,
+          tirionBaseModel: config.tirion?.baseModel,
           worktreeRoot: options.fixWorktreeRoot,
           sonarProject: config.sonarProjects?.[target.name],
           repairBrief: triageText,
@@ -874,6 +894,7 @@ export async function runNightPass(options: {
     execute: async () => {
       const verifications = fixOutcomes.map((fix) => ({
         signature: fix.signature,
+        description: fix.description,
         status: fix.status === 'accepted' ? 'verified' : fix.status,
         checks: fix.checks,
         rejectionReasons: fix.rejectionReasons,
@@ -898,13 +919,7 @@ export async function runNightPass(options: {
     mutating: true,
     execute: async () => {
       const results = resultListWithVerifiedFixes(cellResults, plan, fixOutcomes);
-      const groups =
-        initialFailureGroups ??
-        groupFailures(
-          results
-            .filter((result) => !result.ok)
-            .map((result) => ({ cellId: result.cellId, errors: result.errors })),
-        );
+      const groups = initialFailureGroups ?? groupsForResults(results, plan, config.workDir);
       const ota: Array<{ cellId: string; name: string; status: string; detail: string }> = [];
       for (const result of results) {
         if (!result.binPath) continue;
@@ -976,6 +991,7 @@ export async function runNightPass(options: {
       const tirionUsd = sumKnownCosts(fixOutcomes);
       const reportFixes: ReportFix[] = fixOutcomes.map((fix) => ({
         signature: fix.signature,
+        description: fix.description,
         status: fix.status,
         detail: fix.detail,
         sessionId: fix.sessionId,
@@ -1114,7 +1130,10 @@ export async function runNightPass(options: {
       await options.logger?.stepFinished(nodeId, { workflowId, role: roleForNode(nodeId) });
       if (nodeId.startsWith('build:') && event.step?.output) {
         const cellResult = resultFromValue(event.step.output);
-        if (cellResult) cellResults.set(cellResult.cellId, cellResult);
+        if (cellResult) {
+          cellResults.set(cellResult.cellId, cellResult);
+          options.onProgress?.(cellResults.size);
+        }
       }
       if (nodeId === 'triage' && event.step?.output) {
         triageText = extractText(event.step.output);
@@ -1163,6 +1182,7 @@ export async function runNightPass(options: {
   if (saved) {
     for (const [cellId, result] of resultsFromWorkflowState(saved.checkpoint.state, plan))
       cellResults.set(cellId, result);
+    options.onProgress?.(cellResults.size);
   }
   try {
     const run = saved
@@ -1183,6 +1203,25 @@ export async function runNightPass(options: {
     return { round, workflowId, results, reportPath, status: run.status };
   } finally {
     workflowJournals.delete(workflow.id);
+  }
+}
+
+async function installedToolVersion(command: string, args: string[]): Promise<string> {
+  try {
+    const result = await execFileAsync(command, args, { timeout: 10_000 });
+    return result.stdout.trim() || result.stderr.trim() || 'unknown';
+  } catch {
+    return 'unavailable';
+  }
+}
+
+async function installedPackageVersion(packageName: string): Promise<string> {
+  try {
+    const packageFile = path.join('node_modules', packageName, 'package.json');
+    const packageJson = JSON.parse(await readFile(packageFile, 'utf8')) as { version?: unknown };
+    return typeof packageJson.version === 'string' ? packageJson.version : 'unknown';
+  } catch {
+    return 'unavailable';
   }
 }
 
@@ -1228,32 +1267,98 @@ export async function runNight(options: {
   } catch {
     // A source archive may have no Git metadata.
   }
+  const tirion = tirionSelection(config.tirion);
+  const omegaModel = process.env.OMEGA_MODEL ?? resolveDefaultBuilderModel();
+  let completedCells = 0;
   await logger.writeHeader(
     {
-      omegaCore: '1.9.0',
-      omegaSdk: '1.9.0',
-      omegaMemory: '1.9.0',
-      arduinoCli: 'runtime',
-      tirion: 'unknown',
-      model: process.env.OMEGA_MODEL ?? resolveDefaultBuilderModel(),
+      tirion: await installedToolVersion('tirion', ['--version']),
+      omega: await installedToolVersion('omega', ['--version']),
+      omegaCore: await installedPackageVersion('@future-agi/omega-core'),
+      omegaSdk: await installedPackageVersion('@future-agi/omega-sdk'),
+      omegaMemory: await installedPackageVersion('@future-agi/omega-memory'),
+      arduinoCli: await installedToolVersion('arduino-cli', ['version']),
     },
     gitSha,
+    {
+      config: { ...config },
+      models: { tirion: tirion.baseModel, omega: omegaModel },
+      tirionProviderProfile: tirion.providerProfile,
+      tirionBaseModel: tirion.baseModel,
+    },
   );
-  const stopHeartbeat = logger.heartbeat(5 * 60_000);
   let round = manifest.round;
+  const stopHeartbeat = logger.heartbeat(5 * 60_000, () => ({
+    cellsDone: completedCells,
+    round,
+  }));
   let resume = options.resume ?? false;
+  let stopRequested = false;
+  let stopReason: NodeJS.Signals | undefined;
+  let currentPassStartedAt: number | undefined;
+  let lastPassDurationMs = 0;
+  let resolveSignal: (signal: NodeJS.Signals) => void = () => undefined;
+  const signalReceived = new Promise<NodeJS.Signals>((resolve) => {
+    resolveSignal = resolve;
+  });
+  const onSignal = (signal: NodeJS.Signals): void => {
+    if (stopRequested) return;
+    stopRequested = true;
+    stopReason = signal;
+    resolveSignal(signal);
+    void logger.workflowEvent('shutdown_requested', { signal, round }).catch(() => undefined);
+  };
+  process.once('SIGTERM', onSignal);
+  process.once('SIGINT', onSignal);
   try {
     while (true) {
-      await runNightPass({ ...options, runDir, round, resume, logger });
+      currentPassStartedAt = Date.now();
+      let pass: NightPassResult;
+      try {
+        pass = await runNightPass({
+          ...options,
+          runDir,
+          round,
+          resume,
+          logger,
+          onProgress: (cellsDone) => {
+            completedCells = cellsDone;
+          },
+        });
+      } catch (error) {
+        if (!stopRequested) throw error;
+        lastPassDurationMs = Date.now() - (currentPassStartedAt ?? Date.now());
+        currentPassStartedAt = undefined;
+        await logger.workflowEvent('shutdown_step_interrupted', {
+          signal: stopReason,
+          error: error instanceof Error ? error.message : String(error),
+          resumeCommand: `bash scripts/official-resume.sh ${runId}`,
+        });
+        break;
+      }
+      completedCells = pass.results.length;
+      lastPassDurationMs = Date.now() - (currentPassStartedAt ?? Date.now());
+      currentPassStartedAt = undefined;
       resume = false;
-      if (!options.watch || clock.now() >= manifest.deadline) break;
-      await clock.sleep(Math.min(config.pollMinutes * 60_000, manifest.deadline - clock.now()));
-      if (clock.now() >= manifest.deadline) break;
+      if (stopRequested || !options.watch || clock.now() >= manifest.deadline) break;
+      const sleep = clock.sleep(
+        Math.min(config.pollMinutes * 60_000, manifest.deadline - clock.now()),
+      );
+      await Promise.race([sleep, signalReceived]);
+      if (stopRequested || clock.now() >= manifest.deadline) break;
       round += 1;
       await saveJsonAtomically(manifestFile, { ...manifest, round });
     }
+    if (stopReason)
+      await logger.workflowEvent('shutdown_complete', {
+        signal: stopReason,
+        finishedCurrentStep: lastPassDurationMs < 60_000,
+        resumeCommand: `bash scripts/official-resume.sh ${runId}`,
+      });
     await writeFinalNightReports(runDir, runId, manifest.started, clock.now(), round);
   } finally {
+    process.removeListener('SIGTERM', onSignal);
+    process.removeListener('SIGINT', onSignal);
     stopHeartbeat();
     await logger.writeFooter({ rounds: round, reports: round });
   }

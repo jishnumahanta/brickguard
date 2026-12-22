@@ -10,6 +10,10 @@
   "maxChangedLines": 60,
   "sonarProjects": {},
   "push": false,
+  "tirion": {
+    "providerProfile": "openai",
+    "baseModel": "gpt-5.6-luna"
+  },
   "modelBudget": {
     "maxSpendUsd": 1,
     "maxRequests": 3

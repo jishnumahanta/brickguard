@@ -3,7 +3,9 @@ import type { FailureGroup } from './failures.js';
 
 /** A fix summary written without exposing raw worker-result JSON in Markdown. */
 export interface ReportFix {
+  /** Internal grouping key; the description is what reports show to people. */
   signature: string;
+  description?: string;
   status: 'accepted' | 'rejected' | 'skipped';
   detail: string;
   sessionId?: string;
@@ -109,7 +111,10 @@ export function renderReport(
     '',
     '## Failure groups',
     ...(groups.length
-      ? groups.map((group) => `- ${plainFailure(group.signature)}: ${group.cells.join(', ')}`)
+      ? groups.map(
+          (group) =>
+            `- ${group.description ?? plainFailure(group.signature)}: ${group.cells.join(', ')}`,
+        )
       : ['- None recorded.']),
     '',
     '## Fixes and proof',
@@ -157,7 +162,7 @@ function renderFix(fix: ReportFix): string[] {
     ? fix.checks.map((check) => `${check.name}: ${check.status} (${check.evidence})`).join('; ')
     : 'No named checks were recorded.';
   return [
-    `- **${fix.status.toUpperCase()} — ${plainFailure(fix.signature)}.** ${fix.detail}`,
+    `- **${fix.status.toUpperCase()} — ${fix.description ?? plainFailure(fix.signature)}.** ${fix.detail}`,
     `  - Checks: ${checkSummary}`,
     `  - Session: ${fix.sessionId ?? 'not recorded'}; token usage: ${fix.tokenUsage ?? 'not available'}; branch: ${fix.branch ?? 'not created'}; PR: ${fix.pullRequestUrl ?? 'not pushed'}.`,
     `  - Proof: ${fix.proofPath ?? 'not written'}; patch: ${fix.patchPath ?? 'not written'}.`,
@@ -171,7 +176,7 @@ function needsYou(fixes: ReportFix[]): string[] {
       tasks.push(`- [ ] Approve or request changes on ${fix.pullRequestUrl}.`);
     if (fix.status === 'rejected')
       tasks.push(
-        `- [ ] Review rejected fix ${plainFailure(fix.signature)}: ${fix.rejectionReasons?.join('; ') || fix.detail}.`,
+        `- [ ] Review rejected fix ${fix.description ?? plainFailure(fix.signature)}: ${fix.rejectionReasons?.join('; ') || fix.detail}.`,
       );
   }
   return tasks.length ? tasks : ['- [ ] No human action is currently requested.'];
@@ -188,7 +193,7 @@ function thingsWentWrong(options: ReportOptions): string[] {
       .filter((fix) => fix.status === 'rejected')
       .map(
         (fix) =>
-          `- Rejected fix ${plainFailure(fix.signature)}: ${fix.rejectionReasons?.join('; ') || fix.detail}`,
+          `- Rejected fix ${fix.description ?? plainFailure(fix.signature)}: ${fix.rejectionReasons?.join('; ') || fix.detail}`,
       ),
     ...(options.skipped ?? []).map((item) => `- Skipped check: ${item}`),
   ];
@@ -237,7 +242,7 @@ function markdownToHtml(markdown: string): string {
         const values = lines[index]!.slice(1, -1)
           .split('|')
           .map((value) => value.trim());
-        if (!values.every((value) => /^:?-{3,}:?$/.test(value))) rows.push(values);
+        if (!values.every(isTableSeparator)) rows.push(values);
         index += 1;
       }
       html.push(renderTable(rows));
@@ -275,11 +280,48 @@ function renderTable(rows: string[][]): string {
   return `<table><thead><tr>${header!.map((cell) => `<th>${inlineMarkup(cell)}</th>`).join('')}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((cell) => `<td>${inlineMarkup(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
+function isTableSeparator(value: string): boolean {
+  let candidate = value.trim();
+  if (candidate.startsWith(':')) candidate = candidate.slice(1);
+  if (candidate.endsWith(':')) candidate = candidate.slice(0, -1);
+  return candidate.length >= 3 && [...candidate].every((character) => character === '-');
+}
+
 function inlineMarkup(value: string): string {
-  return escapeHtml(value)
-    .replace(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g, '<a href="$2" rel="noreferrer">$1</a>')
+  const escaped = escapeHtml(value);
+  return renderLinks(escaped)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+
+/** Converts only complete HTTPS Markdown links, scanning each character once. */
+function renderLinks(value: string): string {
+  const rendered: string[] = [];
+  let cursor = 0;
+  while (cursor < value.length) {
+    const open = value.indexOf('[', cursor);
+    if (open < 0) {
+      rendered.push(value.slice(cursor));
+      break;
+    }
+    const labelEnd = value.indexOf('](', open + 1);
+    const urlEnd = labelEnd < 0 ? -1 : value.indexOf(')', labelEnd + 2);
+    const urlStart = labelEnd + 2;
+    const url = urlEnd < 0 ? '' : value.slice(urlStart, urlEnd);
+    if (labelEnd < 0 || urlEnd < 0) {
+      rendered.push(value.slice(cursor));
+      break;
+    }
+    if (!url.startsWith('https://')) {
+      rendered.push(value.slice(cursor, open + 1));
+      cursor = open + 1;
+      continue;
+    }
+    rendered.push(value.slice(cursor, open));
+    rendered.push(`<a href="${url}" rel="noreferrer">${value.slice(open + 1, labelEnd)}</a>`);
+    cursor = urlEnd + 1;
+  }
+  return rendered.join('');
 }
 
 function escapeHtml(value: string): string {

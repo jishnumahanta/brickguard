@@ -397,7 +397,12 @@ describe('Omega night workflow', () => {
         'Safe to ship on core 4.0.0: YES. 0 of 2 cells fail; 1 fix verified',
       );
       expect(report).toContain('| Repo/A | 4.0.0 | esp32 | PASS | 110 | 10 B (10.0%) |');
-      expect(report).toContain("- error: 'VSPI_HOST' was not declared");
+      expect(report).toContain("/source/TFT.cpp:7: error: 'VSPI_HOST' was not declared");
+      const roundJson = JSON.parse(
+        await readFile(path.join(dir, 'verified-results-report', 'round-1', 'report.json'), 'utf8'),
+      ) as { groups: Array<{ description?: string; cells: string[] }> };
+      expect(roundJson.groups[0]?.description).toContain("'VSPI_HOST'");
+      expect(roundJson.groups[0]?.cells).toContain('Repo/A/esp32/4.0.0');
       expect(report).not.toContain('a source file:a position');
     }));
 
@@ -573,6 +578,20 @@ describe('Omega night workflow', () => {
       ) as { rounds: number; runtime: { heartbeats: number } };
       expect(json.rounds).toBe(1);
       expect(json.runtime.heartbeats).toBe(0);
+      const logRows = (await readFile(path.join(dir, 'final-reports', 'night.log'), 'utf8'))
+        .trim()
+        .split('\n')
+        .map((line) => JSON.parse(line));
+      expect(logRows[0]).toMatchObject({
+        event: 'header',
+        startTime: expect.stringMatching(/\+05:30$/),
+        config: expect.any(Object),
+        models: expect.objectContaining({ tirion: expect.any(String), omega: expect.any(String) }),
+        tirionProviderProfile: expect.any(String),
+        tirionBaseModel: expect.any(String),
+        failOnAsk: true,
+        noHumanInput: true,
+      });
     }));
   it('writes one report path for the durable run', async () =>
     temp(async (dir) => {
@@ -787,6 +806,7 @@ describe('Omega night workflow', () => {
       expect(loaded.maxChangedLines).toBe(60);
       expect(loaded.sonarProjects).toEqual({});
       expect(loaded.push).toBe(false);
+      expect(loaded.tirion).toEqual({ providerProfile: 'openai', baseModel: 'gpt-5.6-luna' });
     }));
   it('applies environment overrides to config paths and intervals', async () =>
     temp(async (dir) => {
@@ -798,12 +818,16 @@ describe('Omega night workflow', () => {
         cache: process.env.BRICKGUARD_CACHE,
         work: process.env.BRICKGUARD_WORK_DIR,
         runs: process.env.BRICKGUARD_RUNS_DIR,
+        profile: process.env.BRICKGUARD_TIRION_PROFILE,
+        model: process.env.BRICKGUARD_TIRION_MODEL,
       };
       process.env.BRICKGUARD_HOURS = '2';
       process.env.BRICKGUARD_POLL_MINUTES = '5';
       process.env.BRICKGUARD_CACHE = 'env-cache';
       process.env.BRICKGUARD_WORK_DIR = 'env-work';
       process.env.BRICKGUARD_RUNS_DIR = 'env-runs';
+      process.env.BRICKGUARD_TIRION_PROFILE = 'backup-profile';
+      process.env.BRICKGUARD_TIRION_MODEL = 'backup-model';
       try {
         expect(await loadNightConfig(file)).toMatchObject({
           hours: 2,
@@ -811,6 +835,7 @@ describe('Omega night workflow', () => {
           cacheRoot: 'env-cache',
           workDir: 'env-work',
           runsDir: 'env-runs',
+          tirion: { providerProfile: 'backup-profile', baseModel: 'backup-model' },
         });
       } finally {
         if (old.hours === undefined) delete process.env.BRICKGUARD_HOURS;
@@ -823,6 +848,10 @@ describe('Omega night workflow', () => {
         else process.env.BRICKGUARD_WORK_DIR = old.work;
         if (old.runs === undefined) delete process.env.BRICKGUARD_RUNS_DIR;
         else process.env.BRICKGUARD_RUNS_DIR = old.runs;
+        if (old.profile === undefined) delete process.env.BRICKGUARD_TIRION_PROFILE;
+        else process.env.BRICKGUARD_TIRION_PROFILE = old.profile;
+        if (old.model === undefined) delete process.env.BRICKGUARD_TIRION_MODEL;
+        else process.env.BRICKGUARD_TIRION_MODEL = old.model;
       }
     }));
   it('prints a local matrix plan without a repository operation', async () => {

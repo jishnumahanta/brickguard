@@ -39,20 +39,24 @@ export class RunLogger {
   async writeHeader(
     toolVersions: Record<string, string> = {},
     gitSha = process.env.GIT_SHA ?? 'unknown',
+    fields: Record<string, unknown> = {},
   ) {
     await this.line('header', {
       startTime: timestamp(),
       host: os.hostname(),
       node: process.version,
+      nodeVersion: process.version,
       gitSha,
+      crewGitCommitSha: gitSha,
       toolVersions,
       failOnAsk: true,
       noHumanInput: true,
+      ...fields,
     });
   }
-  heartbeat(everyMs: number): () => void {
+  heartbeat(everyMs: number, fields: () => Record<string, unknown> = () => ({})): () => void {
     this.timer = setInterval(() => {
-      void this.line('heartbeat');
+      void this.line('heartbeat', fields());
     }, everyMs);
     return () => {
       if (this.timer) clearInterval(this.timer);

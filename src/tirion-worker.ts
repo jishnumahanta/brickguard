@@ -42,6 +42,42 @@ export type TirionExecFileRunner = (
 
 const execFileAsync = promisify(execFile);
 
+const DEFAULT_TIRION_PROVIDER_PROFILE = 'openai';
+const DEFAULT_TIRION_BASE_MODEL = 'gpt-5.6-luna';
+
+/** Resolves the explicitly selected Tirion route without ever reading credentials. */
+export function tirionSelection(
+  options: {
+    providerProfile?: string;
+    baseModel?: string;
+  } = {},
+): { providerProfile: string; baseModel: string } {
+  return {
+    providerProfile:
+      process.env.BRICKGUARD_TIRION_PROFILE?.trim() ||
+      options.providerProfile?.trim() ||
+      DEFAULT_TIRION_PROVIDER_PROFILE,
+    baseModel:
+      process.env.BRICKGUARD_TIRION_MODEL?.trim() ||
+      options.baseModel?.trim() ||
+      DEFAULT_TIRION_BASE_MODEL,
+  };
+}
+
+function withTirionSelection(
+  args: readonly string[],
+  options: { providerProfile?: string; baseModel?: string } = {},
+): string[] {
+  const selection = tirionSelection(options);
+  return [
+    ...args,
+    '--build-provider-profile',
+    selection.providerProfile,
+    '--build-base-model',
+    selection.baseModel,
+  ];
+}
+
 function restrictedWorkerEnvironment(): Record<string, string> {
   const env: Record<string, string> = {
     PATH: process.env.PATH ?? '',
@@ -57,6 +93,8 @@ export async function runTirionCommand(options: {
   args: readonly string[];
   cwd: string;
   timeoutMs?: number;
+  providerProfile?: string;
+  baseModel?: string;
   processRunner?: TirionProcessRunner;
 }): Promise<{ stdout: string; stderr: string; exitCode: number }> {
   const env = restrictedWorkerEnvironment();
@@ -64,14 +102,14 @@ export async function runTirionCommand(options: {
   if (options.processRunner) {
     return options.processRunner({
       command: 'tirion',
-      args: options.args,
+      args: withTirionSelection(options.args, options),
       cwd: path.resolve(options.cwd),
       env,
       timeoutMs,
     });
   }
   try {
-    const result = await execFileAsync('tirion', [...options.args], {
+    const result = await execFileAsync('tirion', withTirionSelection(options.args, options), {
       cwd: path.resolve(options.cwd),
       env,
       timeout: timeoutMs,
@@ -111,6 +149,8 @@ export async function runTirionTask(options: {
   maxRequests?: number;
   maxAttempts?: number;
   resumeSessionId?: string;
+  providerProfile?: string;
+  baseModel?: string;
   processRunner?: TirionProcessRunner;
   supervisor?: TirionSupervisorAdapter;
   sandbox?: LocalSandbox;
@@ -143,6 +183,10 @@ export async function runTirionTask(options: {
       String(timeoutSeconds),
       '--max-model-requests',
       String(maxRequests),
+      '--build-provider-profile',
+      tirionSelection(options).providerProfile,
+      '--build-base-model',
+      tirionSelection(options).baseModel,
     ],
     env,
     timeoutMs: timeoutSeconds * 1000,
@@ -219,6 +263,7 @@ export async function tirionPing(
   repo = process.cwd(),
   processRunner?: TirionProcessRunner,
   execFileRunner?: TirionExecFileRunner,
+  selection: { providerProfile?: string; baseModel?: string } = {},
 ): Promise<string> {
   const env = restrictedWorkerEnvironment();
   const args = [
@@ -238,6 +283,10 @@ export async function tirionPing(
     '60',
     '--max-model-requests',
     '1',
+    '--build-provider-profile',
+    tirionSelection(selection).providerProfile,
+    '--build-base-model',
+    tirionSelection(selection).baseModel,
   ];
   let stdout: string;
   if (processRunner) {

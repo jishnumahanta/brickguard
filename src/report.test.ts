@@ -175,6 +175,31 @@ describe('renderReport', () => {
     expect(report).toContain('4 round(s); 2 heartbeats');
   });
 
+  it('shows a relative compiler diagnostic and affected cells while grouping stays internal', () => {
+    const report = renderReport(
+      [],
+      [
+        {
+          signature: '<path>:<n>:<n>: error: <n>',
+          description:
+            "Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+          cells: ['Repo/TFT/esp32/4.0.0', 'Repo/TFT/esp32s3/4.0.0'],
+        },
+      ],
+    );
+    expect(report).toContain("Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST'");
+    expect(report).toContain('Repo/TFT/esp32/4.0.0, Repo/TFT/esp32s3/4.0.0');
+    expect(report).not.toContain('a source file:a position');
+  });
+
+  it('renders hostile 50,000-character Markdown in linear time', () => {
+    const hostile = '-'.repeat(50_000);
+    const started = performance.now();
+    const html = renderReportHtml(`| value |\n|${hostile}|\n| ${hostile} |`);
+    expect(performance.now() - started).toBeLessThan(1_000);
+    expect(html).toContain('<table>');
+  });
+
   it('does not print raw JSON objects into the Markdown report', () => {
     const report = renderReport([], [], { events: ['Round ran cleanly'] });
     expect(report).not.toContain('{"');

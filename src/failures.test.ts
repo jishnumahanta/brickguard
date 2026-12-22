@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { groupFailures, normalizeError, type Failure } from './failures.js';
+import {
+  groupFailures,
+  normalizeError,
+  relativeFailureDescription,
+  type Failure,
+} from './failures.js';
 
 describe('normalizeError', () => {
   it('normalizes unix absolute paths', () =>
@@ -15,6 +20,20 @@ describe('normalizeError', () => {
   it('normalizes numeric diagnostic values', () =>
     expect(normalizeError('error 123')).toBe('error <n>'));
   it('trims surrounding whitespace', () => expect(normalizeError('  invalid  ')).toBe('invalid'));
+  it('normalizes a hostile 50,000-character path without backtracking', () => {
+    const hostile = `/${'a'.repeat(50_000)}:40:36: error`;
+    const started = performance.now();
+    expect(normalizeError(hostile)).toBe('<path>:<n>:<n>: error');
+    expect(performance.now() - started).toBeLessThan(1_000);
+  });
+  it('keeps compiler spelling while making a target path relative', () => {
+    expect(
+      relativeFailureDescription(
+        "/tmp/repo/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' missing",
+        '/tmp/repo',
+      ),
+    ).toBe("Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' missing");
+  });
 });
 
 describe('groupFailures', () => {
