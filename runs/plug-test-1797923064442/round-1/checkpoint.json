@@ -1,0 +1,3626 @@
+{
+  "workflowRunId": "workflow_run_de3d9c97-951f-473d-9fbb-8bc20391c9f8",
+  "checkpoint": {
+    "id": "workflow_checkpoint_7b314827-9fa6-46f7-a70c-dc5e229a7ff1",
+    "phase": "finished",
+    "superstep": 9,
+    "createdAt": "2026-12-22T07:05:42.455Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "ota_checks",
+      "triage",
+      "fix",
+      "verify",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "ota_checks",
+      "triage",
+      "fix",
+      "verify",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-build-tft-espi-animated-eyes-1-esp32-3-3-13",
+      "build-tft-espi-animated-eyes-1-esp32-3-3-13-build-tft-espi-animated-eyes-1-esp32-4-0-0",
+      "build-tft-espi-animated-eyes-1-esp32-4-0-0-ota-checks",
+      "ota-checks-triage",
+      "triage-fix",
+      "fix-verify",
+      "verify-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "plan": [
+          {
+            "id": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+            "target": "TFT_eSPI",
+            "example": "examples/Generic/Animated_Eyes_1",
+            "board": "esp32",
+            "core": "3.3.13",
+            "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+            "libraries": [
+              "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+            ],
+            "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+          },
+          {
+            "id": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+            "target": "TFT_eSPI",
+            "example": "examples/Generic/Animated_Eyes_1",
+            "board": "esp32",
+            "core": "4.0.0",
+            "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+            "libraries": [
+              "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+            ],
+            "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+          }
+        ]
+      },
+      "nodes": {
+        "input": {
+          "plan": [
+            {
+              "id": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+              "target": "TFT_eSPI",
+              "example": "examples/Generic/Animated_Eyes_1",
+              "board": "esp32",
+              "core": "3.3.13",
+              "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+              "libraries": [
+                "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+              ],
+              "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+            },
+            {
+              "id": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+              "target": "TFT_eSPI",
+              "example": "examples/Generic/Animated_Eyes_1",
+              "board": "esp32",
+              "core": "4.0.0",
+              "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+              "libraries": [
+                "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+              ],
+              "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+            }
+          ]
+        },
+        "scout": {
+          "id": "tool_call_1f28ef28-a463-4917-80db-2467b7502549",
+          "name": "night_scout_plan",
+          "ok": true,
+          "content": {
+            "cells": [
+              {
+                "id": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "target": "TFT_eSPI",
+                "example": "examples/Generic/Animated_Eyes_1",
+                "board": "esp32",
+                "core": "3.3.13",
+                "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                "libraries": [
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                ],
+                "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+              },
+              {
+                "id": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                "target": "TFT_eSPI",
+                "example": "examples/Generic/Animated_Eyes_1",
+                "board": "esp32",
+                "core": "4.0.0",
+                "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                "libraries": [
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                ],
+                "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+              }
+            ],
+            "handoff": "scout -> builder"
+          },
+          "metadata": {
+            "durationMs": 1076,
+            "annotations": {
+              "idempotent": true,
+              "readOnly": true
+            }
+          }
+        },
+        "build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13": {
+          "id": "tool_call_b0860b3d-c9f9-4638-923e-2c0e13368baf",
+          "name": "night_build_cell",
+          "ok": true,
+          "content": {
+            "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+            "ok": true,
+            "exitCode": 0,
+            "durationMs": 22051,
+            "errors": [],
+            "sketchBytes": 484548,
+            "maxBytes": 1310720,
+            "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13",
+            "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13/Animated_Eyes_1.ino.bin"
+          },
+          "metadata": {
+            "durationMs": 22051,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0": {
+          "id": "tool_call_f75c5572-3266-48a5-acce-4da82b82cf1f",
+          "name": "night_build_cell",
+          "ok": true,
+          "content": {
+            "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+            "ok": false,
+            "exitCode": 1,
+            "durationMs": 6874,
+            "errors": [
+              "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+              "Error during build: exit status 1",
+              "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+              "Error during build: exit status 1"
+            ],
+            "sketchBytes": null,
+            "maxBytes": null,
+            "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+            "binPath": null
+          },
+          "metadata": {
+            "durationMs": 6875,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "ota_checks": {
+          "id": "tool_call_8b947a9c-27ba-4fd4-bc91-39745c1a442a",
+          "name": "night_ota_checks",
+          "ok": true,
+          "content": {
+            "results": [
+              {
+                "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "ok": true,
+                "exitCode": 0,
+                "durationMs": 22051,
+                "errors": [],
+                "sketchBytes": 484548,
+                "maxBytes": 1310720,
+                "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13",
+                "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13/Animated_Eyes_1.ino.bin"
+              },
+              {
+                "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                "ok": false,
+                "exitCode": 1,
+                "durationMs": 6874,
+                "errors": [
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "Error during build: exit status 1",
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "Error during build: exit status 1"
+                ],
+                "sketchBytes": null,
+                "maxBytes": null,
+                "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+                "binPath": null
+              }
+            ],
+            "ota": [
+              {
+                "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "name": "app_image",
+                "status": "pass",
+                "detail": "Candidate app image"
+              },
+              {
+                "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "name": "fits_ota_slot",
+                "status": "pass",
+                "detail": "484704 / 1310720 bytes"
+              },
+              {
+                "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "name": "slot_headroom",
+                "status": "pass",
+                "detail": "37.0% used"
+              },
+              {
+                "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "name": "chip_matches_board",
+                "status": "pass",
+                "detail": "ESP32 vs esp32"
+              },
+              {
+                "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "name": "valid_image_header",
+                "status": "pass",
+                "detail": "Valid ESP image header"
+              }
+            ],
+            "groups": [
+              {
+                "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                "cells": [
+                  "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0"
+                ]
+              }
+            ],
+            "handoff": "builder -> verifier and triager"
+          },
+          "metadata": {
+            "durationMs": 0,
+            "annotations": {
+              "idempotent": true,
+              "readOnly": true
+            }
+          }
+        },
+        "triage": {
+          "content": "[{\"cellId\":\"TFT_eSPI/Animated_Eyes_1/esp32/3.3.13\",\"text\":\"Root cause: Build passed. Affected files: not identified in compiler output. Change only the failing code or configuration; preserve unrelated behavior.\",\"modelUsed\":false},{\"cellId\":\"TFT_eSPI/Animated_Eyes_1/esp32/4.0.0\",\"text\":\"Root cause: /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?. Affected files: /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c, /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c. Change only the failing code or configuration; preserve unrelated behavior.\",\"modelUsed\":false}]"
+        },
+        "fix": {
+          "id": "tool_call_48e76c1b-e856-4682-a9a0-f7f9700b0d32",
+          "name": "night_fixer",
+          "ok": true,
+          "content": {
+            "fixes": [
+              {
+                "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                "signature8": "2034bb3b",
+                "status": "accepted",
+                "detail": "Previously committed fix passed all verifier checks again.",
+                "worktree": "/Volumes/MacStorage/Coding/brickguard/work/worktrees/tft-espi-2034bb3b",
+                "branch": "brickguard/fix-2034bb3b",
+                "sessionId": "sess_0f1f7bae8c4861d1",
+                "retries": [],
+                "usage": {
+                  "pricing_status": [
+                    {
+                      "provider": "openai_codex",
+                      "provider_profile": "chatgpt",
+                      "model": "gpt-6-luna",
+                      "pricing": {
+                        "origin": "models_dev_reference",
+                        "estimate_only": true,
+                        "accounting_unavailable": false
+                      },
+                      "reference_input_usd_micros_per_mtok": 100000,
+                      "reference_output_usd_micros_per_mtok": 500000,
+                      "usd_origin": "local_estimate",
+                      "billing": "subscription",
+                      "accounting_available": true,
+                      "pin_rate_config_path": [
+                        "base_model_facts",
+                        "openai_codex:gpt-6-luna"
+                      ]
+                    }
+                  ],
+                  "turn": {
+                    "input_tokens": 34917,
+                    "output_tokens": 272,
+                    "reasoning_output_tokens": 98,
+                    "cached_input_tokens": 33786,
+                    "cache_write_input_tokens": 0,
+                    "estimated_usd_micros": 584,
+                    "subscription_covered_usd_micros": 584,
+                    "usd_origin": "local_estimate",
+                    "pricing": [
+                      {
+                        "origin": "models_dev_reference",
+                        "estimate_only": true,
+                        "accounting_unavailable": false
+                      }
+                    ],
+                    "applied_pricing": [
+                      {
+                        "provider": "openai",
+                        "model": "gpt-6-luna",
+                        "metadata": {
+                          "reference_source": {
+                            "store": "disk_cache",
+                            "url": "https://models.dev/api.json",
+                            "captured_at": 1797884936
+                          },
+                          "provider_fetched_at": 1797884849,
+                          "rates": {
+                            "input": 100000,
+                            "output": 500000,
+                            "cache_read": 10000,
+                            "cache_write": 125000,
+                            "cache_write_1h": null,
+                            "context_overflow": [
+                              {
+                                "over_tokens": 272000,
+                                "input_usd_micros_per_mtok": 200000,
+                                "output_usd_micros_per_mtok": 750000,
+                                "cache_read_usd_micros_per_mtok": 20000,
+                                "cache_write_usd_micros_per_mtok": 250000,
+                                "cache_write_1h_usd_micros_per_mtok": null
+                              }
+                            ]
+                          },
+                          "field_sources": {
+                            "cache_read": "models_dev",
+                            "cache_write": "models_dev",
+                            "context_overflow": "models_dev",
+                            "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+                            "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+                            "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+                            "context_overflow.272000.input": "models_dev",
+                            "context_overflow.272000.output": "models_dev",
+                            "context_overflow.272000.threshold": "models_dev",
+                            "input": "models_dev",
+                            "output": "models_dev"
+                          },
+                          "source_models": {
+                            "provider": {
+                              "provider": "openai_codex",
+                              "model": "gpt-6-luna"
+                            },
+                            "models_dev": {
+                              "provider": "openai",
+                              "model": "gpt-6-luna"
+                            },
+                            "bundled": {
+                              "provider": "openai",
+                              "model": "gpt-6-luna"
+                            }
+                          },
+                          "legacy_replacement": false,
+                          "adjustments": [],
+                          "accounting_unavailable": false,
+                          "estimate_only": true
+                        }
+                      }
+                    ],
+                    "priced_provider_calls": 3,
+                    "provider_request_attempts": 3,
+                    "provider_tool_items_raw": 4,
+                    "provider_tool_calls_effective": 2,
+                    "provider_tool_aliases_reconciled": 2,
+                    "provider_requests": [
+                      {
+                        "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                        "sequence": 1,
+                        "logical_request_sequence": 1,
+                        "attempt": 1,
+                        "lane": "task",
+                        "requested_provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "requested_model": "gpt-6-luna",
+                        "wire_protocol": "open_ai_responses",
+                        "reasoning_effort": "medium",
+                        "requested_service_tier": "standard",
+                        "served_model": "gpt-6-luna",
+                        "dispatch_evidence": "transport_dispatch",
+                        "response_accepted": true,
+                        "settlement": "settled",
+                        "usage_authority": "provider_reported",
+                        "input_tokens": 11005,
+                        "cached_input_tokens": 11002,
+                        "cache_write_input_tokens": 0,
+                        "output_tokens": 48,
+                        "reasoning_output_tokens": 0,
+                        "estimated_input_tokens": 11380,
+                        "gate_input_tokens": 8076,
+                        "raw_context_window_tokens": 272000,
+                        "effective_input_window_tokens": 246400,
+                        "context_limit_source": "provider live",
+                        "context_limit_confidence": "exact",
+                        "requested_output_tokens": 0,
+                        "estimated_context_utilization_millionths": 41838,
+                        "actual_context_utilization_millionths": 40636,
+                        "estimated_usd_micros": 134,
+                        "usd_origin": "local_estimate",
+                        "pricing": [
+                          {
+                            "origin": "models_dev_reference",
+                            "estimate_only": true,
+                            "accounting_unavailable": false
+                          }
+                        ],
+                        "service_tier": "standard",
+                        "service_tier_source": "requested",
+                        "provider_tool_items_raw": 2,
+                        "provider_tool_calls_effective": 1,
+                        "provider_tool_aliases_reconciled": 1
+                      },
+                      {
+                        "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                        "sequence": 2,
+                        "logical_request_sequence": 2,
+                        "attempt": 1,
+                        "lane": "task",
+                        "requested_provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "requested_model": "gpt-6-luna",
+                        "wire_protocol": "open_ai_responses",
+                        "reasoning_effort": "medium",
+                        "requested_service_tier": "standard",
+                        "served_model": "gpt-6-luna",
+                        "dispatch_evidence": "transport_dispatch",
+                        "response_accepted": true,
+                        "settlement": "settled",
+                        "usage_authority": "provider_reported",
+                        "input_tokens": 11785,
+                        "cached_input_tokens": 11002,
+                        "cache_write_input_tokens": 0,
+                        "output_tokens": 89,
+                        "reasoning_output_tokens": 32,
+                        "estimated_input_tokens": 11823,
+                        "gate_input_tokens": 11802,
+                        "raw_context_window_tokens": 272000,
+                        "effective_input_window_tokens": 246400,
+                        "context_limit_source": "provider live",
+                        "context_limit_confidence": "exact",
+                        "requested_output_tokens": 0,
+                        "estimated_context_utilization_millionths": 43466,
+                        "actual_context_utilization_millionths": 43654,
+                        "estimated_usd_micros": 232,
+                        "usd_origin": "local_estimate",
+                        "pricing": [
+                          {
+                            "origin": "models_dev_reference",
+                            "estimate_only": true,
+                            "accounting_unavailable": false
+                          }
+                        ],
+                        "service_tier": "standard",
+                        "service_tier_source": "requested",
+                        "provider_tool_items_raw": 2,
+                        "provider_tool_calls_effective": 1,
+                        "provider_tool_aliases_reconciled": 1
+                      },
+                      {
+                        "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                        "sequence": 3,
+                        "logical_request_sequence": 3,
+                        "attempt": 1,
+                        "lane": "task",
+                        "requested_provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "requested_model": "gpt-6-luna",
+                        "wire_protocol": "open_ai_responses",
+                        "reasoning_effort": "medium",
+                        "requested_service_tier": "standard",
+                        "served_model": "gpt-6-luna",
+                        "dispatch_evidence": "transport_dispatch",
+                        "response_accepted": true,
+                        "settlement": "settled",
+                        "usage_authority": "provider_reported",
+                        "input_tokens": 12127,
+                        "cached_input_tokens": 11782,
+                        "cache_write_input_tokens": 0,
+                        "output_tokens": 135,
+                        "reasoning_output_tokens": 66,
+                        "estimated_input_tokens": 12926,
+                        "gate_input_tokens": 12939,
+                        "raw_context_window_tokens": 272000,
+                        "effective_input_window_tokens": 246400,
+                        "context_limit_source": "provider live",
+                        "context_limit_confidence": "exact",
+                        "requested_output_tokens": 0,
+                        "estimated_context_utilization_millionths": 47522,
+                        "actual_context_utilization_millionths": 45080,
+                        "estimated_usd_micros": 218,
+                        "usd_origin": "local_estimate",
+                        "pricing": [
+                          {
+                            "origin": "models_dev_reference",
+                            "estimate_only": true,
+                            "accounting_unavailable": false
+                          }
+                        ],
+                        "service_tier": "standard",
+                        "service_tier_source": "requested"
+                      }
+                    ]
+                  },
+                  "session": {
+                    "input_tokens": 38145,
+                    "output_tokens": 318,
+                    "reasoning_output_tokens": 137,
+                    "cached_input_tokens": 33786,
+                    "cache_write_input_tokens": 0,
+                    "estimated_usd_micros": 929,
+                    "subscription_covered_usd_micros": 929,
+                    "usd_origin": "local_estimate",
+                    "pricing": [
+                      {
+                        "origin": "models_dev_reference",
+                        "estimate_only": true,
+                        "accounting_unavailable": false
+                      }
+                    ],
+                    "applied_pricing": [
+                      {
+                        "provider": "openai",
+                        "model": "gpt-6-luna",
+                        "metadata": {
+                          "reference_source": {
+                            "store": "disk_cache",
+                            "url": "https://models.dev/api.json",
+                            "captured_at": 1797884936
+                          },
+                          "provider_fetched_at": 1797884849,
+                          "rates": {
+                            "input": 100000,
+                            "output": 500000,
+                            "cache_read": 10000,
+                            "cache_write": 125000,
+                            "cache_write_1h": null,
+                            "context_overflow": [
+                              {
+                                "over_tokens": 272000,
+                                "input_usd_micros_per_mtok": 200000,
+                                "output_usd_micros_per_mtok": 750000,
+                                "cache_read_usd_micros_per_mtok": 20000,
+                                "cache_write_usd_micros_per_mtok": 250000,
+                                "cache_write_1h_usd_micros_per_mtok": null
+                              }
+                            ]
+                          },
+                          "field_sources": {
+                            "cache_read": "models_dev",
+                            "cache_write": "models_dev",
+                            "context_overflow": "models_dev",
+                            "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+                            "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+                            "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+                            "context_overflow.272000.input": "models_dev",
+                            "context_overflow.272000.output": "models_dev",
+                            "context_overflow.272000.threshold": "models_dev",
+                            "input": "models_dev",
+                            "output": "models_dev"
+                          },
+                          "source_models": {
+                            "provider": {
+                              "provider": "openai_codex",
+                              "model": "gpt-6-luna"
+                            },
+                            "models_dev": {
+                              "provider": "openai",
+                              "model": "gpt-6-luna"
+                            },
+                            "bundled": {
+                              "provider": "openai",
+                              "model": "gpt-6-luna"
+                            }
+                          },
+                          "legacy_replacement": false,
+                          "adjustments": [],
+                          "accounting_unavailable": false,
+                          "estimate_only": true
+                        }
+                      }
+                    ],
+                    "priced_provider_calls": 4,
+                    "provider_request_attempts": 4,
+                    "provider_tool_items_raw": 4,
+                    "provider_tool_calls_effective": 2,
+                    "provider_tool_aliases_reconciled": 2,
+                    "provider_requests": [
+                      {
+                        "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                        "sequence": 1,
+                        "logical_request_sequence": 1,
+                        "attempt": 1,
+                        "lane": "task",
+                        "requested_provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "requested_model": "gpt-6-luna",
+                        "wire_protocol": "open_ai_responses",
+                        "reasoning_effort": "medium",
+                        "requested_service_tier": "standard",
+                        "served_model": "gpt-6-luna",
+                        "dispatch_evidence": "transport_dispatch",
+                        "response_accepted": true,
+                        "settlement": "settled",
+                        "usage_authority": "provider_reported",
+                        "input_tokens": 11005,
+                        "cached_input_tokens": 11002,
+                        "cache_write_input_tokens": 0,
+                        "output_tokens": 48,
+                        "reasoning_output_tokens": 0,
+                        "estimated_input_tokens": 11380,
+                        "gate_input_tokens": 8076,
+                        "raw_context_window_tokens": 272000,
+                        "effective_input_window_tokens": 246400,
+                        "context_limit_source": "provider live",
+                        "context_limit_confidence": "exact",
+                        "requested_output_tokens": 0,
+                        "estimated_context_utilization_millionths": 41838,
+                        "actual_context_utilization_millionths": 40636,
+                        "estimated_usd_micros": 134,
+                        "usd_origin": "local_estimate",
+                        "pricing": [
+                          {
+                            "origin": "models_dev_reference",
+                            "estimate_only": true,
+                            "accounting_unavailable": false
+                          }
+                        ],
+                        "service_tier": "standard",
+                        "service_tier_source": "requested",
+                        "provider_tool_items_raw": 2,
+                        "provider_tool_calls_effective": 1,
+                        "provider_tool_aliases_reconciled": 1
+                      },
+                      {
+                        "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                        "sequence": 2,
+                        "logical_request_sequence": 2,
+                        "attempt": 1,
+                        "lane": "task",
+                        "requested_provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "requested_model": "gpt-6-luna",
+                        "wire_protocol": "open_ai_responses",
+                        "reasoning_effort": "medium",
+                        "requested_service_tier": "standard",
+                        "served_model": "gpt-6-luna",
+                        "dispatch_evidence": "transport_dispatch",
+                        "response_accepted": true,
+                        "settlement": "settled",
+                        "usage_authority": "provider_reported",
+                        "input_tokens": 11785,
+                        "cached_input_tokens": 11002,
+                        "cache_write_input_tokens": 0,
+                        "output_tokens": 89,
+                        "reasoning_output_tokens": 32,
+                        "estimated_input_tokens": 11823,
+                        "gate_input_tokens": 11802,
+                        "raw_context_window_tokens": 272000,
+                        "effective_input_window_tokens": 246400,
+                        "context_limit_source": "provider live",
+                        "context_limit_confidence": "exact",
+                        "requested_output_tokens": 0,
+                        "estimated_context_utilization_millionths": 43466,
+                        "actual_context_utilization_millionths": 43654,
+                        "estimated_usd_micros": 232,
+                        "usd_origin": "local_estimate",
+                        "pricing": [
+                          {
+                            "origin": "models_dev_reference",
+                            "estimate_only": true,
+                            "accounting_unavailable": false
+                          }
+                        ],
+                        "service_tier": "standard",
+                        "service_tier_source": "requested",
+                        "provider_tool_items_raw": 2,
+                        "provider_tool_calls_effective": 1,
+                        "provider_tool_aliases_reconciled": 1
+                      },
+                      {
+                        "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                        "sequence": 3,
+                        "logical_request_sequence": 3,
+                        "attempt": 1,
+                        "lane": "task",
+                        "requested_provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "requested_model": "gpt-6-luna",
+                        "wire_protocol": "open_ai_responses",
+                        "reasoning_effort": "medium",
+                        "requested_service_tier": "standard",
+                        "served_model": "gpt-6-luna",
+                        "dispatch_evidence": "transport_dispatch",
+                        "response_accepted": true,
+                        "settlement": "settled",
+                        "usage_authority": "provider_reported",
+                        "input_tokens": 12127,
+                        "cached_input_tokens": 11782,
+                        "cache_write_input_tokens": 0,
+                        "output_tokens": 135,
+                        "reasoning_output_tokens": 66,
+                        "estimated_input_tokens": 12926,
+                        "gate_input_tokens": 12939,
+                        "raw_context_window_tokens": 272000,
+                        "effective_input_window_tokens": 246400,
+                        "context_limit_source": "provider live",
+                        "context_limit_confidence": "exact",
+                        "requested_output_tokens": 0,
+                        "estimated_context_utilization_millionths": 47522,
+                        "actual_context_utilization_millionths": 45080,
+                        "estimated_usd_micros": 218,
+                        "usd_origin": "local_estimate",
+                        "pricing": [
+                          {
+                            "origin": "models_dev_reference",
+                            "estimate_only": true,
+                            "accounting_unavailable": false
+                          }
+                        ],
+                        "service_tier": "standard",
+                        "service_tier_source": "requested"
+                      },
+                      {
+                        "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                        "sequence": 4,
+                        "logical_request_sequence": 4,
+                        "attempt": 1,
+                        "lane": "memory_extraction",
+                        "requested_provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "requested_model": "gpt-6-luna",
+                        "wire_protocol": "open_ai_responses",
+                        "requested_service_tier": "standard",
+                        "served_model": "gpt-6-luna",
+                        "dispatch_evidence": "transport_dispatch",
+                        "response_accepted": true,
+                        "settlement": "settled",
+                        "usage_authority": "provider_reported",
+                        "input_tokens": 3228,
+                        "cached_input_tokens": 0,
+                        "cache_write_input_tokens": 0,
+                        "output_tokens": 46,
+                        "reasoning_output_tokens": 39,
+                        "estimated_input_tokens": 3238,
+                        "raw_context_window_tokens": 272000,
+                        "effective_input_window_tokens": 246400,
+                        "context_limit_source": "user override",
+                        "context_limit_confidence": "exact",
+                        "requested_output_tokens": 2048,
+                        "estimated_context_utilization_millionths": 19433,
+                        "actual_context_utilization_millionths": 12036,
+                        "estimated_usd_micros": 345,
+                        "usd_origin": "local_estimate",
+                        "pricing": [
+                          {
+                            "origin": "models_dev_reference",
+                            "estimate_only": true,
+                            "accounting_unavailable": false
+                          }
+                        ],
+                        "service_tier": "standard",
+                        "service_tier_source": "requested"
+                      }
+                    ]
+                  }
+                },
+                "estimatedCostUsd": 0.000929,
+                "checks": [
+                  {
+                    "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                    "status": "pass",
+                    "evidence": "clean build passed; exit 0; "
+                  },
+                  {
+                    "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                    "status": "pass",
+                    "evidence": "baseline build passed; exit 0"
+                  },
+                  {
+                    "name": "ota_image_safety",
+                    "status": "pass",
+                    "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+                  },
+                  {
+                    "name": "small_source_diff",
+                    "status": "pass",
+                    "evidence": "6 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)"
+                  },
+                  {
+                    "name": "allowed_files_only",
+                    "status": "pass",
+                    "evidence": "Processors/TFT_eSPI_ESP32.c"
+                  },
+                  {
+                    "name": "secrets_scan",
+                    "status": "pass",
+                    "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+                  },
+                  {
+                    "name": "sonarqube_gate",
+                    "status": "skipped",
+                    "evidence": "not configured, skipped"
+                  }
+                ],
+                "rejectionReasons": [],
+                "proofPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/proof.json",
+                "patchPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/fix.patch",
+                "sizeGrowth": {
+                  "bytes": 12284,
+                  "percent": 2.535146156830696
+                },
+                "verifiedResults": [
+                  {
+                    "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                    "ok": true,
+                    "exitCode": 0,
+                    "durationMs": 21208,
+                    "errors": [],
+                    "sketchBytes": 496832,
+                    "maxBytes": 1310720,
+                    "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+                    "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0/Animated_Eyes_1.ino.bin"
+                  }
+                ]
+              }
+            ],
+            "handoff": "fixer -> verifier"
+          },
+          "metadata": {
+            "durationMs": 43514,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "verify": {
+          "id": "tool_call_107e595f-52e5-4216-82a8-07ab28bc7bde",
+          "name": "night_verifier",
+          "ok": true,
+          "content": {
+            "verifications": [
+              {
+                "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                "status": "verified",
+                "checks": [
+                  {
+                    "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                    "status": "pass",
+                    "evidence": "clean build passed; exit 0; "
+                  },
+                  {
+                    "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                    "status": "pass",
+                    "evidence": "baseline build passed; exit 0"
+                  },
+                  {
+                    "name": "ota_image_safety",
+                    "status": "pass",
+                    "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+                  },
+                  {
+                    "name": "small_source_diff",
+                    "status": "pass",
+                    "evidence": "6 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)"
+                  },
+                  {
+                    "name": "allowed_files_only",
+                    "status": "pass",
+                    "evidence": "Processors/TFT_eSPI_ESP32.c"
+                  },
+                  {
+                    "name": "secrets_scan",
+                    "status": "pass",
+                    "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+                  },
+                  {
+                    "name": "sonarqube_gate",
+                    "status": "skipped",
+                    "evidence": "not configured, skipped"
+                  }
+                ],
+                "rejectionReasons": [],
+                "proofPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/proof.json"
+              }
+            ],
+            "handoff": "verifier -> reporter"
+          },
+          "metadata": {
+            "durationMs": 0,
+            "annotations": {
+              "idempotent": true,
+              "readOnly": true
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_111804ef-818b-4615-82d2-019d0cb138af",
+          "name": "night_reporter",
+          "ok": true,
+          "content": {
+            "reportPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/round-1/MORNING_REPORT.md",
+            "results": 2,
+            "handoff": "reporter -> final"
+          },
+          "metadata": {
+            "durationMs": 464,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "id": "tool_call_111804ef-818b-4615-82d2-019d0cb138af",
+          "name": "night_reporter",
+          "ok": true,
+          "content": {
+            "reportPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/round-1/MORNING_REPORT.md",
+            "results": 2,
+            "handoff": "reporter -> final"
+          },
+          "metadata": {
+            "durationMs": 464,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T07:04:26.759Z",
+          "endedAt": "2026-12-22T07:04:26.769Z",
+          "input": {
+            "plan": [
+              {
+                "id": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "target": "TFT_eSPI",
+                "example": "examples/Generic/Animated_Eyes_1",
+                "board": "esp32",
+                "core": "3.3.13",
+                "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                "libraries": [
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                ],
+                "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+              },
+              {
+                "id": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                "target": "TFT_eSPI",
+                "example": "examples/Generic/Animated_Eyes_1",
+                "board": "esp32",
+                "core": "4.0.0",
+                "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                "libraries": [
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                ],
+                "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+              }
+            ]
+          },
+          "output": {
+            "plan": [
+              {
+                "id": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "target": "TFT_eSPI",
+                "example": "examples/Generic/Animated_Eyes_1",
+                "board": "esp32",
+                "core": "3.3.13",
+                "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                "libraries": [
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                ],
+                "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+              },
+              {
+                "id": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                "target": "TFT_eSPI",
+                "example": "examples/Generic/Animated_Eyes_1",
+                "board": "esp32",
+                "core": "4.0.0",
+                "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                "libraries": [
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                ],
+                "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+              }
+            ]
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T07:04:26.786Z",
+          "endedAt": "2026-12-22T07:04:27.879Z",
+          "input": {
+            "plan": [
+              {
+                "id": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                "target": "TFT_eSPI",
+                "example": "examples/Generic/Animated_Eyes_1",
+                "board": "esp32",
+                "core": "3.3.13",
+                "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                "libraries": [
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                ],
+                "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+              },
+              {
+                "id": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                "target": "TFT_eSPI",
+                "example": "examples/Generic/Animated_Eyes_1",
+                "board": "esp32",
+                "core": "4.0.0",
+                "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                "libraries": [
+                  "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                ],
+                "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+              }
+            ]
+          },
+          "output": {
+            "id": "tool_call_1f28ef28-a463-4917-80db-2467b7502549",
+            "name": "night_scout_plan",
+            "ok": true,
+            "content": {
+              "cells": [
+                {
+                  "id": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "target": "TFT_eSPI",
+                  "example": "examples/Generic/Animated_Eyes_1",
+                  "board": "esp32",
+                  "core": "3.3.13",
+                  "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                  "libraries": [
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                  ],
+                  "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+                },
+                {
+                  "id": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                  "target": "TFT_eSPI",
+                  "example": "examples/Generic/Animated_Eyes_1",
+                  "board": "esp32",
+                  "core": "4.0.0",
+                  "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                  "libraries": [
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                  ],
+                  "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+                }
+              ],
+              "handoff": "scout -> builder"
+            },
+            "metadata": {
+              "durationMs": 1076,
+              "annotations": {
+                "idempotent": true,
+                "readOnly": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T07:04:27.902Z",
+          "endedAt": "2026-12-22T07:04:49.966Z",
+          "input": {
+            "id": "tool_call_1f28ef28-a463-4917-80db-2467b7502549",
+            "name": "night_scout_plan",
+            "ok": true,
+            "content": {
+              "cells": [
+                {
+                  "id": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "target": "TFT_eSPI",
+                  "example": "examples/Generic/Animated_Eyes_1",
+                  "board": "esp32",
+                  "core": "3.3.13",
+                  "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                  "libraries": [
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                  ],
+                  "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+                },
+                {
+                  "id": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                  "target": "TFT_eSPI",
+                  "example": "examples/Generic/Animated_Eyes_1",
+                  "board": "esp32",
+                  "core": "4.0.0",
+                  "sketch": "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/examples/Generic/Animated_Eyes_1",
+                  "libraries": [
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI"
+                  ],
+                  "commitSha": "16e37595040eac69cd628e4bffb56fc30cad6299"
+                }
+              ],
+              "handoff": "scout -> builder"
+            },
+            "metadata": {
+              "durationMs": 1076,
+              "annotations": {
+                "idempotent": true,
+                "readOnly": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_b0860b3d-c9f9-4638-923e-2c0e13368baf",
+            "name": "night_build_cell",
+            "ok": true,
+            "content": {
+              "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+              "ok": true,
+              "exitCode": 0,
+              "durationMs": 22051,
+              "errors": [],
+              "sketchBytes": 484548,
+              "maxBytes": 1310720,
+              "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13",
+              "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13/Animated_Eyes_1.ino.bin"
+            },
+            "metadata": {
+              "durationMs": 22051,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T07:04:51.346Z",
+          "endedAt": "2026-12-22T07:04:58.230Z",
+          "input": {
+            "id": "tool_call_b0860b3d-c9f9-4638-923e-2c0e13368baf",
+            "name": "night_build_cell",
+            "ok": true,
+            "content": {
+              "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+              "ok": true,
+              "exitCode": 0,
+              "durationMs": 22051,
+              "errors": [],
+              "sketchBytes": 484548,
+              "maxBytes": 1310720,
+              "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13",
+              "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13/Animated_Eyes_1.ino.bin"
+            },
+            "metadata": {
+              "durationMs": 22051,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_f75c5572-3266-48a5-acce-4da82b82cf1f",
+            "name": "night_build_cell",
+            "ok": true,
+            "content": {
+              "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+              "ok": false,
+              "exitCode": 1,
+              "durationMs": 6874,
+              "errors": [
+                "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                "Error during build: exit status 1",
+                "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                "Error during build: exit status 1"
+              ],
+              "sketchBytes": null,
+              "maxBytes": null,
+              "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+              "binPath": null
+            },
+            "metadata": {
+              "durationMs": 6875,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f75c5572-3266-48a5-acce-4da82b82cf1f",
+            "name": "night_build_cell",
+            "ok": true,
+            "content": {
+              "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+              "ok": false,
+              "exitCode": 1,
+              "durationMs": 6874,
+              "errors": [
+                "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                "Error during build: exit status 1",
+                "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                "Error during build: exit status 1"
+              ],
+              "sketchBytes": null,
+              "maxBytes": null,
+              "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+              "binPath": null
+            },
+            "metadata": {
+              "durationMs": 6875,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "ota_checks",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T07:04:58.258Z",
+          "endedAt": "2026-12-22T07:04:58.270Z",
+          "input": {
+            "id": "tool_call_f75c5572-3266-48a5-acce-4da82b82cf1f",
+            "name": "night_build_cell",
+            "ok": true,
+            "content": {
+              "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+              "ok": false,
+              "exitCode": 1,
+              "durationMs": 6874,
+              "errors": [
+                "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                "Error during build: exit status 1",
+                "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                "Error during build: exit status 1"
+              ],
+              "sketchBytes": null,
+              "maxBytes": null,
+              "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+              "binPath": null
+            },
+            "metadata": {
+              "durationMs": 6875,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_8b947a9c-27ba-4fd4-bc91-39745c1a442a",
+            "name": "night_ota_checks",
+            "ok": true,
+            "content": {
+              "results": [
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "ok": true,
+                  "exitCode": 0,
+                  "durationMs": 22051,
+                  "errors": [],
+                  "sketchBytes": 484548,
+                  "maxBytes": 1310720,
+                  "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13",
+                  "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13/Animated_Eyes_1.ino.bin"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                  "ok": false,
+                  "exitCode": 1,
+                  "durationMs": 6874,
+                  "errors": [
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                    "Error during build: exit status 1",
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                    "Error during build: exit status 1"
+                  ],
+                  "sketchBytes": null,
+                  "maxBytes": null,
+                  "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+                  "binPath": null
+                }
+              ],
+              "ota": [
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "app_image",
+                  "status": "pass",
+                  "detail": "Candidate app image"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "fits_ota_slot",
+                  "status": "pass",
+                  "detail": "484704 / 1310720 bytes"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "slot_headroom",
+                  "status": "pass",
+                  "detail": "37.0% used"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "chip_matches_board",
+                  "status": "pass",
+                  "detail": "ESP32 vs esp32"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "valid_image_header",
+                  "status": "pass",
+                  "detail": "Valid ESP image header"
+                }
+              ],
+              "groups": [
+                {
+                  "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "cells": [
+                    "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0"
+                  ]
+                }
+              ],
+              "handoff": "builder -> verifier and triager"
+            },
+            "metadata": {
+              "durationMs": 0,
+              "annotations": {
+                "idempotent": true,
+                "readOnly": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_8b947a9c-27ba-4fd4-bc91-39745c1a442a",
+            "name": "night_ota_checks",
+            "ok": true,
+            "content": {
+              "results": [
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "ok": true,
+                  "exitCode": 0,
+                  "durationMs": 22051,
+                  "errors": [],
+                  "sketchBytes": 484548,
+                  "maxBytes": 1310720,
+                  "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13",
+                  "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13/Animated_Eyes_1.ino.bin"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                  "ok": false,
+                  "exitCode": 1,
+                  "durationMs": 6874,
+                  "errors": [
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                    "Error during build: exit status 1",
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                    "Error during build: exit status 1"
+                  ],
+                  "sketchBytes": null,
+                  "maxBytes": null,
+                  "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+                  "binPath": null
+                }
+              ],
+              "ota": [
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "app_image",
+                  "status": "pass",
+                  "detail": "Candidate app image"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "fits_ota_slot",
+                  "status": "pass",
+                  "detail": "484704 / 1310720 bytes"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "slot_headroom",
+                  "status": "pass",
+                  "detail": "37.0% used"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "chip_matches_board",
+                  "status": "pass",
+                  "detail": "ESP32 vs esp32"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "valid_image_header",
+                  "status": "pass",
+                  "detail": "Valid ESP image header"
+                }
+              ],
+              "groups": [
+                {
+                  "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "cells": [
+                    "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0"
+                  ]
+                }
+              ],
+              "handoff": "builder -> verifier and triager"
+            },
+            "metadata": {
+              "durationMs": 0,
+              "annotations": {
+                "idempotent": true,
+                "readOnly": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "triage",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T07:04:58.288Z",
+          "endedAt": "2026-12-22T07:04:58.330Z",
+          "input": {
+            "id": "tool_call_8b947a9c-27ba-4fd4-bc91-39745c1a442a",
+            "name": "night_ota_checks",
+            "ok": true,
+            "content": {
+              "results": [
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "ok": true,
+                  "exitCode": 0,
+                  "durationMs": 22051,
+                  "errors": [],
+                  "sketchBytes": 484548,
+                  "maxBytes": 1310720,
+                  "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13",
+                  "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13/Animated_Eyes_1.ino.bin"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                  "ok": false,
+                  "exitCode": 1,
+                  "durationMs": 6874,
+                  "errors": [
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                    "Error during build: exit status 1",
+                    "/Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                    "Error during build: exit status 1"
+                  ],
+                  "sketchBytes": null,
+                  "maxBytes": null,
+                  "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+                  "binPath": null
+                }
+              ],
+              "ota": [
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "app_image",
+                  "status": "pass",
+                  "detail": "Candidate app image"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "fits_ota_slot",
+                  "status": "pass",
+                  "detail": "484704 / 1310720 bytes"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "slot_headroom",
+                  "status": "pass",
+                  "detail": "37.0% used"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "chip_matches_board",
+                  "status": "pass",
+                  "detail": "ESP32 vs esp32"
+                },
+                {
+                  "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                  "name": "valid_image_header",
+                  "status": "pass",
+                  "detail": "Valid ESP image header"
+                }
+              ],
+              "groups": [
+                {
+                  "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "cells": [
+                    "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0"
+                  ]
+                }
+              ],
+              "handoff": "builder -> verifier and triager"
+            },
+            "metadata": {
+              "durationMs": 0,
+              "annotations": {
+                "idempotent": true,
+                "readOnly": true
+              }
+            }
+          },
+          "output": {
+            "content": "[{\"cellId\":\"TFT_eSPI/Animated_Eyes_1/esp32/3.3.13\",\"text\":\"Root cause: Build passed. Affected files: not identified in compiler output. Change only the failing code or configuration; preserve unrelated behavior.\",\"modelUsed\":false},{\"cellId\":\"TFT_eSPI/Animated_Eyes_1/esp32/4.0.0\",\"text\":\"Root cause: /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?. Affected files: /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c, /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c. Change only the failing code or configuration; preserve unrelated behavior.\",\"modelUsed\":false}]"
+          },
+          "errorHandled": {
+            "error": {
+              "nodeId": "triage",
+              "kind": "agent",
+              "attempts": 1,
+              "name": "OmegaSpendBudgetExceededError"
+            },
+            "by": "onError",
+            "update": {
+              "content": "[{\"cellId\":\"TFT_eSPI/Animated_Eyes_1/esp32/3.3.13\",\"text\":\"Root cause: Build passed. Affected files: not identified in compiler output. Change only the failing code or configuration; preserve unrelated behavior.\",\"modelUsed\":false},{\"cellId\":\"TFT_eSPI/Animated_Eyes_1/esp32/4.0.0\",\"text\":\"Root cause: /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?. Affected files: /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c, /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c. Change only the failing code or configuration; preserve unrelated behavior.\",\"modelUsed\":false}]"
+            }
+          }
+        },
+        {
+          "nodeId": "fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-22T07:04:58.355Z",
+          "endedAt": "2026-12-22T07:05:41.880Z",
+          "input": {
+            "content": "[{\"cellId\":\"TFT_eSPI/Animated_Eyes_1/esp32/3.3.13\",\"text\":\"Root cause: Build passed. Affected files: not identified in compiler output. Change only the failing code or configuration; preserve unrelated behavior.\",\"modelUsed\":false},{\"cellId\":\"TFT_eSPI/Animated_Eyes_1/esp32/4.0.0\",\"text\":\"Root cause: /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:40:36: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?. Affected files: /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c, /Volumes/MacStorage/Coding/brickguard/work/TFT_eSPI/Processors/TFT_eSPI_ESP32.c. Change only the failing code or configuration; preserve unrelated behavior.\",\"modelUsed\":false}]"
+          },
+          "output": {
+            "id": "tool_call_48e76c1b-e856-4682-a9a0-f7f9700b0d32",
+            "name": "night_fixer",
+            "ok": true,
+            "content": {
+              "fixes": [
+                {
+                  "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "signature8": "2034bb3b",
+                  "status": "accepted",
+                  "detail": "Previously committed fix passed all verifier checks again.",
+                  "worktree": "/Volumes/MacStorage/Coding/brickguard/work/worktrees/tft-espi-2034bb3b",
+                  "branch": "brickguard/fix-2034bb3b",
+                  "sessionId": "sess_0f1f7bae8c4861d1",
+                  "retries": [],
+                  "usage": {
+                    "pricing_status": [
+                      {
+                        "provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "model": "gpt-6-luna",
+                        "pricing": {
+                          "origin": "models_dev_reference",
+                          "estimate_only": true,
+                          "accounting_unavailable": false
+                        },
+                        "reference_input_usd_micros_per_mtok": 100000,
+                        "reference_output_usd_micros_per_mtok": 500000,
+                        "usd_origin": "local_estimate",
+                        "billing": "subscription",
+                        "accounting_available": true,
+                        "pin_rate_config_path": [
+                          "base_model_facts",
+                          "openai_codex:gpt-6-luna"
+                        ]
+                      }
+                    ],
+                    "turn": {
+                      "input_tokens": 34917,
+                      "output_tokens": 272,
+                      "reasoning_output_tokens": 98,
+                      "cached_input_tokens": 33786,
+                      "cache_write_input_tokens": 0,
+                      "estimated_usd_micros": 584,
+                      "subscription_covered_usd_micros": 584,
+                      "usd_origin": "local_estimate",
+                      "pricing": [
+                        {
+                          "origin": "models_dev_reference",
+                          "estimate_only": true,
+                          "accounting_unavailable": false
+                        }
+                      ],
+                      "applied_pricing": [
+                        {
+                          "provider": "openai",
+                          "model": "gpt-6-luna",
+                          "metadata": {
+                            "reference_source": {
+                              "store": "disk_cache",
+                              "url": "https://models.dev/api.json",
+                              "captured_at": 1797884936
+                            },
+                            "provider_fetched_at": 1797884849,
+                            "rates": {
+                              "input": 100000,
+                              "output": 500000,
+                              "cache_read": 10000,
+                              "cache_write": 125000,
+                              "cache_write_1h": null,
+                              "context_overflow": [
+                                {
+                                  "over_tokens": 272000,
+                                  "input_usd_micros_per_mtok": 200000,
+                                  "output_usd_micros_per_mtok": 750000,
+                                  "cache_read_usd_micros_per_mtok": 20000,
+                                  "cache_write_usd_micros_per_mtok": 250000,
+                                  "cache_write_1h_usd_micros_per_mtok": null
+                                }
+                              ]
+                            },
+                            "field_sources": {
+                              "cache_read": "models_dev",
+                              "cache_write": "models_dev",
+                              "context_overflow": "models_dev",
+                              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+                              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.input": "models_dev",
+                              "context_overflow.272000.output": "models_dev",
+                              "context_overflow.272000.threshold": "models_dev",
+                              "input": "models_dev",
+                              "output": "models_dev"
+                            },
+                            "source_models": {
+                              "provider": {
+                                "provider": "openai_codex",
+                                "model": "gpt-6-luna"
+                              },
+                              "models_dev": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              },
+                              "bundled": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              }
+                            },
+                            "legacy_replacement": false,
+                            "adjustments": [],
+                            "accounting_unavailable": false,
+                            "estimate_only": true
+                          }
+                        }
+                      ],
+                      "priced_provider_calls": 3,
+                      "provider_request_attempts": 3,
+                      "provider_tool_items_raw": 4,
+                      "provider_tool_calls_effective": 2,
+                      "provider_tool_aliases_reconciled": 2,
+                      "provider_requests": [
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 1,
+                          "logical_request_sequence": 1,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11005,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 48,
+                          "reasoning_output_tokens": 0,
+                          "estimated_input_tokens": 11380,
+                          "gate_input_tokens": 8076,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 41838,
+                          "actual_context_utilization_millionths": 40636,
+                          "estimated_usd_micros": 134,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 2,
+                          "logical_request_sequence": 2,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11785,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 89,
+                          "reasoning_output_tokens": 32,
+                          "estimated_input_tokens": 11823,
+                          "gate_input_tokens": 11802,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 43466,
+                          "actual_context_utilization_millionths": 43654,
+                          "estimated_usd_micros": 232,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 3,
+                          "logical_request_sequence": 3,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 12127,
+                          "cached_input_tokens": 11782,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 135,
+                          "reasoning_output_tokens": 66,
+                          "estimated_input_tokens": 12926,
+                          "gate_input_tokens": 12939,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 47522,
+                          "actual_context_utilization_millionths": 45080,
+                          "estimated_usd_micros": 218,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested"
+                        }
+                      ]
+                    },
+                    "session": {
+                      "input_tokens": 38145,
+                      "output_tokens": 318,
+                      "reasoning_output_tokens": 137,
+                      "cached_input_tokens": 33786,
+                      "cache_write_input_tokens": 0,
+                      "estimated_usd_micros": 929,
+                      "subscription_covered_usd_micros": 929,
+                      "usd_origin": "local_estimate",
+                      "pricing": [
+                        {
+                          "origin": "models_dev_reference",
+                          "estimate_only": true,
+                          "accounting_unavailable": false
+                        }
+                      ],
+                      "applied_pricing": [
+                        {
+                          "provider": "openai",
+                          "model": "gpt-6-luna",
+                          "metadata": {
+                            "reference_source": {
+                              "store": "disk_cache",
+                              "url": "https://models.dev/api.json",
+                              "captured_at": 1797884936
+                            },
+                            "provider_fetched_at": 1797884849,
+                            "rates": {
+                              "input": 100000,
+                              "output": 500000,
+                              "cache_read": 10000,
+                              "cache_write": 125000,
+                              "cache_write_1h": null,
+                              "context_overflow": [
+                                {
+                                  "over_tokens": 272000,
+                                  "input_usd_micros_per_mtok": 200000,
+                                  "output_usd_micros_per_mtok": 750000,
+                                  "cache_read_usd_micros_per_mtok": 20000,
+                                  "cache_write_usd_micros_per_mtok": 250000,
+                                  "cache_write_1h_usd_micros_per_mtok": null
+                                }
+                              ]
+                            },
+                            "field_sources": {
+                              "cache_read": "models_dev",
+                              "cache_write": "models_dev",
+                              "context_overflow": "models_dev",
+                              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+                              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.input": "models_dev",
+                              "context_overflow.272000.output": "models_dev",
+                              "context_overflow.272000.threshold": "models_dev",
+                              "input": "models_dev",
+                              "output": "models_dev"
+                            },
+                            "source_models": {
+                              "provider": {
+                                "provider": "openai_codex",
+                                "model": "gpt-6-luna"
+                              },
+                              "models_dev": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              },
+                              "bundled": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              }
+                            },
+                            "legacy_replacement": false,
+                            "adjustments": [],
+                            "accounting_unavailable": false,
+                            "estimate_only": true
+                          }
+                        }
+                      ],
+                      "priced_provider_calls": 4,
+                      "provider_request_attempts": 4,
+                      "provider_tool_items_raw": 4,
+                      "provider_tool_calls_effective": 2,
+                      "provider_tool_aliases_reconciled": 2,
+                      "provider_requests": [
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 1,
+                          "logical_request_sequence": 1,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11005,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 48,
+                          "reasoning_output_tokens": 0,
+                          "estimated_input_tokens": 11380,
+                          "gate_input_tokens": 8076,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 41838,
+                          "actual_context_utilization_millionths": 40636,
+                          "estimated_usd_micros": 134,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 2,
+                          "logical_request_sequence": 2,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11785,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 89,
+                          "reasoning_output_tokens": 32,
+                          "estimated_input_tokens": 11823,
+                          "gate_input_tokens": 11802,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 43466,
+                          "actual_context_utilization_millionths": 43654,
+                          "estimated_usd_micros": 232,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 3,
+                          "logical_request_sequence": 3,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 12127,
+                          "cached_input_tokens": 11782,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 135,
+                          "reasoning_output_tokens": 66,
+                          "estimated_input_tokens": 12926,
+                          "gate_input_tokens": 12939,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 47522,
+                          "actual_context_utilization_millionths": 45080,
+                          "estimated_usd_micros": 218,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested"
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 4,
+                          "logical_request_sequence": 4,
+                          "attempt": 1,
+                          "lane": "memory_extraction",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 3228,
+                          "cached_input_tokens": 0,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 46,
+                          "reasoning_output_tokens": 39,
+                          "estimated_input_tokens": 3238,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "user override",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 2048,
+                          "estimated_context_utilization_millionths": 19433,
+                          "actual_context_utilization_millionths": 12036,
+                          "estimated_usd_micros": 345,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested"
+                        }
+                      ]
+                    }
+                  },
+                  "estimatedCostUsd": 0.000929,
+                  "checks": [
+                    {
+                      "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                      "status": "pass",
+                      "evidence": "clean build passed; exit 0; "
+                    },
+                    {
+                      "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                      "status": "pass",
+                      "evidence": "baseline build passed; exit 0"
+                    },
+                    {
+                      "name": "ota_image_safety",
+                      "status": "pass",
+                      "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+                    },
+                    {
+                      "name": "small_source_diff",
+                      "status": "pass",
+                      "evidence": "6 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)"
+                    },
+                    {
+                      "name": "allowed_files_only",
+                      "status": "pass",
+                      "evidence": "Processors/TFT_eSPI_ESP32.c"
+                    },
+                    {
+                      "name": "secrets_scan",
+                      "status": "pass",
+                      "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+                    },
+                    {
+                      "name": "sonarqube_gate",
+                      "status": "skipped",
+                      "evidence": "not configured, skipped"
+                    }
+                  ],
+                  "rejectionReasons": [],
+                  "proofPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/proof.json",
+                  "patchPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/fix.patch",
+                  "sizeGrowth": {
+                    "bytes": 12284,
+                    "percent": 2.535146156830696
+                  },
+                  "verifiedResults": [
+                    {
+                      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                      "ok": true,
+                      "exitCode": 0,
+                      "durationMs": 21208,
+                      "errors": [],
+                      "sketchBytes": 496832,
+                      "maxBytes": 1310720,
+                      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+                      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0/Animated_Eyes_1.ino.bin"
+                    }
+                  ]
+                }
+              ],
+              "handoff": "fixer -> verifier"
+            },
+            "metadata": {
+              "durationMs": 43514,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_48e76c1b-e856-4682-a9a0-f7f9700b0d32",
+            "name": "night_fixer",
+            "ok": true,
+            "content": {
+              "fixes": [
+                {
+                  "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "signature8": "2034bb3b",
+                  "status": "accepted",
+                  "detail": "Previously committed fix passed all verifier checks again.",
+                  "worktree": "/Volumes/MacStorage/Coding/brickguard/work/worktrees/tft-espi-2034bb3b",
+                  "branch": "brickguard/fix-2034bb3b",
+                  "sessionId": "sess_0f1f7bae8c4861d1",
+                  "retries": [],
+                  "usage": {
+                    "pricing_status": [
+                      {
+                        "provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "model": "gpt-6-luna",
+                        "pricing": {
+                          "origin": "models_dev_reference",
+                          "estimate_only": true,
+                          "accounting_unavailable": false
+                        },
+                        "reference_input_usd_micros_per_mtok": 100000,
+                        "reference_output_usd_micros_per_mtok": 500000,
+                        "usd_origin": "local_estimate",
+                        "billing": "subscription",
+                        "accounting_available": true,
+                        "pin_rate_config_path": [
+                          "base_model_facts",
+                          "openai_codex:gpt-6-luna"
+                        ]
+                      }
+                    ],
+                    "turn": {
+                      "input_tokens": 34917,
+                      "output_tokens": 272,
+                      "reasoning_output_tokens": 98,
+                      "cached_input_tokens": 33786,
+                      "cache_write_input_tokens": 0,
+                      "estimated_usd_micros": 584,
+                      "subscription_covered_usd_micros": 584,
+                      "usd_origin": "local_estimate",
+                      "pricing": [
+                        {
+                          "origin": "models_dev_reference",
+                          "estimate_only": true,
+                          "accounting_unavailable": false
+                        }
+                      ],
+                      "applied_pricing": [
+                        {
+                          "provider": "openai",
+                          "model": "gpt-6-luna",
+                          "metadata": {
+                            "reference_source": {
+                              "store": "disk_cache",
+                              "url": "https://models.dev/api.json",
+                              "captured_at": 1797884936
+                            },
+                            "provider_fetched_at": 1797884849,
+                            "rates": {
+                              "input": 100000,
+                              "output": 500000,
+                              "cache_read": 10000,
+                              "cache_write": 125000,
+                              "cache_write_1h": null,
+                              "context_overflow": [
+                                {
+                                  "over_tokens": 272000,
+                                  "input_usd_micros_per_mtok": 200000,
+                                  "output_usd_micros_per_mtok": 750000,
+                                  "cache_read_usd_micros_per_mtok": 20000,
+                                  "cache_write_usd_micros_per_mtok": 250000,
+                                  "cache_write_1h_usd_micros_per_mtok": null
+                                }
+                              ]
+                            },
+                            "field_sources": {
+                              "cache_read": "models_dev",
+                              "cache_write": "models_dev",
+                              "context_overflow": "models_dev",
+                              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+                              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.input": "models_dev",
+                              "context_overflow.272000.output": "models_dev",
+                              "context_overflow.272000.threshold": "models_dev",
+                              "input": "models_dev",
+                              "output": "models_dev"
+                            },
+                            "source_models": {
+                              "provider": {
+                                "provider": "openai_codex",
+                                "model": "gpt-6-luna"
+                              },
+                              "models_dev": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              },
+                              "bundled": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              }
+                            },
+                            "legacy_replacement": false,
+                            "adjustments": [],
+                            "accounting_unavailable": false,
+                            "estimate_only": true
+                          }
+                        }
+                      ],
+                      "priced_provider_calls": 3,
+                      "provider_request_attempts": 3,
+                      "provider_tool_items_raw": 4,
+                      "provider_tool_calls_effective": 2,
+                      "provider_tool_aliases_reconciled": 2,
+                      "provider_requests": [
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 1,
+                          "logical_request_sequence": 1,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11005,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 48,
+                          "reasoning_output_tokens": 0,
+                          "estimated_input_tokens": 11380,
+                          "gate_input_tokens": 8076,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 41838,
+                          "actual_context_utilization_millionths": 40636,
+                          "estimated_usd_micros": 134,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 2,
+                          "logical_request_sequence": 2,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11785,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 89,
+                          "reasoning_output_tokens": 32,
+                          "estimated_input_tokens": 11823,
+                          "gate_input_tokens": 11802,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 43466,
+                          "actual_context_utilization_millionths": 43654,
+                          "estimated_usd_micros": 232,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 3,
+                          "logical_request_sequence": 3,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 12127,
+                          "cached_input_tokens": 11782,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 135,
+                          "reasoning_output_tokens": 66,
+                          "estimated_input_tokens": 12926,
+                          "gate_input_tokens": 12939,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 47522,
+                          "actual_context_utilization_millionths": 45080,
+                          "estimated_usd_micros": 218,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested"
+                        }
+                      ]
+                    },
+                    "session": {
+                      "input_tokens": 38145,
+                      "output_tokens": 318,
+                      "reasoning_output_tokens": 137,
+                      "cached_input_tokens": 33786,
+                      "cache_write_input_tokens": 0,
+                      "estimated_usd_micros": 929,
+                      "subscription_covered_usd_micros": 929,
+                      "usd_origin": "local_estimate",
+                      "pricing": [
+                        {
+                          "origin": "models_dev_reference",
+                          "estimate_only": true,
+                          "accounting_unavailable": false
+                        }
+                      ],
+                      "applied_pricing": [
+                        {
+                          "provider": "openai",
+                          "model": "gpt-6-luna",
+                          "metadata": {
+                            "reference_source": {
+                              "store": "disk_cache",
+                              "url": "https://models.dev/api.json",
+                              "captured_at": 1797884936
+                            },
+                            "provider_fetched_at": 1797884849,
+                            "rates": {
+                              "input": 100000,
+                              "output": 500000,
+                              "cache_read": 10000,
+                              "cache_write": 125000,
+                              "cache_write_1h": null,
+                              "context_overflow": [
+                                {
+                                  "over_tokens": 272000,
+                                  "input_usd_micros_per_mtok": 200000,
+                                  "output_usd_micros_per_mtok": 750000,
+                                  "cache_read_usd_micros_per_mtok": 20000,
+                                  "cache_write_usd_micros_per_mtok": 250000,
+                                  "cache_write_1h_usd_micros_per_mtok": null
+                                }
+                              ]
+                            },
+                            "field_sources": {
+                              "cache_read": "models_dev",
+                              "cache_write": "models_dev",
+                              "context_overflow": "models_dev",
+                              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+                              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.input": "models_dev",
+                              "context_overflow.272000.output": "models_dev",
+                              "context_overflow.272000.threshold": "models_dev",
+                              "input": "models_dev",
+                              "output": "models_dev"
+                            },
+                            "source_models": {
+                              "provider": {
+                                "provider": "openai_codex",
+                                "model": "gpt-6-luna"
+                              },
+                              "models_dev": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              },
+                              "bundled": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              }
+                            },
+                            "legacy_replacement": false,
+                            "adjustments": [],
+                            "accounting_unavailable": false,
+                            "estimate_only": true
+                          }
+                        }
+                      ],
+                      "priced_provider_calls": 4,
+                      "provider_request_attempts": 4,
+                      "provider_tool_items_raw": 4,
+                      "provider_tool_calls_effective": 2,
+                      "provider_tool_aliases_reconciled": 2,
+                      "provider_requests": [
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 1,
+                          "logical_request_sequence": 1,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11005,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 48,
+                          "reasoning_output_tokens": 0,
+                          "estimated_input_tokens": 11380,
+                          "gate_input_tokens": 8076,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 41838,
+                          "actual_context_utilization_millionths": 40636,
+                          "estimated_usd_micros": 134,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 2,
+                          "logical_request_sequence": 2,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11785,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 89,
+                          "reasoning_output_tokens": 32,
+                          "estimated_input_tokens": 11823,
+                          "gate_input_tokens": 11802,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 43466,
+                          "actual_context_utilization_millionths": 43654,
+                          "estimated_usd_micros": 232,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 3,
+                          "logical_request_sequence": 3,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 12127,
+                          "cached_input_tokens": 11782,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 135,
+                          "reasoning_output_tokens": 66,
+                          "estimated_input_tokens": 12926,
+                          "gate_input_tokens": 12939,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 47522,
+                          "actual_context_utilization_millionths": 45080,
+                          "estimated_usd_micros": 218,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested"
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 4,
+                          "logical_request_sequence": 4,
+                          "attempt": 1,
+                          "lane": "memory_extraction",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 3228,
+                          "cached_input_tokens": 0,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 46,
+                          "reasoning_output_tokens": 39,
+                          "estimated_input_tokens": 3238,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "user override",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 2048,
+                          "estimated_context_utilization_millionths": 19433,
+                          "actual_context_utilization_millionths": 12036,
+                          "estimated_usd_micros": 345,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested"
+                        }
+                      ]
+                    }
+                  },
+                  "estimatedCostUsd": 0.000929,
+                  "checks": [
+                    {
+                      "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                      "status": "pass",
+                      "evidence": "clean build passed; exit 0; "
+                    },
+                    {
+                      "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                      "status": "pass",
+                      "evidence": "baseline build passed; exit 0"
+                    },
+                    {
+                      "name": "ota_image_safety",
+                      "status": "pass",
+                      "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+                    },
+                    {
+                      "name": "small_source_diff",
+                      "status": "pass",
+                      "evidence": "6 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)"
+                    },
+                    {
+                      "name": "allowed_files_only",
+                      "status": "pass",
+                      "evidence": "Processors/TFT_eSPI_ESP32.c"
+                    },
+                    {
+                      "name": "secrets_scan",
+                      "status": "pass",
+                      "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+                    },
+                    {
+                      "name": "sonarqube_gate",
+                      "status": "skipped",
+                      "evidence": "not configured, skipped"
+                    }
+                  ],
+                  "rejectionReasons": [],
+                  "proofPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/proof.json",
+                  "patchPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/fix.patch",
+                  "sizeGrowth": {
+                    "bytes": 12284,
+                    "percent": 2.535146156830696
+                  },
+                  "verifiedResults": [
+                    {
+                      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                      "ok": true,
+                      "exitCode": 0,
+                      "durationMs": 21208,
+                      "errors": [],
+                      "sketchBytes": 496832,
+                      "maxBytes": 1310720,
+                      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+                      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0/Animated_Eyes_1.ino.bin"
+                    }
+                  ]
+                }
+              ],
+              "handoff": "fixer -> verifier"
+            },
+            "metadata": {
+              "durationMs": 43514,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-22T07:05:41.902Z",
+          "endedAt": "2026-12-22T07:05:41.911Z",
+          "input": {
+            "id": "tool_call_48e76c1b-e856-4682-a9a0-f7f9700b0d32",
+            "name": "night_fixer",
+            "ok": true,
+            "content": {
+              "fixes": [
+                {
+                  "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "signature8": "2034bb3b",
+                  "status": "accepted",
+                  "detail": "Previously committed fix passed all verifier checks again.",
+                  "worktree": "/Volumes/MacStorage/Coding/brickguard/work/worktrees/tft-espi-2034bb3b",
+                  "branch": "brickguard/fix-2034bb3b",
+                  "sessionId": "sess_0f1f7bae8c4861d1",
+                  "retries": [],
+                  "usage": {
+                    "pricing_status": [
+                      {
+                        "provider": "openai_codex",
+                        "provider_profile": "chatgpt",
+                        "model": "gpt-6-luna",
+                        "pricing": {
+                          "origin": "models_dev_reference",
+                          "estimate_only": true,
+                          "accounting_unavailable": false
+                        },
+                        "reference_input_usd_micros_per_mtok": 100000,
+                        "reference_output_usd_micros_per_mtok": 500000,
+                        "usd_origin": "local_estimate",
+                        "billing": "subscription",
+                        "accounting_available": true,
+                        "pin_rate_config_path": [
+                          "base_model_facts",
+                          "openai_codex:gpt-6-luna"
+                        ]
+                      }
+                    ],
+                    "turn": {
+                      "input_tokens": 34917,
+                      "output_tokens": 272,
+                      "reasoning_output_tokens": 98,
+                      "cached_input_tokens": 33786,
+                      "cache_write_input_tokens": 0,
+                      "estimated_usd_micros": 584,
+                      "subscription_covered_usd_micros": 584,
+                      "usd_origin": "local_estimate",
+                      "pricing": [
+                        {
+                          "origin": "models_dev_reference",
+                          "estimate_only": true,
+                          "accounting_unavailable": false
+                        }
+                      ],
+                      "applied_pricing": [
+                        {
+                          "provider": "openai",
+                          "model": "gpt-6-luna",
+                          "metadata": {
+                            "reference_source": {
+                              "store": "disk_cache",
+                              "url": "https://models.dev/api.json",
+                              "captured_at": 1797884936
+                            },
+                            "provider_fetched_at": 1797884849,
+                            "rates": {
+                              "input": 100000,
+                              "output": 500000,
+                              "cache_read": 10000,
+                              "cache_write": 125000,
+                              "cache_write_1h": null,
+                              "context_overflow": [
+                                {
+                                  "over_tokens": 272000,
+                                  "input_usd_micros_per_mtok": 200000,
+                                  "output_usd_micros_per_mtok": 750000,
+                                  "cache_read_usd_micros_per_mtok": 20000,
+                                  "cache_write_usd_micros_per_mtok": 250000,
+                                  "cache_write_1h_usd_micros_per_mtok": null
+                                }
+                              ]
+                            },
+                            "field_sources": {
+                              "cache_read": "models_dev",
+                              "cache_write": "models_dev",
+                              "context_overflow": "models_dev",
+                              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+                              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.input": "models_dev",
+                              "context_overflow.272000.output": "models_dev",
+                              "context_overflow.272000.threshold": "models_dev",
+                              "input": "models_dev",
+                              "output": "models_dev"
+                            },
+                            "source_models": {
+                              "provider": {
+                                "provider": "openai_codex",
+                                "model": "gpt-6-luna"
+                              },
+                              "models_dev": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              },
+                              "bundled": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              }
+                            },
+                            "legacy_replacement": false,
+                            "adjustments": [],
+                            "accounting_unavailable": false,
+                            "estimate_only": true
+                          }
+                        }
+                      ],
+                      "priced_provider_calls": 3,
+                      "provider_request_attempts": 3,
+                      "provider_tool_items_raw": 4,
+                      "provider_tool_calls_effective": 2,
+                      "provider_tool_aliases_reconciled": 2,
+                      "provider_requests": [
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 1,
+                          "logical_request_sequence": 1,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11005,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 48,
+                          "reasoning_output_tokens": 0,
+                          "estimated_input_tokens": 11380,
+                          "gate_input_tokens": 8076,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 41838,
+                          "actual_context_utilization_millionths": 40636,
+                          "estimated_usd_micros": 134,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 2,
+                          "logical_request_sequence": 2,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11785,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 89,
+                          "reasoning_output_tokens": 32,
+                          "estimated_input_tokens": 11823,
+                          "gate_input_tokens": 11802,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 43466,
+                          "actual_context_utilization_millionths": 43654,
+                          "estimated_usd_micros": 232,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 3,
+                          "logical_request_sequence": 3,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 12127,
+                          "cached_input_tokens": 11782,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 135,
+                          "reasoning_output_tokens": 66,
+                          "estimated_input_tokens": 12926,
+                          "gate_input_tokens": 12939,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 47522,
+                          "actual_context_utilization_millionths": 45080,
+                          "estimated_usd_micros": 218,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested"
+                        }
+                      ]
+                    },
+                    "session": {
+                      "input_tokens": 38145,
+                      "output_tokens": 318,
+                      "reasoning_output_tokens": 137,
+                      "cached_input_tokens": 33786,
+                      "cache_write_input_tokens": 0,
+                      "estimated_usd_micros": 929,
+                      "subscription_covered_usd_micros": 929,
+                      "usd_origin": "local_estimate",
+                      "pricing": [
+                        {
+                          "origin": "models_dev_reference",
+                          "estimate_only": true,
+                          "accounting_unavailable": false
+                        }
+                      ],
+                      "applied_pricing": [
+                        {
+                          "provider": "openai",
+                          "model": "gpt-6-luna",
+                          "metadata": {
+                            "reference_source": {
+                              "store": "disk_cache",
+                              "url": "https://models.dev/api.json",
+                              "captured_at": 1797884936
+                            },
+                            "provider_fetched_at": 1797884849,
+                            "rates": {
+                              "input": 100000,
+                              "output": 500000,
+                              "cache_read": 10000,
+                              "cache_write": 125000,
+                              "cache_write_1h": null,
+                              "context_overflow": [
+                                {
+                                  "over_tokens": 272000,
+                                  "input_usd_micros_per_mtok": 200000,
+                                  "output_usd_micros_per_mtok": 750000,
+                                  "cache_read_usd_micros_per_mtok": 20000,
+                                  "cache_write_usd_micros_per_mtok": 250000,
+                                  "cache_write_1h_usd_micros_per_mtok": null
+                                }
+                              ]
+                            },
+                            "field_sources": {
+                              "cache_read": "models_dev",
+                              "cache_write": "models_dev",
+                              "context_overflow": "models_dev",
+                              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+                              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+                              "context_overflow.272000.input": "models_dev",
+                              "context_overflow.272000.output": "models_dev",
+                              "context_overflow.272000.threshold": "models_dev",
+                              "input": "models_dev",
+                              "output": "models_dev"
+                            },
+                            "source_models": {
+                              "provider": {
+                                "provider": "openai_codex",
+                                "model": "gpt-6-luna"
+                              },
+                              "models_dev": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              },
+                              "bundled": {
+                                "provider": "openai",
+                                "model": "gpt-6-luna"
+                              }
+                            },
+                            "legacy_replacement": false,
+                            "adjustments": [],
+                            "accounting_unavailable": false,
+                            "estimate_only": true
+                          }
+                        }
+                      ],
+                      "priced_provider_calls": 4,
+                      "provider_request_attempts": 4,
+                      "provider_tool_items_raw": 4,
+                      "provider_tool_calls_effective": 2,
+                      "provider_tool_aliases_reconciled": 2,
+                      "provider_requests": [
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 1,
+                          "logical_request_sequence": 1,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11005,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 48,
+                          "reasoning_output_tokens": 0,
+                          "estimated_input_tokens": 11380,
+                          "gate_input_tokens": 8076,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 41838,
+                          "actual_context_utilization_millionths": 40636,
+                          "estimated_usd_micros": 134,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 2,
+                          "logical_request_sequence": 2,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 11785,
+                          "cached_input_tokens": 11002,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 89,
+                          "reasoning_output_tokens": 32,
+                          "estimated_input_tokens": 11823,
+                          "gate_input_tokens": 11802,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 43466,
+                          "actual_context_utilization_millionths": 43654,
+                          "estimated_usd_micros": 232,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested",
+                          "provider_tool_items_raw": 2,
+                          "provider_tool_calls_effective": 1,
+                          "provider_tool_aliases_reconciled": 1
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 3,
+                          "logical_request_sequence": 3,
+                          "attempt": 1,
+                          "lane": "task",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "reasoning_effort": "medium",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 12127,
+                          "cached_input_tokens": 11782,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 135,
+                          "reasoning_output_tokens": 66,
+                          "estimated_input_tokens": 12926,
+                          "gate_input_tokens": 12939,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "provider live",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 0,
+                          "estimated_context_utilization_millionths": 47522,
+                          "actual_context_utilization_millionths": 45080,
+                          "estimated_usd_micros": 218,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested"
+                        },
+                        {
+                          "process_scope_id": "305535eea22eaddb81beb9fcdf1c6739",
+                          "sequence": 4,
+                          "logical_request_sequence": 4,
+                          "attempt": 1,
+                          "lane": "memory_extraction",
+                          "requested_provider": "openai_codex",
+                          "provider_profile": "chatgpt",
+                          "requested_model": "gpt-6-luna",
+                          "wire_protocol": "open_ai_responses",
+                          "requested_service_tier": "standard",
+                          "served_model": "gpt-6-luna",
+                          "dispatch_evidence": "transport_dispatch",
+                          "response_accepted": true,
+                          "settlement": "settled",
+                          "usage_authority": "provider_reported",
+                          "input_tokens": 3228,
+                          "cached_input_tokens": 0,
+                          "cache_write_input_tokens": 0,
+                          "output_tokens": 46,
+                          "reasoning_output_tokens": 39,
+                          "estimated_input_tokens": 3238,
+                          "raw_context_window_tokens": 272000,
+                          "effective_input_window_tokens": 246400,
+                          "context_limit_source": "user override",
+                          "context_limit_confidence": "exact",
+                          "requested_output_tokens": 2048,
+                          "estimated_context_utilization_millionths": 19433,
+                          "actual_context_utilization_millionths": 12036,
+                          "estimated_usd_micros": 345,
+                          "usd_origin": "local_estimate",
+                          "pricing": [
+                            {
+                              "origin": "models_dev_reference",
+                              "estimate_only": true,
+                              "accounting_unavailable": false
+                            }
+                          ],
+                          "service_tier": "standard",
+                          "service_tier_source": "requested"
+                        }
+                      ]
+                    }
+                  },
+                  "estimatedCostUsd": 0.000929,
+                  "checks": [
+                    {
+                      "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                      "status": "pass",
+                      "evidence": "clean build passed; exit 0; "
+                    },
+                    {
+                      "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                      "status": "pass",
+                      "evidence": "baseline build passed; exit 0"
+                    },
+                    {
+                      "name": "ota_image_safety",
+                      "status": "pass",
+                      "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+                    },
+                    {
+                      "name": "small_source_diff",
+                      "status": "pass",
+                      "evidence": "6 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)"
+                    },
+                    {
+                      "name": "allowed_files_only",
+                      "status": "pass",
+                      "evidence": "Processors/TFT_eSPI_ESP32.c"
+                    },
+                    {
+                      "name": "secrets_scan",
+                      "status": "pass",
+                      "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+                    },
+                    {
+                      "name": "sonarqube_gate",
+                      "status": "skipped",
+                      "evidence": "not configured, skipped"
+                    }
+                  ],
+                  "rejectionReasons": [],
+                  "proofPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/proof.json",
+                  "patchPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/fix.patch",
+                  "sizeGrowth": {
+                    "bytes": 12284,
+                    "percent": 2.535146156830696
+                  },
+                  "verifiedResults": [
+                    {
+                      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                      "ok": true,
+                      "exitCode": 0,
+                      "durationMs": 21208,
+                      "errors": [],
+                      "sketchBytes": 496832,
+                      "maxBytes": 1310720,
+                      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+                      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0/Animated_Eyes_1.ino.bin"
+                    }
+                  ]
+                }
+              ],
+              "handoff": "fixer -> verifier"
+            },
+            "metadata": {
+              "durationMs": 43514,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_107e595f-52e5-4216-82a8-07ab28bc7bde",
+            "name": "night_verifier",
+            "ok": true,
+            "content": {
+              "verifications": [
+                {
+                  "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "status": "verified",
+                  "checks": [
+                    {
+                      "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                      "status": "pass",
+                      "evidence": "clean build passed; exit 0; "
+                    },
+                    {
+                      "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                      "status": "pass",
+                      "evidence": "baseline build passed; exit 0"
+                    },
+                    {
+                      "name": "ota_image_safety",
+                      "status": "pass",
+                      "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+                    },
+                    {
+                      "name": "small_source_diff",
+                      "status": "pass",
+                      "evidence": "6 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)"
+                    },
+                    {
+                      "name": "allowed_files_only",
+                      "status": "pass",
+                      "evidence": "Processors/TFT_eSPI_ESP32.c"
+                    },
+                    {
+                      "name": "secrets_scan",
+                      "status": "pass",
+                      "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+                    },
+                    {
+                      "name": "sonarqube_gate",
+                      "status": "skipped",
+                      "evidence": "not configured, skipped"
+                    }
+                  ],
+                  "rejectionReasons": [],
+                  "proofPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/proof.json"
+                }
+              ],
+              "handoff": "verifier -> reporter"
+            },
+            "metadata": {
+              "durationMs": 0,
+              "annotations": {
+                "idempotent": true,
+                "readOnly": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_107e595f-52e5-4216-82a8-07ab28bc7bde",
+            "name": "night_verifier",
+            "ok": true,
+            "content": {
+              "verifications": [
+                {
+                  "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "status": "verified",
+                  "checks": [
+                    {
+                      "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                      "status": "pass",
+                      "evidence": "clean build passed; exit 0; "
+                    },
+                    {
+                      "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                      "status": "pass",
+                      "evidence": "baseline build passed; exit 0"
+                    },
+                    {
+                      "name": "ota_image_safety",
+                      "status": "pass",
+                      "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+                    },
+                    {
+                      "name": "small_source_diff",
+                      "status": "pass",
+                      "evidence": "6 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)"
+                    },
+                    {
+                      "name": "allowed_files_only",
+                      "status": "pass",
+                      "evidence": "Processors/TFT_eSPI_ESP32.c"
+                    },
+                    {
+                      "name": "secrets_scan",
+                      "status": "pass",
+                      "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+                    },
+                    {
+                      "name": "sonarqube_gate",
+                      "status": "skipped",
+                      "evidence": "not configured, skipped"
+                    }
+                  ],
+                  "rejectionReasons": [],
+                  "proofPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/proof.json"
+                }
+              ],
+              "handoff": "verifier -> reporter"
+            },
+            "metadata": {
+              "durationMs": 0,
+              "annotations": {
+                "idempotent": true,
+                "readOnly": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-22T07:05:41.931Z",
+          "endedAt": "2026-12-22T07:05:42.405Z",
+          "input": {
+            "id": "tool_call_107e595f-52e5-4216-82a8-07ab28bc7bde",
+            "name": "night_verifier",
+            "ok": true,
+            "content": {
+              "verifications": [
+                {
+                  "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+                  "status": "verified",
+                  "checks": [
+                    {
+                      "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+                      "status": "pass",
+                      "evidence": "clean build passed; exit 0; "
+                    },
+                    {
+                      "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+                      "status": "pass",
+                      "evidence": "baseline build passed; exit 0"
+                    },
+                    {
+                      "name": "ota_image_safety",
+                      "status": "pass",
+                      "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+                    },
+                    {
+                      "name": "small_source_diff",
+                      "status": "pass",
+                      "evidence": "6 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)"
+                    },
+                    {
+                      "name": "allowed_files_only",
+                      "status": "pass",
+                      "evidence": "Processors/TFT_eSPI_ESP32.c"
+                    },
+                    {
+                      "name": "secrets_scan",
+                      "status": "pass",
+                      "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+                    },
+                    {
+                      "name": "sonarqube_gate",
+                      "status": "skipped",
+                      "evidence": "not configured, skipped"
+                    }
+                  ],
+                  "rejectionReasons": [],
+                  "proofPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/proof.json"
+                }
+              ],
+              "handoff": "verifier -> reporter"
+            },
+            "metadata": {
+              "durationMs": 0,
+              "annotations": {
+                "idempotent": true,
+                "readOnly": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_111804ef-818b-4615-82d2-019d0cb138af",
+            "name": "night_reporter",
+            "ok": true,
+            "content": {
+              "reportPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/round-1/MORNING_REPORT.md",
+              "results": 2,
+              "handoff": "reporter -> final"
+            },
+            "metadata": {
+              "durationMs": 464,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_111804ef-818b-4615-82d2-019d0cb138af",
+            "name": "night_reporter",
+            "ok": true,
+            "content": {
+              "reportPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/round-1/MORNING_REPORT.md",
+              "results": 2,
+              "handoff": "reporter -> final"
+            },
+            "metadata": {
+              "durationMs": 464,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-22T07:05:42.429Z",
+          "endedAt": "2026-12-22T07:05:42.438Z",
+          "input": {
+            "id": "tool_call_111804ef-818b-4615-82d2-019d0cb138af",
+            "name": "night_reporter",
+            "ok": true,
+            "content": {
+              "reportPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/round-1/MORNING_REPORT.md",
+              "results": 2,
+              "handoff": "reporter -> final"
+            },
+            "metadata": {
+              "durationMs": 464,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_111804ef-818b-4615-82d2-019d0cb138af",
+            "name": "night_reporter",
+            "ok": true,
+            "content": {
+              "reportPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/round-1/MORNING_REPORT.md",
+              "results": 2,
+              "handoff": "reporter -> final"
+            },
+            "metadata": {
+              "durationMs": 464,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_4c40dcfc-1b07-4312-b698-4ba552cc4794",
+      "commandPayloads": {
+        "triage": {}
+      }
+    },
+    "graphFingerprint": "47751059f33d9f5c98e0268d66090bd4bd6764ccc9e97260e7176a9ddb1555f4"
+  }
+}

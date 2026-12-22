@@ -73,6 +73,6 @@ describe('core modules', () => {
     ).toEqual({ sketchBytes: 123, maxBytes: 9999 });
   });
   it('renders a concise report', () => {
-    expect(renderReport([])).toContain('# Is my firmware safe to ship on core 4.0.0?');
+    expect(renderReport([])).toContain('Safe to ship on core 4.0.0: YES.');
   });
 });

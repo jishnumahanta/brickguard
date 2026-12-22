@@ -4,6 +4,12 @@
   "cacheRoot": "/Volumes/MacStorage/Coding/brickguard-cache",
   "workDir": "work/repos",
   "runsDir": "runs",
+  "fixerTimeoutSeconds": 1500,
+  "fixerMaxRequests": 80,
+  "fixerAttempts": 2,
+  "maxChangedLines": 60,
+  "sonarProjects": {},
+  "push": false,
   "modelBudget": {
     "maxSpendUsd": 1,
     "maxRequests": 3

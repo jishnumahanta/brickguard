@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "demo": "npm run build && node scripts/demo.mjs",
     "night": "node dist/cli.js night",
     "check:omega": "node scripts/check-omega.mjs",
     "tirion:ping": "node dist/tirion-worker.js",

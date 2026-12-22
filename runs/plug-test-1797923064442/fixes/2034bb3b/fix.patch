@@ -1,0 +1,17 @@
+diff --git a/Processors/TFT_eSPI_ESP32.c b/Processors/TFT_eSPI_ESP32.c
+index 008d5a4..2f0207c 100644
+--- a/Processors/TFT_eSPI_ESP32.c
++++ b/Processors/TFT_eSPI_ESP32.c
+@@ -37,7 +37,11 @@
+     #elif defined(USE_FSPI_PORT)
+       spi_host_device_t spi_host = SPI_HOST;
+     #else // use VSPI port
+-      spi_host_device_t spi_host = VSPI_HOST;
++      #if ESP_ARDUINO_VERSION >= ESP_ARDUINO_VERSION_VAL(4, 0, 0)
++        spi_host_device_t spi_host = SPI3_HOST;
++      #else
++        spi_host_device_t spi_host = VSPI_HOST;
++      #endif
+     #endif
+   #else
+     #ifdef USE_HSPI_PORT

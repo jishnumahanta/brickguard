@@ -39,6 +39,9 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
     if (flag === '--only') filters.only = (flags[++index] ?? '').split(',').filter(Boolean);
     if (flag === '--boards') filters.boards = (flags[++index] ?? '').split(',').filter(Boolean);
     if (flag === '--cores') filters.cores = (flags[++index] ?? '').split(',').filter(Boolean);
+    if (flag === '--push') config.push = true;
+    if (flag === '--fixer-attempts')
+      config.fixerAttempts = Number(flags[++index] ?? config.fixerAttempts ?? 2);
   }
   if (command === 'resume' && flags[0] && !flags[0].startsWith('--')) runId = flags[0]!;
   const resume = command === 'resume' || flags.includes('--resume');

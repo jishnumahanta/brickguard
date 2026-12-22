@@ -1,0 +1,14 @@
+{
+  "projectKey": "jishnumahanta_brickguard",
+  "gateStatus": "OK",
+  "issues": [
+    {
+      "key": "AaKaidaKr-7SsrgKkhn1",
+      "rule": "typescript:S8786",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "line": 168
+    }
+  ],
+  "createdRound": 1
+}

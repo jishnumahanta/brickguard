@@ -1,4 +1,6 @@
 import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import {
   CommandSubagentRunner,
   FileSubagentSessionStore,
@@ -15,6 +17,8 @@ export interface TirionResult {
   exit_code: number;
   final_text: string;
   usage: unknown;
+  error?: string;
+  retryCount?: number;
 }
 
 /** The injectable execution seam used by tests; production calls Omega's command runner. */
@@ -36,6 +40,58 @@ export type TirionExecFileRunner = (
   options: { env: Record<string, string>; timeout: number },
 ) => Promise<{ stdout: string; stderr: string }>;
 
+const execFileAsync = promisify(execFile);
+
+function restrictedWorkerEnvironment(): Record<string, string> {
+  const env: Record<string, string> = {
+    PATH: process.env.PATH ?? '',
+    HOME: process.env.HOME ?? '',
+  };
+  const omegaHome = process.env.OMEGA_HOME?.trim();
+  if (omegaHome) env.OMEGA_HOME = omegaHome;
+  return env;
+}
+
+/** Runs a Tirion subcommand with the same restricted environment as supervised tasks. */
+export async function runTirionCommand(options: {
+  args: readonly string[];
+  cwd: string;
+  timeoutMs?: number;
+  processRunner?: TirionProcessRunner;
+}): Promise<{ stdout: string; stderr: string; exitCode: number }> {
+  const env = restrictedWorkerEnvironment();
+  const timeoutMs = options.timeoutMs ?? 60_000;
+  if (options.processRunner) {
+    return options.processRunner({
+      command: 'tirion',
+      args: options.args,
+      cwd: path.resolve(options.cwd),
+      env,
+      timeoutMs,
+    });
+  }
+  try {
+    const result = await execFileAsync('tirion', [...options.args], {
+      cwd: path.resolve(options.cwd),
+      env,
+      timeout: timeoutMs,
+      maxBuffer: 5 * 1024 * 1024,
+    });
+    return { stdout: result.stdout, stderr: result.stderr, exitCode: 0 };
+  } catch (error) {
+    const failure = error as NodeJS.ErrnoException & {
+      stdout?: string;
+      stderr?: string;
+      code?: number;
+    };
+    return {
+      stdout: failure.stdout ?? '',
+      stderr: failure.stderr ?? failure.message,
+      exitCode: typeof failure.code === 'number' ? failure.code : 1,
+    };
+  }
+}
+
 function parseResult(stdout: string): TirionResult {
   const result: unknown = JSON.parse(stdout);
   if (!result || typeof result !== 'object') throw new Error('Tirion returned invalid result JSON');
@@ -46,7 +102,7 @@ function parseResult(stdout: string): TirionResult {
   return value as TirionResult;
 }
 
-/** Runs a supervised Tirion CLI task with its child environment restricted to PATH and HOME. */
+/** Runs a supervised Tirion CLI task with only PATH, HOME, and optional OMEGA_HOME. */
 export async function runTirionTask(options: {
   runId: string;
   worktree: string;
@@ -54,6 +110,7 @@ export async function runTirionTask(options: {
   timeoutSeconds?: number;
   maxRequests?: number;
   maxAttempts?: number;
+  resumeSessionId?: string;
   processRunner?: TirionProcessRunner;
   supervisor?: TirionSupervisorAdapter;
   sandbox?: LocalSandbox;
@@ -62,12 +119,14 @@ export async function runTirionTask(options: {
 }): Promise<TirionResult> {
   const timeoutSeconds = options.timeoutSeconds ?? 300;
   const maxRequests = options.maxRequests ?? 8;
-  const env = { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '' };
+  const maxAttempts = options.maxAttempts ?? 1;
+  const env = restrictedWorkerEnvironment();
   const profile = createShellSubagentProfile({
     id: 'tirion-worker',
     name: 'Tirion supervised coding worker',
     command: 'tirion',
     args: [
+      ...(options.resumeSessionId ? ['--resume', options.resumeSessionId] : []),
       '--prompt',
       options.prompt,
       '--cd',
@@ -89,7 +148,7 @@ export async function runTirionTask(options: {
     timeoutMs: timeoutSeconds * 1000,
   });
   if (options.processRunner) {
-    for (let attempt = 0; attempt <= (options.maxAttempts ?? 2); attempt += 1) {
+    for (let attempt = 0; attempt <= maxAttempts; attempt += 1) {
       const result = await options.processRunner({
         command: 'tirion',
         args: profile.args ?? [],
@@ -98,8 +157,8 @@ export async function runTirionTask(options: {
         timeoutMs: timeoutSeconds * 1000,
       });
       const parsed = parseResult(result.stdout);
-      if (parsed.exit_code === 75 && attempt < (options.maxAttempts ?? 2)) continue;
-      return parsed;
+      if (parsed.exit_code === 75 && attempt < maxAttempts) continue;
+      return { ...parsed, retryCount: attempt };
     }
     throw new Error('Tirion provider connection failed after retries');
   }
@@ -124,7 +183,7 @@ export async function runTirionTask(options: {
       env,
     });
   try {
-    for (let attempt = 0; attempt <= (options.maxAttempts ?? 2); attempt += 1) {
+    for (let attempt = 0; attempt <= maxAttempts; attempt += 1) {
       const session = await supervisor.start({
         task: options.prompt,
         profile,
@@ -141,8 +200,8 @@ export async function runTirionTask(options: {
       if (!done.result)
         throw new Error(`Tirion session ${done.id} ended: ${done.error ?? done.status}`);
       const parsed = parseResult(done.result.stdout);
-      if (parsed.exit_code === 75 && attempt < (options.maxAttempts ?? 2)) continue;
-      return parsed;
+      if (parsed.exit_code === 75 && attempt < maxAttempts) continue;
+      return { ...parsed, retryCount: attempt };
     }
     throw new Error('Tirion provider connection failed after retries');
   } finally {
@@ -161,7 +220,7 @@ export async function tirionPing(
   processRunner?: TirionProcessRunner,
   execFileRunner?: TirionExecFileRunner,
 ): Promise<string> {
-  const env = { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '' };
+  const env = restrictedWorkerEnvironment();
   const args = [
     '--prompt',
     'Reply with exactly: ok',

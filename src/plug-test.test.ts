@@ -57,75 +57,113 @@ async function temporaryDirectoryForTest(): Promise<string> {
 }
 
 describe('real plug-test orchestration', () => {
-  it('kills and resumes a journaled in-flight build through injected Fake children', async () => {
-    const directory = await temporaryDirectoryForTest();
-    const runsDir = path.join(directory, 'runs');
+  it.each([false, true])(
+    'kills and resumes a journaled in-flight build (accepted fix: %s)',
+    async (acceptedFix) => {
+      const directory = await temporaryDirectoryForTest();
+      const runsDir = path.join(directory, 'runs');
 
-    const completed = 'build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13';
-    const inFlight = 'build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0';
-    const oldLog = console.log;
-    console.log = () => undefined;
-    try {
-      await plugTest({
-        runsDir,
-        workDir: path.join(directory, 'work'),
-        timeoutMs: 2_000,
-        loadTargets: async () => [target],
-        launch: async (args) => {
-          const runIndex = args.indexOf('--run-id');
-          const selectedRun = runIndex >= 0 ? args[runIndex + 1]! : args[2]!;
-          const selectedRound = path.join(runsDir, selectedRun, 'round-1');
-          const selectedLog = path.join(runsDir, selectedRun, 'night.log');
-          if (args[0] === 'once' && !args.includes('--resume')) {
-            await mkdir(selectedRound, { recursive: true });
+      const completed = 'build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13';
+      const inFlight = 'build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0';
+      const oldLog = console.log;
+      console.log = () => undefined;
+      try {
+        await plugTest({
+          runsDir,
+          workDir: path.join(directory, 'work'),
+          timeoutMs: 2_000,
+          loadTargets: async () => [target],
+          launch: async (args) => {
+            const runIndex = args.indexOf('--run-id');
+            const selectedRun = runIndex >= 0 ? args[runIndex + 1]! : args[2]!;
+            const selectedRound = path.join(runsDir, selectedRun, 'round-1');
+            const selectedLog = path.join(runsDir, selectedRun, 'night.log');
+            if (args[0] === 'once' && !args.includes('--resume')) {
+              await mkdir(selectedRound, { recursive: true });
+              await writeFile(
+                selectedLog,
+                [
+                  { event: 'step_started', stepId: completed },
+                  { event: 'step_finished', stepId: completed },
+                  { event: 'step_started', stepId: inFlight },
+                ]
+                  .map((record) => JSON.stringify(record))
+                  .join('\n') + '\n',
+              );
+              const journal = [
+                { status: 'succeeded', input: { nodeId: completed } },
+                { status: 'started', input: { nodeId: inFlight } },
+              ];
+              await writeFile(
+                path.join(selectedRound, 'tool-journal.jsonl'),
+                journal.map((record) => JSON.stringify(record)).join('\n') + '\n',
+              );
+              return new FakePlugTestChild();
+            }
             await writeFile(
               selectedLog,
-              [
-                { event: 'step_started', stepId: completed },
-                { event: 'step_finished', stepId: completed },
-                { event: 'step_started', stepId: inFlight },
-              ]
-                .map((record) => JSON.stringify(record))
-                .join('\n') + '\n',
+              `${JSON.stringify({ event: 'step_finished', stepId: inFlight })}\n`,
+              { flag: 'a' },
             );
-            const journal = [
-              { status: 'succeeded', input: { nodeId: completed } },
-              { status: 'started', input: { nodeId: inFlight } },
-            ];
             await writeFile(
-              path.join(selectedRound, 'tool-journal.jsonl'),
-              journal.map((record) => JSON.stringify(record)).join('\n') + '\n',
+              path.join(selectedRound, 'MORNING_REPORT.md'),
+              [
+                '| TFT_eSPI/Animated_Eyes_1 | 3.3.13 | esp32 | PASS | 100 | 1000 |',
+                acceptedFix
+                  ? '| TFT_eSPI/Animated_Eyes_1 | 4.0.0 | esp32 | PASS | 110 | 1000 |'
+                  : '| TFT_eSPI/Animated_Eyes_1 | 4.0.0 | esp32 | FAIL | unknown | unknown |',
+                '## Failure groups',
+                "- 'VSPI_HOST' was not declared in this scope",
+                '## OTA checks',
+                '| cell | fits_ota_slot | pass | 24 bytes |',
+                '',
+              ].join('\n'),
             );
-            return new FakePlugTestChild();
-          }
-          await writeFile(
-            selectedLog,
-            `${JSON.stringify({ event: 'step_finished', stepId: inFlight })}\n`,
-            { flag: 'a' },
-          );
-          await writeFile(
-            path.join(selectedRound, 'MORNING_REPORT.md'),
-            [
-              '| TFT_eSPI/Animated_Eyes_1 | 3.3.13 | esp32 | PASS | 100 | 1000 |',
-              '| TFT_eSPI/Animated_Eyes_1 | 4.0.0 | esp32 | FAIL | unknown | unknown |',
-              '## OTA checks',
-              '| cell | fits_ota_slot | pass | 24 bytes |',
-              "- 'VSPI_HOST' was not declared in this scope",
-              '',
-            ].join('\n'),
-          );
-          return new FakePlugTestChild(0);
-        },
-      });
-      const runFolders = await readdir(runsDir);
-      const runDir = path.join(runsDir, runFolders[0]!);
-      expect(await readFile(path.join(runDir, 'plug-test-result.txt'), 'utf8')).toContain(
-        'PASS in-flight build journaled and resumed',
-      );
-      expect(await readFile(path.join(runDir, 'night.log'), 'utf8')).toContain(inFlight);
-    } finally {
-      console.log = oldLog;
-    }
+            await writeFile(
+              path.join(runsDir, selectedRun, 'report.json'),
+              JSON.stringify({
+                results: [
+                  { cellId: 'TFT_eSPI/Animated_Eyes_1/esp32/3.3.13', ok: true },
+                  { cellId: inFlight.slice('build:'.length), ok: acceptedFix },
+                ],
+                groups: [
+                  {
+                    signature: "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared",
+                    cells: [inFlight.slice('build:'.length)],
+                  },
+                ],
+                fixes: acceptedFix ? [{ status: 'accepted', checks: [{ status: 'pass' }] }] : [],
+              }),
+            );
+            return new FakePlugTestChild(0);
+          },
+        });
+        const runFolders = await readdir(runsDir);
+        const runDir = path.join(runsDir, runFolders[0]!);
+        expect(await readFile(path.join(runDir, 'plug-test-result.txt'), 'utf8')).toContain(
+          'PASS in-flight build journaled and resumed',
+        );
+        const result = await readFile(path.join(runDir, 'plug-test-result.txt'), 'utf8');
+        expect(result).toContain('PASS in-flight build journaled and resumed');
+        expect(result).toContain('PASS TFT 4.0.0 failure and resolution are recorded');
+        expect(await readFile(path.join(runDir, 'night.log'), 'utf8')).toContain(inFlight);
+      } finally {
+        console.log = oldLog;
+      }
+    },
+  );
+
+  it('reports when the real process exits before any build starts', async () => {
+    const directory = await temporaryDirectoryForTest();
+    await expect(
+      plugTest({
+        runsDir: path.join(directory, 'runs'),
+        workDir: path.join(directory, 'work'),
+        timeoutMs: 1_000,
+        loadTargets: async () => [target],
+        launch: async () => new FakePlugTestChild(2),
+      }),
+    ).rejects.toThrow('Initial run exited before a build started (code 2).');
   });
 
   it('requires an explicit Arduino cache path before launching child processes', async () => {

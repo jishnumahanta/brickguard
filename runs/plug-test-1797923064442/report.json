@@ -1,0 +1,194 @@
+{
+  "runId": "plug-test-1797923064442",
+  "startedAt": "2026-12-22T07:04:25.537Z",
+  "endedAt": "2026-12-22T07:05:42.471Z",
+  "rounds": 1,
+  "results": [
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 22051,
+      "errors": [],
+      "sketchBytes": 484548,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_3.3.13/Animated_Eyes_1.ino.bin"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 21208,
+      "errors": [],
+      "sketchBytes": 496832,
+      "maxBytes": 1310720,
+      "buildDir": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0",
+      "binPath": "/Volumes/MacStorage/Coding/brickguard-cache/build/TFT_eSPI_Animated_Eyes_1_esp32_4.0.0/Animated_Eyes_1.ino.bin"
+    }
+  ],
+  "groups": [
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "cells": [
+        "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0"
+      ]
+    }
+  ],
+  "ota": [
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "484720 / 1310720 bytes"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "37.0% used"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "app_image",
+      "status": "pass",
+      "detail": "Candidate app image"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "fits_ota_slot",
+      "status": "pass",
+      "detail": "496992 / 1310720 bytes"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "slot_headroom",
+      "status": "pass",
+      "detail": "37.9% used"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "chip_matches_board",
+      "status": "pass",
+      "detail": "ESP32 vs esp32"
+    },
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "name": "valid_image_header",
+      "status": "pass",
+      "detail": "Valid ESP image header"
+    }
+  ],
+  "coreGrowth": [
+    {
+      "cellId": "TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+      "growthBytes": 12284,
+      "growthPercent": 2.535146156830696
+    }
+  ],
+  "fixes": [
+    {
+      "signature": "<path>:<n>:<n>: error: 'VSPI_HOST' was not declared in this scope; did you mean 'SPI3_HOST'?",
+      "status": "accepted",
+      "detail": "Previously committed fix passed all verifier checks again.",
+      "sessionId": "sess_0f1f7bae8c4861d1",
+      "tokenUsage": "input_tokens=38145, output_tokens=318",
+      "branch": "brickguard/fix-2034bb3b",
+      "proofPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/proof.json",
+      "patchPath": "/Volumes/MacStorage/Coding/brickguard/runs/plug-test-1797923064442/fixes/2034bb3b/fix.patch",
+      "checks": [
+        {
+          "name": "new_core_build:TFT_eSPI/Animated_Eyes_1/esp32/4.0.0",
+          "status": "pass",
+          "evidence": "clean build passed; exit 0; "
+        },
+        {
+          "name": "baseline_build:TFT_eSPI/Animated_Eyes_1/esp32/3.3.13",
+          "status": "pass",
+          "evidence": "baseline build passed; exit 0"
+        },
+        {
+          "name": "ota_image_safety",
+          "status": "pass",
+          "evidence": "app_image=pass (Candidate app image); fits_ota_slot=pass (496992 / 1310720 bytes); slot_headroom=pass (37.9% used); chip_matches_board=pass (ESP32 vs esp32); valid_image_header=pass (Valid ESP image header)"
+        },
+        {
+          "name": "small_source_diff",
+          "status": "pass",
+          "evidence": "6 changed lines (limit 60); Processors/TFT_eSPI_ESP32.c | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)"
+        },
+        {
+          "name": "allowed_files_only",
+          "status": "pass",
+          "evidence": "Processors/TFT_eSPI_ESP32.c"
+        },
+        {
+          "name": "secrets_scan",
+          "status": "pass",
+          "evidence": "exit 0; complete; scanned 1 file(s); findings=0; reviewed examples=0"
+        },
+        {
+          "name": "sonarqube_gate",
+          "status": "skipped",
+          "evidence": "not configured, skipped"
+        }
+      ],
+      "rejectionReasons": [],
+      "retries": [],
+      "estimatedCostUsd": 0.000929
+    }
+  ],
+  "sonar": {
+    "projectKey": "jishnumahanta_brickguard",
+    "branch": "main",
+    "gateStatus": "OK",
+    "issueCount": 1,
+    "issues": [
+      {
+        "key": "AaKaidaKr-7SsrgKkhn1",
+        "rule": "typescript:S8786",
+        "severity": "MAJOR",
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "line": 168
+      }
+    ],
+    "url": "https://sonarcloud.io/summary/overall?id=jishnumahanta_brickguard&branch=main"
+  },
+  "cost": {
+    "tirionUsd": 0.000929,
+    "omegaUsd": null,
+    "subscriptionCovered": true,
+    "modelUsage": "1 Tirion session(s): input_tokens=38145, output_tokens=318; Omega request budget 3, measured token totals unavailable."
+  },
+  "runtime": {
+    "startedAt": "2026-12-22T07:04:25.537Z",
+    "endedAt": "2026-12-22T07:05:42.471Z",
+    "rounds": 1,
+    "heartbeats": 0
+  },
+  "events": [
+    "22 Dec 2026, 12:34:51 pm — Round 1 started; Scout pinned 2 matrix cell(s).",
+    "22 Dec 2026, 12:35:41 pm — Verified a fix for TFT_eSPI on 4.0.0.",
+    "22 Dec 2026, 12:35:42 pm — Builder completed 2 pass(es) and 0 failure(s).",
+    "22 Dec 2026, 12:35:42 pm — BrickGuard SonarQube gate OK; 1 open issue(s).",
+    "22 Dec 2026, 12:35:42 pm — Round 1 report completed."
+  ]
+}

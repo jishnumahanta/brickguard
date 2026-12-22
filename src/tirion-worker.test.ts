@@ -1,10 +1,11 @@
-import { mkdtemp, rm } from 'node:fs/promises';
+import { chmod, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { CommandSubagentRunner } from '@future-agi/omega-core';
 import {
   resultFromSubagent,
+  runTirionCommand,
   runTirionTask,
   runTirionPingCli,
   tirionPing,
@@ -14,7 +15,12 @@ import {
 } from './tirion-worker.js';
 
 class FakeTirionProcessRunner {
-  calls: Array<{ command: string; args: readonly string[]; env: Record<string, string> }> = [];
+  calls: Array<{
+    command: string;
+    args: readonly string[];
+    env: Record<string, string>;
+    timeoutMs: number;
+  }> = [];
   codes = [75, 0];
   runner: TirionProcessRunner = async (input) => {
     this.calls.push(input);
@@ -64,7 +70,127 @@ function resultJson(exitCode: number): string {
 }
 
 describe('supervised Tirion worker', () => {
-  it('retries provider disconnects twice at most and passes only PATH and HOME', async () => {
+  it('runs the default Tirion subprocess path for clean, failed and ping results', async () => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'brickguard-default-tirion-'));
+    const executable = path.join(directory, 'tirion');
+    const originalPath = process.env.PATH;
+    const originalLog = console.log;
+    try {
+      process.env.PATH = directory;
+      await writeFile(
+        executable,
+        `#!/bin/sh
+printf 'No secrets found.\\n'
+`,
+      );
+      await chmod(executable, 0o755);
+      const clean = await runTirionCommand({ args: ['secrets', 'scan'], cwd: directory });
+      expect(clean).toMatchObject({ stdout: 'No secrets found.\n', exitCode: 0 });
+
+      const output = JSON.stringify({
+        session_id: 'default-session',
+        outcome: { status: 'ok' },
+        exit_code: 0,
+        final_text: 'ok',
+        usage: {},
+      });
+      await writeFile(
+        executable,
+        `#!/bin/sh
+printf '%s\\n' '${output}'
+`,
+      );
+      console.log = () => undefined;
+      expect(await tirionPing(directory)).toBe('default-session');
+
+      await writeFile(
+        executable,
+        `#!/bin/sh
+printf 'scan failed\\n'
+exit 1
+`,
+      );
+      const failed = await runTirionCommand({ args: ['secrets', 'scan'], cwd: directory });
+      expect(failed.exitCode).toBe(1);
+      expect(failed.stdout).toContain('scan failed');
+    } finally {
+      process.env.PATH = originalPath;
+      console.log = originalLog;
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  it('runs an injected Tirion subcommand with bounded paths and environment', async () => {
+    const result = await runTirionCommand({
+      args: ['secrets', 'scan', '/tmp/worktree'],
+      cwd: '/tmp/worktree',
+      timeoutMs: 12_000,
+      processRunner: async (input) => {
+        expect(input.command).toBe('tirion');
+        expect(input.args).toEqual(['secrets', 'scan', '/tmp/worktree']);
+        expect(input.cwd).toBe('/tmp/worktree');
+        expect(input.timeoutMs).toBe(12_000);
+        expect(Object.keys(input.env).sort()).toEqual(['HOME', 'PATH']);
+        return { stdout: 'No secrets found', stderr: '', exitCode: 0 };
+      },
+    });
+    expect(result).toEqual({ stdout: 'No secrets found', stderr: '', exitCode: 0 });
+  });
+
+  it('passes an explicit Omega home without inheriting the rest of the environment', async () => {
+    const previousOmegaHome = process.env.OMEGA_HOME;
+    try {
+      process.env.OMEGA_HOME = '/tmp/brickguard-omega-test';
+      const command = await runTirionCommand({
+        args: ['secrets', 'scan'],
+        cwd: '/tmp/worktree',
+        processRunner: async (input) => {
+          expect(Object.keys(input.env).sort()).toEqual(['HOME', 'OMEGA_HOME', 'PATH']);
+          expect(input.env.OMEGA_HOME).toBe('/tmp/brickguard-omega-test');
+          return { stdout: '', stderr: '', exitCode: 0 };
+        },
+      });
+      expect(command.exitCode).toBe(0);
+
+      const fake = new FakeTirionProcessRunner();
+      fake.codes = [0];
+      await runTirionTask({
+        runId: 'omega-home',
+        worktree: '/tmp/worktree',
+        prompt: 'repair',
+        processRunner: fake.runner,
+        maxAttempts: 0,
+      });
+      expect(fake.calls[0]?.env.OMEGA_HOME).toBe('/tmp/brickguard-omega-test');
+      expect(Object.keys(fake.calls[0]?.env ?? {}).sort()).toEqual(['HOME', 'OMEGA_HOME', 'PATH']);
+    } finally {
+      if (previousOmegaHome === undefined) delete process.env.OMEGA_HOME;
+      else process.env.OMEGA_HOME = previousOmegaHome;
+    }
+  });
+
+  it('uses the default subcommand timeout when none is provided', async () => {
+    await runTirionCommand({
+      args: ['secrets', 'scan', '/tmp/worktree'],
+      cwd: '/tmp/worktree',
+      processRunner: async (input) => {
+        expect(input.timeoutMs).toBe(60_000);
+        return { stdout: '', stderr: '', exitCode: 0 };
+      },
+    });
+  });
+
+  it('preserves a nonzero injected process result for secret-scan rejection', async () => {
+    const result = await runTirionCommand({
+      args: ['secrets', 'scan', '/tmp/worktree'],
+      cwd: '/tmp/worktree',
+      processRunner: async () => ({ stdout: 'credential found', stderr: '', exitCode: 1 }),
+    });
+    expect(result.exitCode).toBe(1);
+    expect(result.stdout).toContain('credential found');
+  });
+
+  it('retries provider disconnects twice at most and passes only PATH and HOME by default', async () => {
     const fake = new FakeTirionProcessRunner();
     const result = await runTirionTask({
       runId: 'fake-run',
@@ -77,6 +203,43 @@ describe('supervised Tirion worker', () => {
     expect(fake.calls[0]?.command).toBe('tirion');
     expect(fake.calls[0]?.args).toContain('--prompt-permission-mode');
     expect(Object.keys(fake.calls[0]?.env ?? {}).sort()).toEqual(['HOME', 'PATH']);
+  });
+
+  it('passes the configured timeout and request cap to the headless Tirion CLI', async () => {
+    const fake = new FakeTirionProcessRunner();
+    fake.codes = [0];
+    await runTirionTask({
+      runId: 'budget-options',
+      worktree: '/tmp/repo',
+      prompt: 'repair',
+      timeoutSeconds: 77,
+      maxRequests: 12,
+      processRunner: fake.runner,
+      maxAttempts: 0,
+    });
+    const args = fake.calls[0]?.args ?? [];
+    expect(args.slice(args.indexOf('--timeout'), args.indexOf('--timeout') + 2)).toEqual([
+      '--timeout',
+      '77',
+    ]);
+    expect(
+      args.slice(args.indexOf('--max-model-requests'), args.indexOf('--max-model-requests') + 2),
+    ).toEqual(['--max-model-requests', '12']);
+    expect(fake.calls[0]?.timeoutMs).toBe(77_000);
+  });
+
+  it('resumes a prior session for a verifier follow-up task', async () => {
+    const fake = new FakeTirionProcessRunner();
+    fake.codes = [0];
+    await runTirionTask({
+      runId: 'resume-followup',
+      worktree: '/tmp/repo',
+      prompt: 'address verifier rejection',
+      resumeSessionId: 'session-previous',
+      processRunner: fake.runner,
+      maxAttempts: 0,
+    });
+    expect(fake.calls[0]?.args.slice(0, 2)).toEqual(['--resume', 'session-previous']);
   });
 
   it('runs the Omega supervisor path, retries a queued provider disconnect and disposes it', async () => {

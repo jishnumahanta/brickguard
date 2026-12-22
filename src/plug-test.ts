@@ -27,6 +27,12 @@ interface LogRecord {
   metadata?: { workflowNodeId?: string };
 }
 
+interface PlugTestReport {
+  results?: Array<{ cellId: string; ok: boolean }>;
+  groups?: Array<{ signature: string; cells: string[] }>;
+  fixes?: Array<{ status: string; checks?: Array<{ status: string }> }>;
+}
+
 function journalNodeId(record: LogRecord): string | undefined {
   return record.input?.workflowNodeId ?? record.input?.nodeId ?? record.metadata?.workflowNodeId;
 }
@@ -172,6 +178,23 @@ export async function plugTest(dependencies: PlugTestDependencies = {}): Promise
     .filter((stepId): stepId is string => Boolean(stepId));
   const reports = (await readdir(roundDir)).filter((name) => name === 'MORNING_REPORT.md');
   const report = await readFile(path.join(roundDir, 'MORNING_REPORT.md'), 'utf8').catch(() => '');
+  const reportData = JSON.parse(
+    await readFile(path.join(runDir, 'report.json'), 'utf8'),
+  ) as PlugTestReport;
+  const newCoreCellId = 'TFT_eSPI/Animated_Eyes_1/esp32/4.0.0';
+  const newCoreResult = reportData.results?.find((result) => result.cellId === newCoreCellId);
+  const initialFailureRecorded = reportData.groups?.some(
+    (group) => group.signature.includes('VSPI_HOST') && group.cells.includes(newCoreCellId),
+  );
+  const acceptedFixes = reportData.fixes?.filter((fix) => fix.status === 'accepted') ?? [];
+  const acceptedChecksPassed = acceptedFixes.every(
+    (fix) =>
+      Boolean(fix.checks?.length) &&
+      fix.checks!.every((check) => check.status === 'pass' || check.status === 'skipped'),
+  );
+  const finalFixOutcomeMatches = acceptedFixes.length
+    ? newCoreResult?.ok === true && acceptedChecksPassed
+    : newCoreResult?.ok === false;
   const checks: Array<[string, boolean, string]> = [
     ['resume exit', resumeExit === 0, `exit=${String(resumeExit)}`],
     [
@@ -197,9 +220,11 @@ export async function plugTest(dependencies: PlugTestDependencies = {}): Promise
       '3.3.13 PASS',
     ],
     [
-      'TFT 4.0.0 exposes VSPI_HOST failure',
-      report.includes('4.0.0 | esp32 | FAIL') && report.includes('VSPI_HOST'),
-      '4.0.0 FAIL grouped',
+      'TFT 4.0.0 failure and resolution are recorded',
+      Boolean(
+        initialFailureRecorded && finalFixOutcomeMatches && report.includes('## Failure groups'),
+      ),
+      `initial VSPI_HOST group=${Boolean(initialFailureRecorded)}; final 4.0.0=${newCoreResult?.ok ? 'PASS' : 'FAIL'}; accepted fix=${acceptedFixes.length > 0}`,
     ],
     [
       'report includes OTA evidence and image sizes',

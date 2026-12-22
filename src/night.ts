@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { access, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -36,8 +36,11 @@ import { buildCell, type CellResult, type Runner } from './arduino.js';
 import { checkOtaSafety, compareCores } from './ota/checks.js';
 import { defaultSlotBytes } from './ota/partition.js';
 import { groupFailures, type FailureGroup } from './failures.js';
-import { renderReport } from './report.js';
+import { renderReport, renderReportHtml, type ReportFix, type ReportSonar } from './report.js';
 import { RunLogger } from './log.js';
+import { fixFailureGroup, runSonarSelfFix, type FixOutcome } from './fixer.js';
+import { SonarClient } from './sonar.js';
+import type { TirionProcessRunner } from './tirion-worker.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -48,6 +51,12 @@ export interface NightConfig {
   cacheRoot: string;
   workDir: string;
   runsDir: string;
+  fixerTimeoutSeconds?: number;
+  fixerMaxRequests?: number;
+  fixerAttempts?: number;
+  maxChangedLines?: number;
+  sonarProjects?: Record<string, string>;
+  push?: boolean;
   modelBudget: { maxSpendUsd: number; maxRequests: number };
 }
 
@@ -68,30 +77,6 @@ export interface RepairBrief {
   group: FailureGroup;
   text: string;
   modelUsed: boolean;
-}
-
-/** Result contract reserved for the future Fixer role. */
-export interface FixResult {
-  group: FailureGroup;
-  status: 'skipped' | 'fixed';
-  detail: string;
-}
-
-/** Fixer role contract, intentionally skipped until implementation is available. */
-export interface Fixer {
-  fix(group: FailureGroup): Promise<FixResult>;
-}
-
-/** Result contract reserved for the future Verifier role. */
-export interface VerifyResult {
-  fix: FixResult;
-  status: 'skipped' | 'verified';
-  detail: string;
-}
-
-/** Verifier role contract, intentionally skipped until implementation is available. */
-export interface Verifier {
-  verify(fix: FixResult): Promise<VerifyResult>;
 }
 
 /** Injectable source control and release API used by Scout. */
@@ -140,7 +125,25 @@ export async function loadNightConfig(file = 'config/night.json'): Promise<Night
     cacheRoot: process.env.BRICKGUARD_CACHE ?? config.cacheRoot,
     workDir: process.env.BRICKGUARD_WORK_DIR ?? config.workDir,
     runsDir: process.env.BRICKGUARD_RUNS_DIR ?? config.runsDir,
+    fixerTimeoutSeconds: config.fixerTimeoutSeconds ?? 1500,
+    fixerMaxRequests: config.fixerMaxRequests ?? 80,
+    fixerAttempts: config.fixerAttempts ?? 2,
+    maxChangedLines: config.maxChangedLines ?? 60,
+    sonarProjects: config.sonarProjects ?? {},
+    push: config.push ?? false,
   };
+}
+
+/** Reads the advertised default-branch line without a backtracking regular expression. */
+export function parseOriginDefaultBranch(output: string): string | undefined {
+  for (const line of output.split(/\r?\n/)) {
+    const candidate = line.trimStart();
+    const prefix = 'HEAD branch: ';
+    if (candidate.startsWith(prefix) && candidate.length > prefix.length) {
+      return candidate.slice(prefix.length);
+    }
+  }
+  return undefined;
 }
 
 async function resolveCheckoutRef(destination: string, requested: string): Promise<string> {
@@ -165,10 +168,10 @@ async function resolveCheckoutRef(destination: string, requested: string): Promi
       return result.stdout.trim().replace(/^origin\//, '');
     } catch {
       const result = await execFileAsync('git', ['-C', destination, 'remote', 'show', 'origin']);
-      const match = result.stdout.match(/^\s*HEAD branch: (.+)$/m);
-      if (!match?.[1] || match[1] === '(unknown)')
+      const branch = parseOriginDefaultBranch(result.stdout);
+      if (!branch || branch === '(unknown)')
         throw new Error(`Unable to detect origin default branch for ${destination}`);
-      return match[1];
+      return branch;
     }
   }
 }
@@ -512,17 +515,122 @@ function resultList(results: Map<string, CellResult>, cells: PlannedCell[]): Cel
   });
 }
 
-function coreComparisons(results: CellResult[]) {
-  const comparisons = [];
-  const byBaseAndCore = new Map<string, CellResult>();
-  for (const result of results) {
-    const parts = result.cellId.split('/');
-    const base = parts.slice(0, 3).join('/');
-    const previous = byBaseAndCore.get(base);
-    if (previous) comparisons.push(compareCores(previous, result));
-    byBaseAndCore.set(base, result);
+function resultListWithVerifiedFixes(
+  results: Map<string, CellResult>,
+  cells: PlannedCell[],
+  fixes: FixOutcome[],
+): CellResult[] {
+  const finalResults = new Map(results);
+  for (const fix of fixes) {
+    if (fix.status !== 'accepted') continue;
+    for (const result of fix.verifiedResults ?? []) finalResults.set(result.cellId, result);
   }
-  return comparisons;
+  return resultList(finalResults, cells);
+}
+
+function growthForReport(results: CellResult[]): Array<{
+  cellId: string;
+  growthBytes: number | null;
+  growthPercent: number | null;
+}> {
+  const growth: Array<{
+    cellId: string;
+    growthBytes: number | null;
+    growthPercent: number | null;
+  }> = [];
+  for (const current of results) {
+    if (!/^4\./.test(current.cellId.split('/')[3] ?? '')) continue;
+    const prefix = current.cellId.split('/').slice(0, 3).join('/');
+    const baseline = results
+      .filter(
+        (candidate) =>
+          candidate.cellId.startsWith(`${prefix}/`) &&
+          Number(candidate.cellId.split('/')[3]?.split('.')[0]) < 4,
+      )
+      .sort((left, right) =>
+        compareCoreVersions(right.cellId.split('/')[3] ?? '', left.cellId.split('/')[3] ?? ''),
+      )[0];
+    if (!baseline) continue;
+    const compared = compareCores(baseline, current);
+    growth.push({
+      cellId: current.cellId,
+      growthBytes: compared.growthBytes,
+      growthPercent: compared.growthPercent,
+    });
+  }
+  return growth;
+}
+
+function compareCoreVersions(left: string, right: string): number {
+  const leftParts = left.split('.').map(Number);
+  const rightParts = right.split('.').map(Number);
+  for (let index = 0; index < Math.max(leftParts.length, rightParts.length); index += 1) {
+    const difference = (leftParts[index] ?? 0) - (rightParts[index] ?? 0);
+    if (difference !== 0) return difference;
+  }
+  return 0;
+}
+
+function splitFailureGroups(groups: FailureGroup[], cells: PlannedCell[]): FailureGroup[] {
+  const split: FailureGroup[] = [];
+  for (const group of groups) {
+    const byTarget = new Map<string, string[]>();
+    for (const cellId of group.cells) {
+      const target = cells.find((cell) => cell.id === cellId)?.target;
+      if (target) byTarget.set(target, [...(byTarget.get(target) ?? []), cellId]);
+    }
+    for (const ids of byTarget.values()) split.push({ signature: group.signature, cells: ids });
+  }
+  return split;
+}
+
+function summarizeTokenUsage(usage: unknown): string {
+  if (!usage || typeof usage !== 'object') return 'usage unavailable';
+  const value = usage as Record<string, unknown>;
+  const fields =
+    value.session && typeof value.session === 'object'
+      ? (value.session as Record<string, unknown>)
+      : value;
+  const tokens = [
+    'input_tokens',
+    'output_tokens',
+    'total_tokens',
+    'prompt_tokens',
+    'completion_tokens',
+  ].flatMap((key) => (typeof fields[key] === 'number' ? [`${key}=${fields[key]}`] : []));
+  return tokens.length ? tokens.join(', ') : 'token fields unavailable';
+}
+
+function isSubscriptionCovered(usage: unknown): boolean {
+  if (!usage || typeof usage !== 'object') return false;
+  const session = (usage as Record<string, unknown>).session;
+  if (!session || typeof session !== 'object') return false;
+  const coveredMicros = (session as Record<string, unknown>).subscription_covered_usd_micros;
+  return typeof coveredMicros === 'number' && coveredMicros > 0;
+}
+
+function sumKnownCosts(fixes: FixOutcome[]): number | null {
+  const amounts = fixes.flatMap((fix) =>
+    fix.estimatedCostUsd === null || fix.estimatedCostUsd === undefined
+      ? []
+      : [fix.estimatedCostUsd],
+  );
+  return amounts.length ? amounts.reduce((sum, amount) => sum + amount, 0) : null;
+}
+
+function formatIst(date: Date): string {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    dateStyle: 'medium',
+    timeStyle: 'medium',
+  }).format(date);
+}
+
+function sonarProjectUrl(projectKey: string, branch: string): string {
+  const url = new URL('https://sonarcloud.io/summary/overall');
+  url.searchParams.set('id', projectKey);
+  url.searchParams.set('branch', branch);
+  return url.toString();
 }
 
 function ensureToolJournalDefaults(): void {
@@ -543,6 +651,15 @@ export async function runNightPass(options: {
   filters?: NightFilters;
   scoutClient?: ScoutClient;
   runner?: Runner;
+  processRunner?: TirionProcessRunner;
+  sonarClient?: SonarClient;
+  selfFixWorktreeRoot?: string;
+  fixWorktreeRoot?: string;
+  selfFixSourceCheckout?: string;
+  selfFixCheckRunner?: (
+    worktree: string,
+    args: string[],
+  ) => Promise<{ stdout: string; stderr: string; code: number }>;
   runDir?: string;
   resume?: boolean;
   logger?: RunLogger;
@@ -561,9 +678,40 @@ export async function runNightPass(options: {
   const plan = restoredPlan ?? (await scout(targets, client, config.workDir, options.filters));
   const cellResults = new Map<string, CellResult>();
   let triageText = '';
+  let fixOutcomes: FixOutcome[] = [];
+  let initialFailureGroups: FailureGroup[] | undefined;
+  const reportEvents: string[] = [];
+  const passStarted = Date.now();
+  const pendingSelfFix = await readSelfFixPending(path.join(runDir, 'self-fix-pending.json'));
+  if (round > 1 && pendingSelfFix) {
+    const selfFix = await runSonarSelfFix({
+      runId,
+      round,
+      runDir,
+      sonarProject: pendingSelfFix.projectKey,
+      gateStatus: pendingSelfFix.gateStatus,
+      issues: pendingSelfFix.issues,
+      timeoutSeconds: config.fixerTimeoutSeconds ?? 1500,
+      maxRequests: config.fixerMaxRequests ?? 80,
+      worktreeRoot: options.selfFixWorktreeRoot,
+      sourceCheckout: options.selfFixSourceCheckout,
+      checkRunner: options.selfFixCheckRunner,
+      processRunner: options.processRunner,
+      onEvent: async (event, fields) => {
+        await options.logger?.workflowEvent(event, fields);
+      },
+    });
+    fixOutcomes.push(selfFix);
+    reportEvents.push(
+      `${formatIst(new Date())} — SonarQube self-fix ${selfFix.status}: ${selfFix.detail}`,
+    );
+    if (selfFix.status === 'accepted') await unlink(path.join(runDir, 'self-fix-pending.json'));
+  }
   const workflowId = workflowIdentifier(runId, round);
   const roundRunId = `${runId}-round-${round}`;
   const reportPath = path.join(roundDir, 'MORNING_REPORT.md');
+  const htmlReportPath = path.join(roundDir, 'MORNING_REPORT.html');
+  const jsonReportPath = path.join(roundDir, 'report.json');
   const provider =
     config.modelBudget.maxRequests > 0 && config.modelBudget.maxSpendUsd > 0
       ? configuredProvider()
@@ -645,48 +793,92 @@ export async function runNightPass(options: {
           .filter((result) => !result.ok)
           .map((result) => ({ cellId: result.cellId, errors: result.errors })),
       );
+      initialFailureGroups = groups;
       return asJsonValue({ results, ota, groups, handoff: 'builder -> verifier and triager' });
     },
   });
-  const fixer: Fixer = {
-    async fix(group) {
-      return { group, status: 'skipped', detail: 'not implemented yet' };
-    },
-  };
-  const verifier: Verifier = {
-    async verify(fix) {
-      return { fix, status: 'skipped', detail: 'not implemented yet' };
-    },
-  };
   const fixTool = tool({
     name: 'night_fixer',
-    description: 'Call the Fixer interface and record unimplemented repair work as skipped.',
+    description: 'Repair eligible new-core-only failures in isolated target worktrees.',
     inputSchema: { round: 'number' },
     annotations: { idempotent: true },
     execute: async () => {
-      const groups = groupFailures(
-        resultList(cellResults, plan)
-          .filter((result) => !result.ok)
-          .map((result) => ({ cellId: result.cellId, errors: result.errors })),
+      const groups = splitFailureGroups(
+        groupFailures(
+          resultList(cellResults, plan)
+            .filter((result) => !result.ok)
+            .map((result) => ({ cellId: result.cellId, errors: result.errors })),
+        ),
+        plan,
       );
-      const fixes = await Promise.all(groups.map((group) => fixer.fix(group)));
-      return asJsonValue({ fixes, handoff: 'fixer -> verifier' });
+      fixOutcomes = fixOutcomes.filter((fix) => fix.signature8.startsWith('self-fix-'));
+      for (const group of groups) {
+        const target = targets.find((candidate) =>
+          group.cells.some(
+            (cellId) => plan.find((cell) => cell.id === cellId)?.target === candidate.name,
+          ),
+        );
+        const firstCell = plan.find((cell) => cell.id === group.cells[0]);
+        if (!target || !firstCell) continue;
+        const outcome = await fixFailureGroup({
+          group,
+          target,
+          cells: plan.filter((cell) => cell.target === target.name),
+          results: resultList(cellResults, plan),
+          commitSha: firstCell.commitSha,
+          sourceCheckout: path.resolve(config.workDir, target.name),
+          cacheRoot: config.cacheRoot,
+          runDir,
+          runId,
+          timeoutSeconds: config.fixerTimeoutSeconds ?? 1500,
+          maxRequests: config.fixerMaxRequests ?? 80,
+          maxAttempts: Math.max(1, Math.min(2, config.fixerAttempts ?? 2)),
+          maxChangedLines: config.maxChangedLines ?? 60,
+          worktreeRoot: options.fixWorktreeRoot,
+          sonarProject: config.sonarProjects?.[target.name],
+          repairBrief: triageText,
+          push: config.push ?? false,
+          runner: options.runner,
+          processRunner: options.processRunner,
+          sonarClient: options.sonarClient,
+          onEvent: async (event, fields) => {
+            await options.logger?.workflowEvent(event, fields);
+          },
+        });
+        fixOutcomes.push(outcome);
+        if (outcome.status === 'accepted') {
+          for (const result of outcome.verifiedResults ?? [])
+            cellResults.set(result.cellId, result);
+          reportEvents.push(
+            `${formatIst(new Date())} — Verified a fix for ${target.name} on ${firstCell.core}.`,
+          );
+        } else if (outcome.status === 'rejected') {
+          reportEvents.push(
+            `${formatIst(new Date())} — Rejected a fix for ${target.name}: ${outcome.rejectionReasons.join('; ')}.`,
+          );
+        } else {
+          reportEvents.push(
+            `${formatIst(new Date())} — No safe baseline fix was eligible for ${target.name}.`,
+          );
+        }
+      }
+      return asJsonValue({ fixes: fixOutcomes, handoff: 'fixer -> verifier' });
     },
   });
   const verifyTool = tool({
     name: 'night_verifier',
     description:
-      'Call the Verifier interface and record skipped work without claiming verification.',
+      'Report the named evidence checks produced by independent build and safety verification.',
     inputSchema: { round: 'number' },
     annotations: { idempotent: true, readOnly: true },
     execute: async () => {
-      const groups = groupFailures(
-        resultList(cellResults, plan)
-          .filter((result) => !result.ok)
-          .map((result) => ({ cellId: result.cellId, errors: result.errors })),
-      );
-      const fixes = await Promise.all(groups.map((group) => fixer.fix(group)));
-      const verifications = await Promise.all(fixes.map((fix) => verifier.verify(fix)));
+      const verifications = fixOutcomes.map((fix) => ({
+        signature: fix.signature,
+        status: fix.status === 'accepted' ? 'verified' : fix.status,
+        checks: fix.checks,
+        rejectionReasons: fix.rejectionReasons,
+        proofPath: fix.proofPath,
+      }));
       return asJsonValue({ verifications, handoff: 'verifier -> reporter' });
     },
   });
@@ -705,12 +897,14 @@ export async function runNightPass(options: {
     annotations: { idempotent: true },
     mutating: true,
     execute: async () => {
-      const results = resultList(cellResults, plan);
-      const groups = groupFailures(
-        results
-          .filter((result) => !result.ok)
-          .map((result) => ({ cellId: result.cellId, errors: result.errors })),
-      );
+      const results = resultListWithVerifiedFixes(cellResults, plan, fixOutcomes);
+      const groups =
+        initialFailureGroups ??
+        groupFailures(
+          results
+            .filter((result) => !result.ok)
+            .map((result) => ({ cellId: result.cellId, errors: result.errors })),
+        );
       const ota: Array<{ cellId: string; name: string; status: string; detail: string }> = [];
       for (const result of results) {
         if (!result.binPath) continue;
@@ -731,28 +925,126 @@ export async function runNightPass(options: {
           });
         }
       }
-      const comparisons = coreComparisons(results);
+      let sonar: ReportSonar;
+      try {
+        const status = await (options.sonarClient ?? new SonarClient()).projectStatus(
+          'jishnumahanta_brickguard',
+          'main',
+        );
+        sonar = {
+          projectKey: status.projectKey,
+          branch: status.branch,
+          gateStatus: status.gate.status,
+          issueCount: status.issues.length,
+          issues: status.issues.map((issue) => ({
+            key: issue.key,
+            rule: issue.rule,
+            severity: issue.severity,
+            message: issue.message,
+            line: issue.line,
+          })),
+          url: sonarProjectUrl(status.projectKey, status.branch),
+        };
+      } catch (error) {
+        sonar = {
+          projectKey: 'jishnumahanta_brickguard',
+          branch: 'main',
+          gateStatus: 'unavailable',
+          issueCount: 0,
+          url: sonarProjectUrl('jishnumahanta_brickguard', 'main'),
+          error: error instanceof Error ? error.message : String(error),
+        };
+      }
+      const pendingFile = path.join(runDir, 'self-fix-pending.json');
+      if (!sonar.error && (sonar.gateStatus !== 'OK' || sonar.issueCount > 0)) {
+        await saveJsonAtomically(pendingFile, {
+          projectKey: sonar.projectKey,
+          gateStatus: sonar.gateStatus,
+          issues: sonar.issues ?? [],
+          createdRound: round,
+        });
+      } else if (sonar.gateStatus === 'OK' && sonar.issueCount === 0) {
+        await unlinkIfPresent(pendingFile);
+      }
+      reportEvents.push(
+        `${formatIst(new Date())} — Builder completed ${results.filter((result) => result.ok).length} pass(es) and ${results.filter((result) => !result.ok).length} failure(s).`,
+      );
+      reportEvents.push(
+        `${formatIst(new Date())} — BrickGuard SonarQube gate ${sonar.gateStatus}; ${sonar.issueCount} open issue(s).`,
+      );
+      const coreGrowth = growthForReport(results);
+      const tirionUsd = sumKnownCosts(fixOutcomes);
+      const reportFixes: ReportFix[] = fixOutcomes.map((fix) => ({
+        signature: fix.signature,
+        status: fix.status,
+        detail: fix.detail,
+        sessionId: fix.sessionId,
+        tokenUsage: summarizeTokenUsage(fix.usage),
+        branch: fix.branch,
+        proofPath: fix.proofPath,
+        patchPath: fix.patchPath,
+        pullRequestUrl: fix.pullRequestUrl,
+        checks: fix.checks,
+        rejectionReasons: fix.rejectionReasons,
+        retries: fix.retries,
+        estimatedCostUsd: fix.estimatedCostUsd,
+      }));
+      const ended = Date.now();
+      const reportData = {
+        runId,
+        round,
+        workflowId,
+        startedAt: new Date(passStarted).toISOString(),
+        endedAt: new Date(ended).toISOString(),
+        results,
+        groups,
+        ota,
+        coreGrowth,
+        fixes: reportFixes,
+        triageBrief: triageText || undefined,
+        sonar,
+        cost: {
+          tirionUsd,
+          omegaUsd: null,
+          subscriptionCovered: Boolean(
+            process.env.TIRION_SUBSCRIPTION_COVERED === 'true' ||
+            fixOutcomes.some((fix) => isSubscriptionCovered(fix.usage)),
+          ),
+          modelUsage: `${fixOutcomes.filter((fix) => fix.sessionId).length} Tirion session(s): ${fixOutcomes.map((fix) => summarizeTokenUsage(fix.usage)).join('; ') || 'no worker usage'}; Omega request budget ${config.modelBudget.maxRequests}, measured token totals unavailable.`,
+        },
+        runtime: {
+          startedAt: new Date(passStarted).toISOString(),
+          endedAt: new Date(ended).toISOString(),
+          rounds: 1,
+          heartbeats: 0,
+        },
+        events: [
+          `${formatIst(new Date(passStarted))} — Round ${round} started; Scout pinned ${plan.length} matrix cell(s).`,
+          ...reportEvents,
+          `${formatIst(new Date(ended))} — Round ${round} report completed.`,
+        ],
+      };
       const report = renderReport(results, groups, {
         ota,
-        cost: `Budget cap: $${config.modelBudget.maxSpendUsd}; requests: ${config.modelBudget.maxRequests}`,
-        retried: comparisons.map(
-          (comparison) =>
-            `core growth ${comparison.growthBytes ?? 'unknown'} bytes (${comparison.growthPercent ?? 'unknown'}%)`,
+        fixes: reportFixes,
+        coreGrowth,
+        cost: reportData.cost,
+        runtime: reportData.runtime,
+        events: reportData.events,
+        skipped: fixOutcomes.flatMap((fix) =>
+          fix.checks
+            .filter((check) => check.status === 'skipped')
+            .map((check) => `${check.name}: ${check.evidence}`),
         ),
-        skipped: groups.map(
-          (group) => `Fixer and Verifier: not implemented yet (${group.signature})`,
-        ),
-        rejected: triageText
-          ? [triageText]
-          : groups.map(
-              (group) =>
-                `${group.signature}: ${fallbackBrief(group, results)} (fallback available)`,
-            ),
-        runtime: `Omega workflow ${roundRunId}`,
-        needsHuman: [],
+        retries: fixOutcomes.flatMap((fix) => fix.retries ?? []),
+        sonar,
+        round,
       });
       await writeFile(`${reportPath}.tmp`, report);
       await rename(`${reportPath}.tmp`, reportPath);
+      await writeFile(`${htmlReportPath}.tmp`, renderReportHtml(report));
+      await rename(`${htmlReportPath}.tmp`, htmlReportPath);
+      await saveJsonAtomically(jsonReportPath, reportData);
       return { reportPath, results: results.length, handoff: 'reporter -> final' };
     },
   });
@@ -887,7 +1179,7 @@ export async function runNightPass(options: {
       const result = resultFromValue(step.output);
       if (result) cellResults.set(result.cellId, result);
     }
-    const results = resultList(cellResults, plan);
+    const results = resultListWithVerifiedFixes(cellResults, plan, fixOutcomes);
     return { round, workflowId, results, reportPath, status: run.status };
   } finally {
     workflowJournals.delete(workflow.id);
@@ -915,6 +1207,9 @@ export async function runNight(options: {
   targets?: Target[];
   scoutClient?: ScoutClient;
   runner?: Runner;
+  processRunner?: TirionProcessRunner;
+  sonarClient?: SonarClient;
+  selfFixWorktreeRoot?: string;
   clock?: NightClock;
 }): Promise<void> {
   const { runId, config } = options;
@@ -957,10 +1252,160 @@ export async function runNight(options: {
       round += 1;
       await saveJsonAtomically(manifestFile, { ...manifest, round });
     }
+    await writeFinalNightReports(runDir, runId, manifest.started, clock.now(), round);
   } finally {
     stopHeartbeat();
     await logger.writeFooter({ rounds: round, reports: round });
   }
+}
+
+interface SelfFixPending {
+  projectKey: string;
+  gateStatus: string;
+  issues: Array<{
+    rule: string;
+    severity: string;
+    message: string;
+    component: string;
+    line?: number;
+  }>;
+}
+
+async function readSelfFixPending(file: string): Promise<SelfFixPending | undefined> {
+  try {
+    const value = JSON.parse(await readFile(file, 'utf8')) as Partial<SelfFixPending>;
+    if (
+      typeof value.projectKey !== 'string' ||
+      typeof value.gateStatus !== 'string' ||
+      !Array.isArray(value.issues)
+    )
+      return undefined;
+    return value as SelfFixPending;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
+    throw error;
+  }
+}
+
+async function unlinkIfPresent(file: string): Promise<void> {
+  try {
+    await unlink(file);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+  }
+}
+
+interface RoundReportRecord {
+  results?: CellResult[];
+  groups?: FailureGroup[];
+  ota?: Array<{ cellId: string; name: string; status: string; detail: string }>;
+  coreGrowth?: Array<{ cellId: string; growthBytes: number | null; growthPercent: number | null }>;
+  fixes?: ReportFix[];
+  cost?: {
+    tirionUsd?: number | null;
+    omegaUsd?: number | null;
+    subscriptionCovered?: boolean;
+    modelUsage?: string;
+  };
+  events?: string[];
+  sonar?: ReportSonar;
+}
+
+async function writeFinalNightReports(
+  runDir: string,
+  runId: string,
+  started: number,
+  ended: number,
+  rounds: number,
+): Promise<void> {
+  const records: RoundReportRecord[] = [];
+  for (let round = 1; round <= rounds; round += 1) {
+    try {
+      records.push(
+        JSON.parse(
+          await readFile(path.join(runDir, `round-${round}`, 'report.json'), 'utf8'),
+        ) as RoundReportRecord,
+      );
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    }
+  }
+  const resultMap = new Map<string, CellResult>();
+  for (const record of records)
+    for (const result of record.results ?? []) resultMap.set(result.cellId, result);
+  const groupMap = new Map<string, FailureGroup>();
+  for (const record of records) {
+    for (const group of record.groups ?? []) {
+      const previous = groupMap.get(group.signature);
+      groupMap.set(group.signature, {
+        signature: group.signature,
+        cells: [...new Set([...(previous?.cells ?? []), ...group.cells])],
+      });
+    }
+  }
+  const latest = records.at(-1);
+  const fixes = records.flatMap((record) => record.fixes ?? []);
+  const costs = records.flatMap((record) =>
+    record.cost?.tirionUsd === null || record.cost?.tirionUsd === undefined
+      ? []
+      : [record.cost.tirionUsd],
+  );
+  let heartbeats = 0;
+  try {
+    const lines = (await readFile(path.join(runDir, 'night.log'), 'utf8')).split(/\r?\n/);
+    heartbeats = lines.filter((line) => line.includes('"event":"heartbeat"')).length;
+  } catch {
+    heartbeats = 0;
+  }
+  const results = [...resultMap.values()];
+  const reportData = {
+    runId,
+    startedAt: new Date(started).toISOString(),
+    endedAt: new Date(ended).toISOString(),
+    rounds,
+    results,
+    groups: [...groupMap.values()],
+    ota: latest?.ota ?? [],
+    coreGrowth: latest?.coreGrowth ?? growthForReport(results),
+    fixes,
+    sonar: latest?.sonar,
+    cost: {
+      tirionUsd: costs.length ? costs.reduce((sum, value) => sum + value, 0) : null,
+      omegaUsd: null,
+      subscriptionCovered: records.some((record) => record.cost?.subscriptionCovered),
+      modelUsage:
+        records
+          .map((record) => record.cost?.modelUsage)
+          .filter(Boolean)
+          .join('; ') || 'not measured',
+    },
+    runtime: {
+      startedAt: new Date(started).toISOString(),
+      endedAt: new Date(ended).toISOString(),
+      rounds,
+      heartbeats,
+    },
+    events: records.flatMap((record) => record.events ?? []),
+  };
+  const options = {
+    ota: reportData.ota,
+    fixes,
+    coreGrowth: reportData.coreGrowth,
+    cost: reportData.cost,
+    runtime: reportData.runtime,
+    events: reportData.events,
+    sonar: reportData.sonar,
+    round: rounds,
+    skipped: fixes.flatMap((fix) =>
+      (fix.checks ?? [])
+        .filter((check) => check.status === 'skipped')
+        .map((check) => `${check.name}: ${check.evidence}`),
+    ),
+  };
+  const markdown = renderReport(results, [...groupMap.values()], options);
+  await writeFile(path.join(runDir, 'MORNING_REPORT.md'), markdown);
+  await writeFile(path.join(runDir, 'MORNING_REPORT.html'), renderReportHtml(markdown));
+  await saveJsonAtomically(path.join(runDir, 'report.json'), reportData);
 }
 
 /** Prints the configured matrix without cloning or building repositories. */

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import type { Target } from './targets.js';
@@ -7,16 +8,18 @@ import type { NightConfig, ScoutClient } from './night.js';
 import {
   createScoutClient,
   hostIdentity,
+  parseOriginDefaultBranch,
   loadNightConfig,
   makeRunId,
   printPlan,
   runNight,
-  runNightPass,
+  runNightPass as runNightPassImpl,
   scout,
   triage,
 } from './night.js';
 import { compareCores, checkOtaSafety } from './ota/checks.js';
 import { RunLogger } from './log.js';
+import { SonarClient } from './sonar.js';
 import type { Runner } from './arduino.js';
 
 const target: Target = {
@@ -87,6 +90,22 @@ class FakeRunner {
 }
 class FakeCrashRunner extends FakeRunner {}
 
+const defaultTestSonar = new SonarClient({
+  fetch: async (input) =>
+    String(input).includes('qualitygates')
+      ? new Response(JSON.stringify({ projectStatus: { status: 'OK' } }), { status: 200 })
+      : new Response(JSON.stringify({ paging: { total: 0 }, issues: [] }), { status: 200 }),
+});
+
+async function runNightPass(options: Parameters<typeof runNightPassImpl>[0]) {
+  const runDir = options.runDir ?? path.join(options.config.runsDir, options.runId);
+  return runNightPassImpl({
+    ...options,
+    sonarClient: options.sonarClient ?? defaultTestSonar,
+    selfFixWorktreeRoot: options.selfFixWorktreeRoot ?? path.join(runDir, 'self-fix-worktrees'),
+  });
+}
+
 async function temp(run: (dir: string) => Promise<void>): Promise<void> {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'brickguard-night-'));
   try {
@@ -94,6 +113,20 @@ async function temp(run: (dir: string) => Promise<void>): Promise<void> {
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+}
+
+function runGit(directory: string, ...args: string[]): string {
+  return execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
+}
+
+async function createLocalGitRepo(directory: string): Promise<void> {
+  await mkdir(directory, { recursive: true });
+  runGit(directory, 'init', '-b', 'main');
+  runGit(directory, 'config', 'user.name', 'BrickGuard Test');
+  runGit(directory, 'config', 'user.email', 'brickguard-test@example.test');
+  await writeFile(path.join(directory, 'README.md'), 'self-fix fixture\\n');
+  runGit(directory, 'add', '.');
+  runGit(directory, 'commit', '-m', 'fixture base');
 }
 
 describe('Omega night workflow', () => {
@@ -273,6 +306,273 @@ describe('Omega night workflow', () => {
       const report = await readFile(result.reportPath, 'utf8');
       expect(runner.calls).toBe(3);
       expect(report).toContain('valid_image_header');
+    }));
+  it('reports accepted worktree results after Omega restores its original build checkpoint', async () =>
+    temp(async (dir) => {
+      const workDir = path.join(dir, 'repos');
+      const sourceCheckout = path.join(workDir, target.name);
+      await mkdir(path.join(sourceCheckout, 'examples', 'A'), { recursive: true });
+      await writeFile(path.join(sourceCheckout, 'examples', 'A', 'A.ino'), 'void setup() {}\\n');
+      await writeFile(path.join(sourceCheckout, 'TFT.cpp'), 'const int pin = 1;\\n');
+      runGit(sourceCheckout, 'init', '-b', 'main');
+      runGit(sourceCheckout, 'config', 'user.name', 'BrickGuard Test');
+      runGit(sourceCheckout, 'config', 'user.email', 'brickguard-test@example.test');
+      runGit(sourceCheckout, 'add', '.');
+      runGit(sourceCheckout, 'commit', '-m', 'fixture base');
+      const commitSha = runGit(sourceCheckout, 'rev-parse', 'HEAD');
+      const runConfig = {
+        ...config,
+        cacheRoot: path.join(dir, 'cache'),
+        runsDir: dir,
+        workDir,
+      };
+      let newCoreBuilds = 0;
+      const runner: Runner = async (_command, args, context) => {
+        const core = path.basename(context.env.ARDUINO_DIRECTORIES_DATA ?? '');
+        if (core === 'core-4.0.0' && ++newCoreBuilds === 1) {
+          return {
+            stdout: "/source/TFT.cpp:7: error: 'VSPI_HOST' was not declared\\n",
+            stderr: '',
+            code: 1,
+          };
+        }
+        const buildDir = args[args.indexOf('--build-path') + 1]!;
+        await mkdir(buildDir, { recursive: true });
+        const image = new Uint8Array(24);
+        image[0] = 0xe9;
+        await writeFile(path.join(buildDir, 'A.ino.bin'), image);
+        const bytes = core === 'core-3.3.13' ? 100 : 110;
+        return {
+          stdout: `Sketch uses ${bytes} bytes (10%) of program storage space. Maximum is 1000 bytes.`,
+          stderr: '',
+          code: 0,
+        };
+      };
+      const result = await runNightPass({
+        runId: 'verified-results-report',
+        config: runConfig,
+        targets: [target],
+        filters: { cores: ['3.3.13', '4.0.0'] },
+        scoutClient: {
+          ensureCheckout: async () => commitSha,
+          releases: async () => [],
+        },
+        runner,
+        fixWorktreeRoot: path.join(dir, 'fix-worktrees'),
+        processRunner: async (input) => {
+          if (input.args[0] === 'secrets') {
+            return {
+              stdout: JSON.stringify({
+                data: {
+                  outcome: 'clean',
+                  complete: true,
+                  findings: [],
+                  reviewed_examples: [],
+                  scanned_files: 1,
+                },
+              }),
+              stderr: '',
+              exitCode: 0,
+            };
+          }
+          await writeFile(path.join(input.cwd, 'TFT.cpp'), 'const int pin = 2;\\n');
+          return {
+            stdout: JSON.stringify({
+              session_id: 'night-fix-session',
+              outcome: { status: 'ok' },
+              exit_code: 0,
+              final_text:
+                'Replaced the removed host macro. Kept both core versions compiling. No unrelated files changed.',
+              usage: {},
+            }),
+            stderr: '',
+            exitCode: 0,
+          };
+        },
+      });
+      const fixed = result.results.find((cell) => cell.cellId.endsWith('/4.0.0'));
+      expect(fixed).toMatchObject({ ok: true, sketchBytes: 110 });
+      const report = await readFile(result.reportPath, 'utf8');
+      expect(report).toContain(
+        'Safe to ship on core 4.0.0: YES. 0 of 2 cells fail; 1 fix verified',
+      );
+      expect(report).toContain('| Repo/A | 4.0.0 | esp32 | PASS | 110 | 10 B (10.0%) |');
+      expect(report).toContain("- error: 'VSPI_HOST' was not declared");
+      expect(report).not.toContain('a source file:a position');
+    }));
+
+  it('writes Markdown, HTML and structured Sonar evidence for every round', async () =>
+    temp(async (dir) => {
+      let requests = 0;
+      const sonarClient = new SonarClient({
+        fetch: async (input) => {
+          requests += 1;
+          return String(input).includes('qualitygates')
+            ? new Response(JSON.stringify({ projectStatus: { status: 'OK' } }), { status: 200 })
+            : new Response(JSON.stringify({ paging: { total: 0 }, issues: [] }), { status: 200 });
+        },
+      });
+      const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+      const result = await runNightPass({
+        runId: 'report-artifacts',
+        config: runConfig,
+        targets: [target],
+        scoutClient: new FakeScoutClient(),
+        runner: new FakeRunner().runner,
+        sonarClient,
+      });
+      expect(requests).toBe(2);
+      expect(await readFile(result.reportPath, 'utf8')).toContain('SonarQube gate');
+      expect(await readFile(result.reportPath.replace('.md', '.html'), 'utf8')).toContain(
+        '<style>',
+      );
+      const json = JSON.parse(
+        await readFile(path.join(dir, 'report-artifacts', 'round-1', 'report.json'), 'utf8'),
+      ) as { sonar: { gateStatus: string } };
+      expect(json.sonar.gateStatus).toBe('OK');
+    }));
+  it('queues an honest next-round self-fix when Sonar has open issues', async () =>
+    temp(async (dir) => {
+      const sonarClient = new SonarClient({
+        fetch: async (input) =>
+          String(input).includes('qualitygates')
+            ? new Response(JSON.stringify({ projectStatus: { status: 'ERROR' } }), { status: 200 })
+            : new Response(
+                JSON.stringify({
+                  paging: { total: 1 },
+                  issues: [
+                    {
+                      key: 'i1',
+                      rule: 'typescript:S1',
+                      severity: 'MAJOR',
+                      message: 'Fix it',
+                      component: 'project:file.ts',
+                    },
+                  ],
+                }),
+                { status: 200 },
+              ),
+      });
+      const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+      await runNightPass({
+        runId: 'pending-self-fix',
+        config: runConfig,
+        targets: [target],
+        scoutClient: new FakeScoutClient(),
+        runner: new FakeRunner().runner,
+        sonarClient,
+      });
+      const pending = JSON.parse(
+        await readFile(path.join(dir, 'pending-self-fix', 'self-fix-pending.json'), 'utf8'),
+      ) as { gateStatus: string; issues: unknown[] };
+      expect(pending).toMatchObject({ gateStatus: 'ERROR' });
+      expect(pending.issues).toHaveLength(1);
+    }));
+  it('runs the queued Sonar self-fix in a separate own-repository worktree next round', async () =>
+    temp(async (dir) => {
+      const sourceCheckout = path.join(dir, 'brickguard');
+      await createLocalGitRepo(sourceCheckout);
+      const sonarClient = new SonarClient({
+        fetch: async (input) =>
+          String(input).includes('qualitygates')
+            ? new Response(JSON.stringify({ projectStatus: { status: 'ERROR' } }), { status: 200 })
+            : new Response(
+                JSON.stringify({
+                  paging: { total: 1 },
+                  issues: [
+                    {
+                      key: 'i1',
+                      rule: 'typescript:S1',
+                      severity: 'MAJOR',
+                      message: 'fix this',
+                      component: 'project:file.ts',
+                    },
+                  ],
+                }),
+                { status: 200 },
+              ),
+      });
+      const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+      const common = {
+        runId: 'self-fix-next-round',
+        config: runConfig,
+        targets: [target],
+        scoutClient: new FakeScoutClient(),
+        runner: new FakeRunner().runner,
+        sonarClient,
+      };
+      await runNightPass(common);
+      const checks: string[][] = [];
+      const second = await runNightPass({
+        ...common,
+        round: 2,
+        selfFixSourceCheckout: sourceCheckout,
+        selfFixWorktreeRoot: path.join(dir, 'self-worktrees'),
+        processRunner: async (input) => {
+          await writeFile(path.join(input.cwd, 'fix.ts'), 'export const fixed = true;\\n');
+          return {
+            stdout: JSON.stringify({
+              session_id: 'self-fix-next-session',
+              outcome: { status: 'ok' },
+              exit_code: 0,
+              final_text: 'fixed',
+              usage: {
+                session: {
+                  input_tokens: 20,
+                  output_tokens: 5,
+                  estimated_usd_micros: 2755,
+                  subscription_covered_usd_micros: 2755,
+                },
+              },
+            }),
+            stderr: '',
+            exitCode: 0,
+          };
+        },
+        selfFixCheckRunner: async (_worktree, args) => {
+          checks.push(args);
+          return { stdout: 'passed', stderr: '', code: 0 };
+        },
+      });
+      const report = await readFile(second.reportPath, 'utf8');
+      expect(report).toContain('ACCEPTED');
+      expect(report).toContain('self-fix-next-session');
+      expect(report).toContain('input_tokens=20, output_tokens=5');
+      const reportJson = JSON.parse(
+        await readFile(path.join(dir, 'self-fix-next-round', 'round-2', 'report.json'), 'utf8'),
+      ) as { cost: { tirionUsd: number; subscriptionCovered: boolean } };
+      expect(reportJson.cost).toMatchObject({ tirionUsd: 0.002755, subscriptionCovered: true });
+      expect(checks.map((args) => args[0])).toEqual(['test', 'run', 'audit']);
+    }));
+  it('writes final whole-night Markdown, HTML and JSON reports after watch rounds', async () =>
+    temp(async (dir) => {
+      const sonarClient = new SonarClient({
+        fetch: async (input) =>
+          String(input).includes('qualitygates')
+            ? new Response(JSON.stringify({ projectStatus: { status: 'OK' } }), { status: 200 })
+            : new Response(JSON.stringify({ paging: { total: 0 }, issues: [] }), { status: 200 }),
+      });
+      const runConfig = { ...config, runsDir: dir, workDir: path.join(dir, 'repos') };
+      await runNight({
+        runId: 'final-reports',
+        config: runConfig,
+        watch: false,
+        targets: [target],
+        scoutClient: new FakeScoutClient(),
+        runner: new FakeRunner().runner,
+        sonarClient,
+      });
+      expect(
+        await readFile(path.join(dir, 'final-reports', 'MORNING_REPORT.md'), 'utf8'),
+      ).toContain('Safe to ship on core 4.0.0: YES.');
+      expect(
+        await readFile(path.join(dir, 'final-reports', 'MORNING_REPORT.html'), 'utf8'),
+      ).toContain('<!doctype html>');
+      const json = JSON.parse(
+        await readFile(path.join(dir, 'final-reports', 'report.json'), 'utf8'),
+      ) as { rounds: number; runtime: { heartbeats: number } };
+      expect(json.rounds).toBe(1);
+      expect(json.runtime.heartbeats).toBe(0);
     }));
   it('writes one report path for the durable run', async () =>
     temp(async (dir) => {
@@ -464,6 +764,7 @@ describe('Omega night workflow', () => {
         targets: [target],
         scoutClient: new FakeScoutClient(),
         runner: new FakeRunner().runner,
+        sonarClient: defaultTestSonar,
         clock,
       });
       const manifest = JSON.parse(
@@ -481,6 +782,11 @@ describe('Omega night workflow', () => {
       const loaded = await loadNightConfig(file);
       expect(loaded.pollMinutes).toBe(20);
       expect(loaded.runsDir).toBe('runs');
+      expect(loaded.fixerTimeoutSeconds).toBe(1500);
+      expect(loaded.fixerMaxRequests).toBe(80);
+      expect(loaded.maxChangedLines).toBe(60);
+      expect(loaded.sonarProjects).toEqual({});
+      expect(loaded.push).toBe(false);
     }));
   it('applies environment overrides to config paths and intervals', async () =>
     temp(async (dir) => {
@@ -526,6 +832,29 @@ describe('Omega night workflow', () => {
     expect(makeRunId(new Date('2026-01-01T00:00:00.000Z'))).toContain('2026-01-01T00-00-00-000Z');
     expect(hostIdentity()).toContain('(');
   });
+  it('parses the origin default branch from remote show output', () => {
+    expect(parseOriginDefaultBranch('  HEAD branch: stable\n')).toBe('stable');
+    expect(parseOriginDefaultBranch('  HEAD branch: (unknown)')).toBe('(unknown)');
+    expect(parseOriginDefaultBranch('  Fetch URL: https://example.test/repo')).toBeUndefined();
+  });
+  it('parses a hostile remote output in linear time without changing its branch', () => {
+    const hostile = `${'HEAD branch'.repeat(400_000)}\n  HEAD branch: main\n`;
+    const started = performance.now();
+    expect(parseOriginDefaultBranch(hostile)).toBe('main');
+    expect(performance.now() - started).toBeLessThan(1_000);
+  });
+  it('clones and refreshes a pinned checkout using the remote default branch', async () =>
+    temp(async (dir) => {
+      const repository = path.join(dir, 'source');
+      const destination = path.join(dir, 'checkout');
+      await createLocalGitRepo(repository);
+      const source = { ...target, repo: repository, ref: 'not-a-branch' };
+      const client = createScoutClient();
+      const first = await client.ensureCheckout(source, destination);
+      const second = await client.ensureCheckout(source, destination);
+      expect(first).toBe(runGit(repository, 'rev-parse', 'HEAD'));
+      expect(second).toBe(first);
+    }));
   it('filters GitHub releases to valid arduino-esp32 4.x tags', async () => {
     const oldFetch = globalThis.fetch;
     const FakeFetch = async () =>
