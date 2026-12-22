@@ -51,7 +51,7 @@ Omega owns the durable workflow, named handoffs, checkpointing and run journal. 
 Run `official-2026-12-22T12-00-39Z` started 22 Dec 2026 17:31 IST and ended 23 Dec 00:44 IST (7 h 13 min, 12 rounds, 12 reports, 86 heartbeats, no failed rounds, nobody typed into it). Models: Tirion and Omega both used `gpt-5.4-mini`. Honest notes:
 
 - Two earlier launches were stopped by me within minutes (wrong model and a shutdown bug) and one died after 26 minutes (the report step crashed on a build image removed from disk, fixed in commit `7131d41`). Their folders are not part of the evidence.
-- 4 of 30 cells fail on core 4.0.0 (the LibSSH-ESP32 Mbed TLS 4 break). Tirion's repair of that one was rejected by the verifier in round 1, and from round 2 on the model provider refused the call with `credit_balance_exhausted`, so no new LibSSH fix was attempted. The log records every one of those rejections.
+- 4 of 30 cells fail on core 4.0.0 (the LibSSH-ESP32 Mbed TLS 4 break). Tirion's repair attempts for that one were rejected by the verifier, and from about 17:57 IST (late in round 1) the model provider refused every Tirion call with `credit_balance_exhausted`, so no working LibSSH fix was produced. The log records every rejection. Omega's model-written triage brief fell back to the deterministic one in all 12 rounds (`modelUsed: false`, 0 Omega model calls); the workflows, checkpoints and tools still ran on Omega.
 - The TFT_eSPI repair was verified in round 1 and re-verified in each later round without a new model call. The "12 fixes verified" headline in the morning report counts those re-verifications, not 12 different fixes.
 - The SonarQube gate check inside the Verifier is skipped for third-party forks (no project mapping), and the report says so.
 
